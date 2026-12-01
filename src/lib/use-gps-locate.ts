@@ -29,6 +29,7 @@ export function useGpsLocate({ onFix, onError }: { onFix: (fix: GpsFix) => void;
   const watchRef = useRef<number | null>(null);
   const timerRef = useRef<number | null>(null);
   const bestRef = useRef<GeolocationPosition | null>(null);
+  const expiredRef = useRef(false);
   const cbRef = useRef({ onFix, onError });
   useEffect(() => {
     cbRef.current = { onFix, onError };
@@ -58,13 +59,13 @@ export function useGpsLocate({ onFix, onError }: { onFix: (fix: GpsFix) => void;
     }
     setAccuracy(null);
     const tg = await telegramLocation();
-    if (tg !== "unsupported") {
-      if (typeof tg === "object") {
-        setAccuracy(tg.accuracy);
-        cbRef.current.onFix({ lat: tg.lat, lng: tg.lng, accuracy: tg.accuracy, final: true });
-      } else cbRef.current.onError(tg === "denied" ? "tgDenied" : "off");
+    if (typeof tg === "object") {
+      setAccuracy(tg.accuracy);
+      cbRef.current.onFix({ lat: tg.lat, lng: tg.lng, accuracy: tg.accuracy, final: true });
       return;
     }
+    if (tg === "denied") return cbRef.current.onError("tgDenied");
+    // "unavailable" (Telegram Desktop / Web, no location service, no answer): the browser's own geolocation may still work
     if (typeof navigator === "undefined" || !navigator.geolocation) return cbRef.current.onError("unsupported");
     if (!window.isSecureContext) return cbRef.current.onError("insecure");
     try {
@@ -81,7 +82,8 @@ export function useGpsLocate({ onFix, onError }: { onFix: (fix: GpsFix) => void;
         if (best && position.coords.accuracy >= best.coords.accuracy) return; // keep the most precise fix
         bestRef.current = position;
         setAccuracy(position.coords.accuracy);
-        if (position.coords.accuracy <= GOOD_ACCURACY_M) {
+        if (position.coords.accuracy <= GOOD_ACCURACY_M || expiredRef.current) {
+          // precise enough -- or the first fix came after the listening window: nothing better is worth waiting for
           stop(true);
           return;
         }
@@ -97,8 +99,10 @@ export function useGpsLocate({ onFix, onError }: { onFix: (fix: GpsFix) => void;
       },
       { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 },
     );
+    expiredRef.current = false;
     timerRef.current = window.setTimeout(() => {
       if (bestRef.current) stop(true);
+      else expiredRef.current = true; // no fix yet: take the very next one (a laptop's Wi-Fi fix never gets to 20 m)
     }, LISTEN_MS);
   }, [stop]);
 

@@ -1205,7 +1205,18 @@
       "continueGuestShort": "As a guest"
     },
     "totalWithoutDelivery": "without delivery — added once you pick the address",
-    "totalShortNoDelivery": "Total · excl. delivery"
+    "totalShortNoDelivery": "Total · excl. delivery",
+    "trust": {
+      "label": "Why NutriZone",
+      "originalTitle": "100% original",
+      "originalText": "From official suppliers, with an electronic receipt",
+      "payTitle": "Pay on delivery",
+      "payText": "See the product first, then pay",
+      "swapTitle": "Exchange guarantee",
+      "swapText": "We replace a product with a broken seal or the wrong item",
+      "help": "Have a question?",
+      "telegram": "Message us on Telegram"
+    }
   },
   "auth": {
     "title": "Log in or sign up",

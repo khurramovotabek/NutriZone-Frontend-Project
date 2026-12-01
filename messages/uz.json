@@ -1205,7 +1205,18 @@
       "continueGuestShort": "Mehmon sifatida"
     },
     "totalWithoutDelivery": "yetkazib berish narxisiz — manzil tanlangach qo'shiladi",
-    "totalShortNoDelivery": "Jami · yetkazishsiz"
+    "totalShortNoDelivery": "Jami · yetkazishsiz",
+    "trust": {
+      "label": "Nega NutriZone",
+      "originalTitle": "100% original",
+      "originalText": "Rasmiy yetkazib beruvchilardan, elektron chek bilan",
+      "payTitle": "To'lov qabul qilganda",
+      "payText": "Avval mahsulotni ko'rasiz, keyin to'laysiz",
+      "swapTitle": "Almashtirish kafolati",
+      "swapText": "Muhri buzilgan yoki noto'g'ri mahsulotni almashtiramiz",
+      "help": "Savolingiz bormi?",
+      "telegram": "Telegramda yozish"
+    }
   },
   "auth": {
     "title": "Kirish yoki ro'yxatdan o'tish",

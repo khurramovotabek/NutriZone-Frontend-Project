@@ -134,17 +134,25 @@ export type TelegramFix = { lat: number; lng: number; accuracy: number | null };
  * and remembers. Resolves "unsupported" outside Telegram or on older clients (use the browser's geolocation then),
  * "denied" when the user refused (Telegram's settings can re-allow it), "unavailable" when the device has no fix.
  */
+const TG_LOCATION_TIMEOUT_MS = 15000;
+
 export function telegramLocation(): Promise<TelegramFix | "unsupported" | "denied" | "unavailable"> {
   const app = isMiniAppSession() ? telegramApp() : null;
   const lm = app && supports(app, "8.0") ? app.LocationManager : undefined;
   if (!lm) return Promise.resolve("unsupported");
   return new Promise((resolve) => {
+    // Telegram sometimes never calls back (Desktop without a location service, a dismissed sheet): don't hang the button
+    const timer = window.setTimeout(() => resolve("unavailable"), TG_LOCATION_TIMEOUT_MS);
+    const done = (v: TelegramFix | "denied" | "unavailable") => {
+      window.clearTimeout(timer);
+      resolve(v);
+    };
     const ask = () => {
-      if (!lm.isLocationAvailable) return resolve("unavailable");
-      if (lm.isAccessRequested && !lm.isAccessGranted) return resolve("denied");
+      if (!lm.isLocationAvailable) return done("unavailable");
+      if (lm.isAccessRequested && !lm.isAccessGranted) return done("denied");
       lm.getLocation((d) => {
-        if (!d) return resolve(lm.isAccessGranted ? "unavailable" : "denied");
-        resolve({ lat: d.latitude, lng: d.longitude, accuracy: d.horizontal_accuracy ?? null });
+        if (!d) return done(lm.isAccessGranted ? "unavailable" : "denied");
+        done({ lat: d.latitude, lng: d.longitude, accuracy: d.horizontal_accuracy ?? null });
       });
     };
     if (lm.isInited) ask();

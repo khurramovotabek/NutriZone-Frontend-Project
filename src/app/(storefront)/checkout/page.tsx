@@ -20,6 +20,7 @@ import CoinRedeemCard from "@/components/checkout/CoinRedeemCard";
 import FulfilmentPicker, { type PickupOption } from "@/components/checkout/FulfilmentPicker";
 import PhoneField from "@/components/checkout/PhoneField";
 import SignupNudge from "@/components/checkout/SignupNudge";
+import CheckoutTrust from "@/components/checkout/CheckoutTrust";
 
 const COIN_ERROR_CODES = new Set(["INSUFFICIENT_COINS", "REDEEM_ABOVE_LIMIT", "REDEEM_BELOW_MINIMUM", "REDEEM_DISABLED"]);
 const INPUT = "nz-glass-input w-full rounded-xl px-3.5 py-3 text-[16px]";
@@ -65,6 +66,20 @@ export default function CheckoutPage() {
   const draftRef = useRef<(() => AddressDraft | null) | null>(null);
   const contactRef = useRef<HTMLDivElement | null>(null);
   const addressRef = useRef<HTMLDivElement | null>(null);
+
+  // a guest who leaves half-way finds name + phone already filled on return (this device only, never sent anywhere)
+  useEffect(() => {
+    if (!guest || (!name.trim() && phone.length < 9)) return;
+    const timer = window.setTimeout(() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(GUEST_CONTACT_KEY) ?? "null") ?? {};
+        localStorage.setItem(GUEST_CONTACT_KEY, JSON.stringify({ name: name.trim() || saved.name || "", phone: phone.length === 9 ? `+998${phone}` : saved.phone || "" }));
+      } catch {
+        /* storage blocked */
+      }
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, [guest, name, phone]);
 
   // ------------------------------------------------------------------ loading
   useEffect(() => {
@@ -432,6 +447,7 @@ export default function CheckoutPage() {
               {t("addComment")}
             </button>
           )}
+          <CheckoutTrust />
         </div>
 
         {/* summary: items, delivery, total -- and the button on wide screens */}

@@ -13,7 +13,7 @@ export async function approxPosition(): Promise<ApproxPosition> {
   const tg = await telegramLocation();
   if (typeof tg === "object") return { lat: tg.lat, lng: tg.lng };
   if (tg === "denied") return { error: "denied" };
-  if (tg === "unavailable") return { error: "off" };
+  // "unavailable" (Telegram Desktop / Web): fall through to the browser's geolocation
   if (typeof navigator === "undefined" || !navigator.geolocation || !window.isSecureContext) return { error: "unsupported" };
   return new Promise((resolve) => {
     navigator.geolocation.getCurrentPosition(

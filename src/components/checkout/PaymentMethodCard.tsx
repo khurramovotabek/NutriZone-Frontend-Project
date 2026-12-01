@@ -9,7 +9,7 @@ import { Card } from "@/components/ui";
 export const CASH_FALLBACK: PaymentMethod = { key: "cash", name: "", color: "#16a34a", online: false, available: true, status: "active", test_mode: false, min_amount: null, max_amount: null, via: null };
 
 /** Not connected yet but shown (disabled) so customers see them coming; Uzcard / Humo stay hidden until live. */
-const COMING_SOON_SHOWN: PaymentMethodKey[] = ["payme", "click", "uzum"];
+const COMING_SOON_SHOWN: PaymentMethodKey[] = []; // 2026-12-01: five disabled "Tez kunda" cards made checkout look unfinished -- list them again once one goes live
 
 const NAMES: Record<PaymentMethodKey, string> = { cash: "", payme: "Payme", click: "Click", uzum: "Uzum Bank", uzcard: "Uzcard", humo: "Humo" };
 

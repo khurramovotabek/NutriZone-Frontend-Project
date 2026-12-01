@@ -1205,7 +1205,18 @@
       "continueGuestShort": "Как гость"
     },
     "totalWithoutDelivery": "без доставки — добавится после выбора адреса",
-    "totalShortNoDelivery": "Итого · без доставки"
+    "totalShortNoDelivery": "Итого · без доставки",
+    "trust": {
+      "label": "Почему NutriZone",
+      "originalTitle": "100% оригинал",
+      "originalText": "От официальных поставщиков, с электронным чеком",
+      "payTitle": "Оплата при получении",
+      "payText": "Сначала смотрите товар, потом платите",
+      "swapTitle": "Гарантия замены",
+      "swapText": "Заменим товар с нарушенной пломбой или не тот товар",
+      "help": "Есть вопрос?",
+      "telegram": "Написать в Telegram"
+    }
   },
   "auth": {
     "title": "Вход или регистрация",
