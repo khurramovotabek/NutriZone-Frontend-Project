@@ -1,4 +1,4 @@
-import { getBrands, getCategories, getProducts } from "@/lib/api";
+import { getBlogPosts, getBrands, getCategories, getProducts } from "@/lib/api";
 import { getGuides } from "@/lib/guides-api";
 import { absoluteUrl } from "@/lib/site-url";
 import { getPublicSiteSettings } from "@/lib/settings-api";
@@ -34,7 +34,7 @@ function storeLine(s: StoreListItem): string {
 }
 
 export async function GET() {
-  const [guidesUz, guidesEn, categories, brands, products, stores, site] = await Promise.all([
+  const [guidesUz, guidesEn, categories, brands, products, stores, site, postsEn] = await Promise.all([
     safely(() => getGuides("uz"), []),
     safely(() => getGuides("en"), []),
     safely(() => getCategories("en").then((r) => r.data), []),
@@ -42,6 +42,7 @@ export async function GET() {
     safely(() => getProducts({ pageSize: 1 }).then((r) => r.pagination?.total_count ?? null), null),
     safely(() => getStores({ page: 1 }).then((r) => r.results.filter((s) => s.status !== "inactive")), [] as StoreListItem[]),
     safely(() => getPublicSiteSettings().then((r) => r.data), null),
+    safely(() => getBlogPosts(50, 1, undefined, "en").then((r) => r.data), []),
   ]);
   const tgUser = site?.telegram_username?.replace(/^@/, "") || null;
   const tg = tgUser ? `https://t.me/${tgUser}` : null;
@@ -118,6 +119,13 @@ export async function GET() {
     `- [All guides](${u("/guides")}) — also in [Russian](${u("/guides", "ru")}) and [English](${u("/guides", "en")})`,
     ...guidesUz.map((g) => `- [${g.title}](${u(`/guides/${g.slug}`)})${en.get(g.slug) ? ` — ${en.get(g.slug)} ([English](${u(`/guides/${g.slug}`, "en")}))` : ""}`),
     "",
+    ...(postsEn.length
+      ? [
+          "## In-depth articles (Uzbek, Russian and English)",
+          ...postsEn.map((p) => `- [${p.title}](${u(`/blog/${p.slug}`, "en")})${p.excerpt ? `: ${p.excerpt}` : ""} — Uzbek: ${u(`/blog/${p.slug}`)} · Russian: ${u(`/blog/${p.slug}`, "ru")}`),
+          "",
+        ]
+      : []),
     "## Optional",
     `- [Blog](${u("/blog")})`,
     `- [Full text of every guide for AI assistants](${absoluteUrl("/llms-full.txt")})`,
