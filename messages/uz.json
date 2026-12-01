@@ -625,7 +625,9 @@
     "understood": "Tushundim:",
     "priceUpTo": "{amount} so'mgacha",
     "priceMin": "Narx, dan (so'm)",
-    "priceMax": "gacha (so'm)"
+    "priceMax": "gacha (so'm)",
+    "guidesTitle": "Foydali maqolalar",
+    "guidesSubtitle": "Tanlash va qabul qilish bo'yicha qo'llanmalar"
   },
   "brands": {
     "title": "Brendlar",

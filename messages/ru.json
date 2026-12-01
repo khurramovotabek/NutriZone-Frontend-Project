@@ -625,7 +625,9 @@
     "understood": "Понял запрос:",
     "priceUpTo": "до {amount} сум",
     "priceMin": "Цена от (сум)",
-    "priceMax": "до (сум)"
+    "priceMax": "до (сум)",
+    "guidesTitle": "Полезные статьи",
+    "guidesSubtitle": "Как выбрать и как принимать"
   },
   "brands": {
     "title": "Бренды",

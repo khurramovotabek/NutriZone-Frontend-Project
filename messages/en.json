@@ -625,7 +625,9 @@
     "understood": "Understood:",
     "priceUpTo": "up to {amount} UZS",
     "priceMin": "Price from (UZS)",
-    "priceMax": "to (UZS)"
+    "priceMax": "to (UZS)",
+    "guidesTitle": "Helpful articles",
+    "guidesSubtitle": "How to choose and how to take it"
   },
   "brands": {
     "title": "Brands",

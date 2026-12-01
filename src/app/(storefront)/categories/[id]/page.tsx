@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
-import { ChevronRight, Package, Percent, SlidersHorizontal, X } from "lucide-react";
+import { BookOpen, ChevronRight, Package, Percent, SlidersHorizontal, X } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { getBrandNameMap, getCategories, getCategoryDescription, searchProducts, searchQueryString } from "@/lib/api";
+import { getBlogPosts, getBrandNameMap, getCategories, getCategoryDescription, searchProducts, searchQueryString } from "@/lib/api";
+import { guidesFor } from "@/lib/category-guides";
 import MediaImage from "@/components/MediaImage";
 import CatalogFeed from "@/components/CatalogFeed";
 import { EmptyState, ErrorState } from "@/components/ui";
@@ -65,6 +66,12 @@ export default async function CategoryDetailPage({ params, searchParams }: Props
   const id = category.id;
   const about = await getCategoryDescription(id, await getLocale());
   const aboutParagraphs = about.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  const guideSlugs = guidesFor(category, allCategories);
+  const guides = guideSlugs.length
+    ? await getBlogPosts(50, 1, undefined, await getLocale())
+        .then((r) => guideSlugs.map((slug) => r.data.find((p) => p.slug === slug)).filter((p) => p !== undefined))
+        .catch(() => [])
+    : [];
 
   let products: Awaited<ReturnType<typeof searchProducts>>["data"] = [];
   let brandNames: Record<string, string> = {};
@@ -233,6 +240,24 @@ export default async function CategoryDetailPage({ params, searchParams }: Props
           </>
         )}
       </div>
+
+      {guides.length > 0 && (
+        <section className="mt-12" aria-labelledby="category-guides">
+          <h2 id="category-guides" className="text-xl font-semibold tracking-tight text-ink">{t("guidesTitle")}</h2>
+          <p className="mt-1 text-sm text-ink-muted">{t("guidesSubtitle")}</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            {guides.map((g) => (
+              <Link key={g.slug} href={`/blog/${g.slug}`} className="nz-glass group flex gap-3 rounded-2xl p-4 transition-colors hover:border-primary/50">
+                <BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                <span>
+                  <span className="line-clamp-2 text-sm font-semibold text-ink group-hover:text-primary">{g.title}</span>
+                  {g.excerpt && <span className="mt-1 line-clamp-2 block text-xs text-ink-muted">{g.excerpt}</span>}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {otherCategories.length > 0 && (
         <section className="mt-16">
