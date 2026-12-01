@@ -528,7 +528,12 @@
     "breadcrumbLabel": "Yo'l xaritasi",
     "viewCount": "{count, plural, other {# ta ko'rish}}",
     "backToBlog": "Blogga qaytish",
-    "allCategories": "Barchasi"
+    "allCategories": "Barchasi",
+    "home": "Bosh sahifa",
+    "ctaTitle": "Original sport ozuqalari — NutriZone'da",
+    "ctaText": "Toshkent bo'ylab tez yetkazib berish, O'zbekiston bo'ylab jo'natish, har bir xariddan NutriZone Coins.",
+    "ctaCatalog": "Katalogga o'tish",
+    "ctaGuides": "Maslahat markazi"
   },
   "catalog": {
     "filterPrice": "Narx",

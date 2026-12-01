@@ -528,7 +528,12 @@
     "breadcrumbLabel": "Навигационная цепочка",
     "viewCount": "{count, plural, one {# просмотр} few {# просмотра} many {# просмотров} other {# просмотра}}",
     "backToBlog": "Назад в блог",
-    "allCategories": "Все"
+    "allCategories": "Все",
+    "home": "Главная",
+    "ctaTitle": "Оригинальное спортпит — в NutriZone",
+    "ctaText": "Быстрая доставка по Ташкенту, отправка по всему Узбекистану, NutriZone Coins с каждой покупки.",
+    "ctaCatalog": "Перейти в каталог",
+    "ctaGuides": "Центр советов"
   },
   "catalog": {
     "filterPrice": "Цена",

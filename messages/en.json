@@ -528,7 +528,12 @@
     "breadcrumbLabel": "Breadcrumb",
     "viewCount": "{count, plural, one {# view} other {# views}}",
     "backToBlog": "Back to Blog",
-    "allCategories": "All"
+    "allCategories": "All",
+    "home": "Home",
+    "ctaTitle": "Genuine sports nutrition at NutriZone",
+    "ctaText": "Fast delivery across Tashkent, shipping all over Uzbekistan, NutriZone Coins on every purchase.",
+    "ctaCatalog": "Browse the catalogue",
+    "ctaGuides": "Advice centre"
   },
   "catalog": {
     "filterPrice": "Price",
