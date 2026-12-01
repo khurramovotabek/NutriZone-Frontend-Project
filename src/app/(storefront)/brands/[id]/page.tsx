@@ -37,7 +37,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const page = Math.max(1, Number((await searchParams).page ?? "1") || 1);
   const [{ brand }, t, site] = await Promise.all([resolveBrand(id), getTranslations("seo"), getBrand()]);
   if (!brand) return { title: (await getTranslations("meta"))("brand") };
-  return pageMetadata({ path: paged(entityPaths(brandPath, brand), page), title: `${t("brandTitle", { name: brand.name })}${page > 1 ? ` — ${t("pageSuffix", { page })}` : ""}`, description: brand.description?.trim() || t("brandDescription", { name: brand.name, brand: site.name }) });
+  return pageMetadata({ path: paged(entityPaths(brandPath, brand), page), title: `${t("brandTitle", { name: brand.name })}${page > 1 ? ` — ${t("pageSuffix", { page })}` : ""}`, description: brand.description?.trim() || t("brandDescription", { name: brand.name, brand: site.name }), noindex: brand.product_count === 0 });
 }
 
 export default async function BrandDetailPage({ params, searchParams }: Props) {

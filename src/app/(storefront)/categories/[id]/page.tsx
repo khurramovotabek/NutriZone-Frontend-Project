@@ -42,7 +42,11 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   if (!category) return { title: (await getTranslations("meta"))("category") };
   const about = await getCategoryDescription(category.id, locale);
   const description = about ? clip(about.split(/\n\s*\n/)[0], 160) : t("categoryDescription", { name: category.name, brand });
-  return pageMetadata({ path: paged(entityPaths(categoryPath, category), page), title: `${t("categoryTitle", { name: category.name })}${page > 1 ? ` — ${t("pageSuffix", { page })}` : ""}`, description, image: category.image_url });
+  // an empty category (nothing published in it or below it) is a thin page: keep it out of the index until it fills
+  const empty = await searchProducts({ q: "", categoryId: category.id, page: 1, pageSize: 1, locale })
+    .then((r) => (r.pagination?.total_count ?? 0) === 0)
+    .catch(() => false);
+  return pageMetadata({ path: paged(entityPaths(categoryPath, category), page), title: `${t("categoryTitle", { name: category.name })}${page > 1 ? ` — ${t("pageSuffix", { page })}` : ""}`, description, image: category.image_url, noindex: empty });
 }
 
 const PAGE_SIZE = 24;

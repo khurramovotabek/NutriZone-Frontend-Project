@@ -44,6 +44,13 @@ async function productEntries(): Promise<MetadataRoute.Sitemap> {
   return out;
 }
 
+/** Ids of categories that hold published products directly (search facets), or null when unknown. */
+async function filledCategoryIds(): Promise<string[] | null> {
+  const res = await safely(() => searchProducts({ page: 1, pageSize: 1 }), null);
+  const facet = (res?.meta?.facets as { category?: { id: string; count: number }[] } | undefined)?.category;
+  return facet ? facet.filter((f) => f.count > 0).map((f) => f.id) : null;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const staticPages: MetadataRoute.Sitemap = [
@@ -64,20 +71,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl(UZ_CYRILLIC_PATH), alternates: sitemapAlternates("/"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
   ];
 
-  const [products, categories, brands, stores, posts, guides] = await Promise.all([
+  const [products, allCategories, brands, stores, posts, guides, filled] = await Promise.all([
     productEntries(),
     safely(() => getCategories().then((r) => r.data), []),
     safely(() => getBrands().then((r) => r.data), []),
     safely(() => getStores().then((r) => r.results), []),
     safely(() => getBlogPosts(100).then((r) => r.data), []),
     safely(() => getGuides("uz"), []),
+    filledCategoryIds(),
   ]);
+  // empty categories are noindex (categories/[id]/page.tsx), so they stay out of the sitemap too; a parent counts as
+  // filled when any category below it has products. No facet data (backend hiccup) -> list them all, as before.
+  const byId = new Map(allCategories.map((c) => [c.id, c]));
+  const keep = new Set<string>();
+  for (const id of filled ?? []) {
+    for (let c = byId.get(id), n = 0; c && !keep.has(c.id) && n < 10; c = c.parent_id ? byId.get(c.parent_id) : undefined, n++) keep.add(c.id);
+  }
+  const categories = filled ? allCategories.filter((c) => keep.has(c.id)) : allCategories;
 
   return [
     ...staticPages,
     ...products,
     ...categories.flatMap((c) => localized(entityPaths(categoryPath, c), { changeFrequency: "weekly", priority: 0.8 })),
-    ...brands.flatMap((b) => localized(entityPaths(brandPath, b), { changeFrequency: "weekly", priority: 0.7 })),
+    ...brands.filter((b) => b.product_count !== 0).flatMap((b) => localized(entityPaths(brandPath, b), { changeFrequency: "weekly", priority: 0.7 })),
     ...stores.flatMap((s) => localized(`/store/${s.slug}`, { changeFrequency: "weekly", priority: 0.7 })),
     ...guides.flatMap((g) => localized(`/guides/${g.slug}`, { lastModified: new Date(g.updated_at), changeFrequency: "monthly", priority: 0.7 })),
     ...posts.flatMap((p) => localized(`/blog/${p.slug}`, { lastModified: p.published_at ? new Date(p.published_at) : undefined, changeFrequency: "monthly", priority: 0.5 })),
