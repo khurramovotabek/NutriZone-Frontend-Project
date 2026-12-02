@@ -128,7 +128,8 @@
         "workingDaysNote": "Counted in working days — weekends and public holidays are not included.",
         "etaLine": "Estimated delivery: {eta}",
         "help": "Questions? Write to us in the chat — we're happy to help."
-      }
+      },
+      "receiptLink": "E-receipt {number}"
     },
     "summary": {
       "title": "Order Summary",
@@ -3465,7 +3466,30 @@
     "salesSlip": "SALES RECEIPT",
     "positions": "Lines / units",
     "keep": "Keep this receipt: returns and exchanges need it",
-    "phone": "Phone"
+    "phone": "Phone",
+    "eReceipt": "E-RECEIPT",
+    "tagline": "Genuine sports nutrition",
+    "orderNo": "Order",
+    "branch": "Branch",
+    "fulfilment": "Fulfilment",
+    "courier": "Courier",
+    "pickupWay": "Store pickup",
+    "gift": "Gift",
+    "free": "Free",
+    "paid": "Paid",
+    "item": "Item",
+    "qty": "Qty",
+    "price": "Price",
+    "sum": "Amount",
+    "verifyTitle": "Verify authenticity",
+    "verifyCode": "Check code",
+    "verifyHint": "This receipt is stored on the NutriZone server. The page opened from the QR code is the original: its amount and code must match this receipt.",
+    "seller": "Seller",
+    "hours": "Opening hours",
+    "fiscalTitle": "Fiscal receipt",
+    "fiscalOpen": "Open on the tax site",
+    "issuedBy": "Online store",
+    "earnedHint": "added to your wallet"
   },
   "notifications": {
     "bell": "Notifications",

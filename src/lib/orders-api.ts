@@ -66,6 +66,8 @@ export interface Order {
   delivery_carrier?: string;
   totals?: { subtotal: string; discount_total: string; tax_total: string; shipping_total: string; grand_total: string };
   /** For a pickup order: the branch to collect it from. */
+  /** The e-receipt of a delivered order (/r/<token>). */
+  receipt?: { number: string; token: string; issued_at: string } | null;
   pickup_store?: { name: string; slug: string; address: string; landmark: string; latitude: number | null; longitude: number | null; phone: string; note: string; is_open_now: boolean; today: string } | null;
 }
 

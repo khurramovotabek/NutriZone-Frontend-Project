@@ -5,8 +5,9 @@ import QRCode from "qrcode";
 import { ShieldCheck } from "lucide-react";
 import { API_BASE_URL } from "@/lib/api";
 import { getBrand } from "@/lib/brand";
-import ThermalReceipt, { RECEIPT_CSS, som, type PublicReceipt, type ReceiptLabels } from "@/components/receipt/ThermalReceipt";
+import ThermalReceipt, { RECEIPT_CSS, som, type ReceiptLabels } from "@/components/receipt/ThermalReceipt";
 import { AutoPrint, ReceiptActions } from "@/components/receipt/ReceiptClient";
+import PremiumReceipt, { PREMIUM_CSS, type PremiumLabels, type RichReceipt } from "@/components/receipt/PremiumReceipt";
 import { forwardedForHeader } from "@/lib/client-ip";
 
 export const metadata: Metadata = { title: "E-chek", robots: { index: false, follow: false } };
@@ -14,7 +15,7 @@ export const metadata: Metadata = { title: "E-chek", robots: { index: false, fol
 type Params = { token: string };
 type Search = { print?: string; autoprint?: string };
 
-async function load(token: string, locale: string): Promise<PublicReceipt | null> {
+async function load(token: string, locale: string): Promise<RichReceipt | null> {
   if (!/^[A-Za-z0-9_-]{8,32}$/.test(token)) return null;
   try {
     const res = await fetch(`${API_BASE_URL}/api/v1/receipts/${encodeURIComponent(token)}?locale=${locale}`, { cache: "no-store", headers: await forwardedForHeader() });
@@ -65,13 +66,20 @@ export default async function ReceiptPage({ params, searchParams }: { params: Pr
     (["receipt", "number", "date", "cashier", "items", "subtotal", "discount", "coins", "delivery", "total", "payment", "received", "change", "customer", "earned", "tier", "refunded", "scan", "thanks", "vat", "pcs", "returns", "returnLine", "netTotal", "kassa", "shift", "salesSlip", "positions", "keep", "phone"] as const).map((k) => [k, t(k)]),
   ) as ReceiptLabels;
   for (const m of ["cash", "uzcard", "humo", "card", "click", "payme", "uzum", "mixed"]) labels[`method.${m}` as keyof ReceiptLabels] = t(`method.${m}`);
+  const premium = {
+    ...labels,
+    ...Object.fromEntries(
+      (["eReceipt", "tagline", "orderNo", "branch", "fulfilment", "courier", "pickupWay", "gift", "free", "paid", "item", "qty", "price", "sum", "verifyTitle", "verifyCode", "verifyHint", "seller", "hours", "fiscalTitle", "fiscalOpen", "issuedBy", "earnedHint"] as const).map((k) => [k, t(k)]),
+    ),
+  } as PremiumLabels;
+  const thermalExtra = { gift: premium.gift, free: premium.free, orderNo: premium.orderNo, verifyCode: premium.verifyCode };
   const shortUrl = url.replace(/^https?:\/\//, "");
 
   if (printWidth) {
     return (
       <main className="nzr-print-root">
         <style>{RECEIPT_CSS + printCss(printWidth)}</style>
-        <ThermalReceipt r={receipt} l={labels} qrSvg={qrSvg} url={shortUrl} width={printWidth} brand={brand.name} />
+        <ThermalReceipt r={receipt} l={labels} qrSvg={qrSvg} url={shortUrl} width={printWidth} brand={brand.name} extra={thermalExtra} />
         {sp.autoprint === "1" && <AutoPrint />}
       </main>
     );
@@ -79,7 +87,7 @@ export default async function ReceiptPage({ params, searchParams }: { params: Pr
 
   return (
     <main className="nzr-page">
-      <style>{RECEIPT_CSS + PAGE_CSS}</style>
+      <style>{PREMIUM_CSS + PAGE_CSS}</style>
       <div className="nzr-shell">
         <div className="nzr-verified">
           <ShieldCheck className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
@@ -89,9 +97,7 @@ export default async function ReceiptPage({ params, searchParams }: { params: Pr
           {receipt.seller.name} · <span>{som(receipt.total)} so&apos;m</span>
         </h1>
         {receipt.status === "refunded" && <p className="nzr-refund-banner">{t("refundedBanner")}</p>}
-        <div className="nzr-paper">
-          <ThermalReceipt r={receipt} l={labels} qrSvg={qrSvg} url={shortUrl} width={80} brand={brand.name} />
-        </div>
+        <PremiumReceipt r={receipt} l={premium} qrSvg={qrSvg} url={shortUrl} brand={brand.name} />
         <ReceiptActions url={url} labels={{ pdf: t("savePdf"), share: t("share"), copy: t("copyLink"), copied: t("copied") }} />
         <p className="nzr-foot">{t("footer")}</p>
       </div>
@@ -109,7 +115,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 
 const PAGE_CSS = `
 .nzr-page{min-height:100vh;background:radial-gradient(1200px 600px at 20% -10%,#1e3a8a55,transparent),radial-gradient(900px 500px at 110% 10%,#10b98133,transparent),#0b1220;padding:28px 16px 40px;color:#e2e8f0;font-family:var(--font-sans),"Segoe UI",Roboto,Arial,Helvetica,sans-serif}
-.nzr-shell{font-family:var(--font-sans),"Segoe UI",Roboto,Arial,Helvetica,sans-serif;max-width:420px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+.nzr-shell{font-family:var(--font-sans),"Segoe UI",Roboto,Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
 .nzr-verified{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#10b98122;border:1px solid #10b98155;color:#6ee7b7;font-size:12px;font-weight:700}
 .nzr-heading{margin:0;font-size:15px;font-weight:600;color:#cbd5e1;text-align:center}
 .nzr-heading span{color:#fff;font-weight:800}
@@ -130,6 +136,7 @@ const PAGE_CSS = `
   @page{size:A4;margin:12mm}
   .nzr-page{background:#fff!important;padding:0}
   .nzr-verified,.nzr-heading,.nzr-actions,.nzr-foot,.nzr-refund-banner{display:none!important}
+  .nzr-shell{max-width:none}
   .nzr-paper{box-shadow:none;padding:0;-webkit-mask:none;mask:none}
 }
 `;

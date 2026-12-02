@@ -17,7 +17,7 @@ export interface PublicReceipt {
   /** The kassa it was rung up at (branch name or "Onlayn kassa") and the shift's running number there. */
   kassa?: string | null;
   shift?: number | null;
-  items: { name: string; variant_label: string | null; sku: string | null; quantity: number; unit_price: string; line_total: string; refunded_quantity?: number }[];
+  items: { name: string; variant_label: string | null; sku: string | null; quantity: number; unit_price: string; line_total: string; refunded_quantity?: number; gift?: boolean }[];
   item_count: number;
   subtotal: string;
   discount: string;
@@ -34,6 +34,8 @@ export interface PublicReceipt {
   customer: { name: string | null; phone: string | null } | null;
   coins_earned: number;
   tier: string | null;
+  order_number?: string | null;
+  verify_code?: string | null;
 }
 
 export type ReceiptLabels = Record<
@@ -67,7 +69,9 @@ function Row({ k, v, strong, big }: { k: string; v: string; strong?: boolean; bi
   );
 }
 
-export default function ThermalReceipt({ r, l, qrSvg, url, width, brand = "NutriZone" }: { r: PublicReceipt; l: ReceiptLabels; qrSvg: string | null; url: string | null; width: 58 | 80; brand?: string }) {
+type ThermalExtra = { gift: string; free: string; orderNo: string; verifyCode: string };
+
+export default function ThermalReceipt({ r, l, qrSvg, url, width, brand = "NutriZone", extra }: { r: PublicReceipt; l: ReceiptLabels; qrSvg: string | null; url: string | null; width: 58 | 80; brand?: string; extra?: ThermalExtra }) {
   const discount = Number(r.discount);
   const coins = Number(r.coins);
   const delivery = Number(r.delivery);
@@ -78,7 +82,7 @@ export default function ThermalReceipt({ r, l, qrSvg, url, width, brand = "Nutri
     <article className={`nzr nzr-w${width}`} aria-label={`${l.receipt} ${r.number}`}>
       <header className="nzr-center">
         <div className="nzr-logo">{brand.toUpperCase()}</div>
-        <div className="nzr-strong">{r.seller.name}</div>
+        {r.seller.name && r.seller.name.toUpperCase() !== brand.toUpperCase() && <div className="nzr-strong">{r.seller.name}</div>}
         {r.seller.address && <div>{r.seller.address}</div>}
         {r.seller.phone && <div>{r.seller.phone}</div>}
       </header>
@@ -87,6 +91,7 @@ export default function ThermalReceipt({ r, l, qrSvg, url, width, brand = "Nutri
       {r.status === "refunded" && <div className="nzr-center nzr-stamp">*** {l.refunded} ***</div>}
       <Row k={l.number} v={r.number} strong />
       <Row k={l.date} v={when(r.issued_at)} />
+      {r.order_number && extra && <Row k={extra.orderNo} v={r.order_number} />}
       {r.kassa && <Row k={l.kassa} v={r.kassa} />}
       {r.shift ? <Row k={l.shift} v={`№${r.shift}`} /> : null}
       {r.cashier && <Row k={l.cashier} v={r.cashier} strong />}
@@ -97,6 +102,7 @@ export default function ThermalReceipt({ r, l, qrSvg, url, width, brand = "Nutri
             <div className="nzr-item-name">
               {i + 1}. {it.name}
               {it.variant_label ? ` (${it.variant_label})` : ""}
+              {it.gift && extra ? ` — ${extra.gift}` : ""}
             </div>
             {it.sku && <div className="nzr-sku">Art. {it.sku}</div>}
             <div className="nzr-row">
@@ -104,7 +110,7 @@ export default function ThermalReceipt({ r, l, qrSvg, url, width, brand = "Nutri
                 {it.quantity} {l.pcs} × {som(it.unit_price)}
                 {it.refunded_quantity ? ` (${l.returnLine} ${it.refunded_quantity})` : ""}
               </span>
-              <span className="nzr-num">{som(it.line_total)}</span>
+              <span className="nzr-num">{it.gift && extra ? extra.free : som(it.line_total)}</span>
             </div>
           </li>
         ))}
@@ -145,6 +151,7 @@ export default function ThermalReceipt({ r, l, qrSvg, url, width, brand = "Nutri
           <div className="nzr-qr" dangerouslySetInnerHTML={{ __html: qrSvg }} />
           <div className="nzr-small">{l.scan}</div>
           {url && <div className="nzr-url">{url}</div>}
+          {r.verify_code && extra && <div className="nzr-small nzr-strong">{extra.verifyCode}: {r.verify_code}</div>}
         </div>
       )}
       <div className="nzr-center nzr-thanks">{l.thanks}</div>

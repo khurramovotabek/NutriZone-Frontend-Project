@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
-import { AlertTriangle, ArrowLeft, Check, Gift, ChevronRight, Copy, LifeBuoy, LoaderCircle, MapPin, Package, PartyPopper, Phone, RotateCcw, ShoppingBag, User, Store as StoreIcon, Clock, Landmark } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Check, Gift, ChevronRight, Copy, LifeBuoy, LoaderCircle, MapPin, Package, PartyPopper, Phone, RotateCcw, ShoppingBag, User, Store as StoreIcon, Clock, Landmark, ReceiptText } from "lucide-react";
 import Link from "next/link";
 import MapLinks from "@/components/MapLinks";
 import { useLocale, useTranslations } from "next-intl";
@@ -279,6 +279,17 @@ export default function OrderDetailPage() {
                 {pickup && order.status === "shipped" ? tOrders("status.readyForPickup") : pickup && order.status === "delivered" ? tOrders("status.pickedUp") : tOrders(`status.${order.status}` as "status.draft")}
               </Badge>
               <p className="mt-2 text-2xl font-bold tabular-nums tracking-tight text-ink">{formatMoney(total, order.currency)}</p>
+              {order.receipt && (
+                <a
+                  href={`/r/${order.receipt.token}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-1.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-2"
+                >
+                  <ReceiptText className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+                  {t("receiptLink", { number: order.receipt.number })}
+                </a>
+              )}
             </div>
           </div>
 

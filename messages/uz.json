@@ -128,7 +128,8 @@
         "workingDaysNote": "Muddat ish kunlarida hisoblanadi — dam olish va bayram kunlari kirmaydi.",
         "etaLine": "Taxminiy muddat: {eta}",
         "help": "Savol bormi? Chat orqali yozing — yordam beramiz."
-      }
+      },
+      "receiptLink": "Elektron chek {number}"
     },
     "summary": {
       "title": "Buyurtmalar xulosasi",
@@ -3465,7 +3466,30 @@
     "salesSlip": "SAVDO CHEKI",
     "positions": "Pozitsiya / dona",
     "keep": "Chekni saqlang: qaytarish va almashtirish shu chek bo'yicha",
-    "phone": "Telefon"
+    "phone": "Telefon",
+    "eReceipt": "ELEKTRON CHEK",
+    "tagline": "Original sport ozuqalari",
+    "orderNo": "Buyurtma",
+    "branch": "Filial",
+    "fulfilment": "Yetkazish",
+    "courier": "Kuryer",
+    "pickupWay": "Do'kondan olib ketish",
+    "gift": "Sovg'a",
+    "free": "Bepul",
+    "paid": "To'langan",
+    "item": "Mahsulot",
+    "qty": "Soni",
+    "price": "Narxi",
+    "sum": "Summa",
+    "verifyTitle": "Haqiqiylikni tekshirish",
+    "verifyCode": "Tekshirish kodi",
+    "verifyHint": "Chek NutriZone serverida saqlanadi. QR orqali ochilgan sahifa — asl nusxa: undagi summa va kod shu chekdagi bilan bir xil bo'lishi kerak.",
+    "seller": "Sotuvchi",
+    "hours": "Ish vaqti",
+    "fiscalTitle": "Soliq cheki",
+    "fiscalOpen": "Soliq saytida ochish",
+    "issuedBy": "Onlayn do'kon",
+    "earnedHint": "hisobingizga tushdi"
   },
   "notifications": {
     "bell": "Bildirishnomalar",

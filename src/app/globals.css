@@ -1031,9 +1031,11 @@ select.nz-glass-input option:disabled {
 }
 
 /* ── POS receipt printing ─────────────────────────────────────────────
- * window.print() on the POS prints only the 80 mm receipt. */
+ * window.print() on the POS prints only the 80 mm receipt. Scoped with :has() to pages that actually show one:
+ * unscoped, it hid every other printed page too -- the /r/<token> e-receipt's "Save as PDF" and the till's
+ * ?print=80 slip came out as blank paper. */
 @media print {
-  body * { visibility: hidden !important; }
+  body:has(.nz-receipt) * { visibility: hidden !important; }
   .nz-receipt, .nz-receipt * { visibility: visible !important; }
   .nz-receipt {
     position: fixed !important;
@@ -1046,6 +1048,8 @@ select.nz-glass-input option:disabled {
     padding: 4mm !important;
   }
   body::before { display: none !important; }
+}
+@media print {
   @page { size: 80mm auto; margin: 0; }
 }
 
