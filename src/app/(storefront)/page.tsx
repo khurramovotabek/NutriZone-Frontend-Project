@@ -134,65 +134,99 @@ export default async function HomePage() {
         <Showcase />
       </Suspense>
 
-      <Suspense fallback={null}>
-        <ForYouSection />
-      </Suspense>
+      {/* Below the fold: each block skips style/layout/paint until it nears the screen (.nz-cv in globals.css) -- the home
+          page is ~3 900 elements and a mid-range phone spent ~5 s laying them all out before it could respond. */}
+      <div className="nz-cv">
+        <Suspense fallback={null}>
+          <ForYouSection />
+        </Suspense>
+      </div>
 
-      <Suspense fallback={null}>
-        <CategoryRail slug="proteinlar" tKey="protein" />
-      </Suspense>
+      <div className="nz-cv">
+        <Suspense fallback={null}>
+          <CategoryRail slug="proteinlar" tKey="protein" />
+        </Suspense>
+      </div>
 
-      <Suspense fallback={null}>
-        <CategoryRail slug="kreatin" tKey="creatine" />
-      </Suspense>
+      <div className="nz-cv">
+        <Suspense fallback={null}>
+          <CategoryRail slug="kreatin" tKey="creatine" />
+        </Suspense>
+      </div>
 
-      <Suspense fallback={null}>
-        <CategoryRail slug="geynerlar" tKey="gainer" />
-      </Suspense>
+      <div className="nz-cv">
+        <Suspense fallback={null}>
+          <CategoryRail slug="geynerlar" tKey="gainer" />
+        </Suspense>
+      </div>
 
-      <Suspense fallback={null}>
-        <CategoryRail slug="pre-workout" tKey="preworkout" />
-      </Suspense>
+      <div className="nz-cv">
+        <Suspense fallback={null}>
+          <CategoryRail slug="pre-workout" tKey="preworkout" />
+        </Suspense>
+      </div>
 
-      <Suspense fallback={null}>
-        <GoalsSection />
-      </Suspense>
+      <div className="nz-cv">
+        <Suspense fallback={null}>
+          <GoalsSection />
+        </Suspense>
+      </div>
 
-      <Suspense fallback={null}>
-        <LoyaltyBanner />
-      </Suspense>
+      <div className="nz-cv">
+        <Suspense fallback={null}>
+          <LoyaltyBanner />
+        </Suspense>
+      </div>
 
-      <Suspense fallback={null}>
-        <CategoryRail slug="aminokislotalar" tKey="amino" />
-      </Suspense>
+      <div className="nz-cv">
+        <Suspense fallback={null}>
+          <CategoryRail slug="aminokislotalar" tKey="amino" />
+        </Suspense>
+      </div>
 
-      <Suspense fallback={null}>
-        <CategoryRail slug="yog-yoquvchilar" tKey="fatburner" />
-      </Suspense>
+      <div className="nz-cv">
+        <Suspense fallback={null}>
+          <CategoryRail slug="yog-yoquvchilar" tKey="fatburner" />
+        </Suspense>
+      </div>
 
-      <Suspense fallback={null}>
-        <CategoryRail slug="vitaminlar" tKey="vitamins" />
-      </Suspense>
+      <div className="nz-cv">
+        <Suspense fallback={null}>
+          <CategoryRail slug="vitaminlar" tKey="vitamins" />
+        </Suspense>
+      </div>
 
-      <Suspense fallback={null}>
-        <BrandStrip />
-      </Suspense>
+      <div className="nz-cv">
+        <Suspense fallback={null}>
+          <BrandStrip />
+        </Suspense>
+      </div>
 
-      <Suspense fallback={null}>
-        <ReviewsWall />
-      </Suspense>
+      <div className="nz-cv">
+        <Suspense fallback={null}>
+          <ReviewsWall />
+        </Suspense>
+      </div>
 
-      <Suspense fallback={null}>
-        <TelegramSubscribe />
-      </Suspense>
+      <div className="nz-cv">
+        <Suspense fallback={null}>
+          <TelegramSubscribe />
+        </Suspense>
+      </div>
 
-      <SocialFollow telegramUrl={site?.telegram_channel_url || null} instagramUrl={site?.instagram_url || null} />
+      <div className="nz-cv">
+        <SocialFollow telegramUrl={site?.telegram_channel_url || null} instagramUrl={site?.instagram_url || null} />
+      </div>
 
-      <Suspense fallback={null}>
-        <BlogSection />
-      </Suspense>
+      <div className="nz-cv">
+        <Suspense fallback={null}>
+          <BlogSection />
+        </Suspense>
+      </div>
 
-      <SeoIntro brand={brand.name} />
+      <div className="nz-cv">
+        <SeoIntro brand={brand.name} />
+      </div>
 
       <section className="relative mt-16 overflow-hidden rounded-[2rem] bg-gradient-to-br from-primary via-blue-600 to-indigo-700 px-6 py-12 text-center text-white shadow-2xl shadow-primary/25 sm:px-12 sm:py-16">
         <span aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />

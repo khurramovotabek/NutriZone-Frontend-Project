@@ -7,7 +7,7 @@ import { getBrand, getSearchVerification } from "@/lib/brand";
 import { SITE_URL } from "@/lib/site-url";
 import { FOUNDER } from "@/lib/founder";
 import { DEFAULT_OG_IMAGE, OG_LOCALE } from "@/lib/seo";
-import type { Locale } from "@/i18n/config";
+import { LOCALE_BOOT_SCRIPT, type Locale } from "@/i18n/config";
 import TopLoader from "@/components/TopLoader";
 import VisitBeacon from "@/components/VisitBeacon";
 import { PublicMessages } from "@/i18n/ClientMessages";
@@ -92,6 +92,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="min-h-full flex flex-col text-ink">
         {/* before hydration: marks the installed app (<html data-standalone>) and keeps the browser's install prompt */}
         <script dangerouslySetInnerHTML={{ __html: PWA_BOOT_SCRIPT }} />
+        {/* before hydration: a /ru or /en address remembers its language (LOCALE_BOOT_SCRIPT explains why not the server) */}
+        <script dangerouslySetInnerHTML={{ __html: LOCALE_BOOT_SCRIPT }} />
         <TopLoader />
         <VisitBeacon />
         <PublicMessages>

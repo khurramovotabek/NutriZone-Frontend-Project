@@ -25,3 +25,12 @@ export function localizedPath(path: string, locale: Locale): string {
   if (locale === DEFAULT_LOCALE) return clean;
   return clean === "/" ? `/${locale}` : `/${locale}${clean}`;
 }
+
+/**
+ * Inlined at the top of <body>: on a /ru or /en address, remembers that language in LOCALE_COOKIE before the page
+ * hydrates, so the plain (unprefixed) links on the page keep the visitor in it. src/proxy.ts no longer sends this
+ * cookie to a first-time anonymous visitor: a response carrying Set-Cookie is never stored by the nginx page cache
+ * (docker/nginx/host-page-cache.conf), which left every /ru and /en page -- two thirds of the sitemap -- rendered
+ * cold for each crawler visit (2-5 s). Same attributes as setLocaleCookie (partitioned inside the Telegram Web iframe).
+ */
+export const LOCALE_BOOT_SCRIPT = `(function(){try{var m=/^\\/(${PREFIXED_LOCALES.join("|")})(?:\\/|$)/.exec(location.pathname);if(!m)return;var c=/(?:^|;\\s*)${LOCALE_COOKIE}=([a-z]{2})/.exec(document.cookie);if(c&&c[1]===m[1])return;var f=false;try{f=window.self!==window.top}catch(e){f=true}var s=location.protocol==='https:';document.cookie='${LOCALE_COOKIE}='+m[1]+'; path=/; max-age=31536000'+(f&&s?'; SameSite=None; Secure; Partitioned':'; SameSite=Lax'+(s?'; Secure':''))}catch(e){}})();`;

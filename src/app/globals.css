@@ -1180,3 +1180,17 @@ html[data-standalone="ios"].dark body::before { background: #060907; }
 /* /app page: "installed" badge only inside the installed app */
 .nz-installed-only { display: none; }
 html[data-standalone] .nz-installed-only { display: inline-flex; }
+
+/* Long pages (home): a block below the fold is not styled, laid out or painted until it comes near the viewport.
+   `auto 640px` = a placeholder height until the block has rendered once, then its real height is remembered (no
+   scrollbar jumps). overflow-clip-margin keeps shadows/glows that spill past the block from being cut by the paint
+   containment content-visibility brings. Content stays in the DOM: crawlers, find-in-page and screen readers see it. */
+.nz-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+  overflow-clip-margin: 48px;
+}
+/* A section with nothing to show (e.g. "For you" for a guest) must not hold a 640px placeholder. */
+.nz-cv:empty {
+  display: none;
+}

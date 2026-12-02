@@ -95,6 +95,8 @@ export default function MediaImage({ src, alt, fit = "contain", fallbackIcon, fa
           quality={90}
           preload={preload ?? isPriority}
           loading={(preload ?? isPriority) ? undefined : loading}
+          // the <link rel=preload> alone left the <img> itself at default priority (Lighthouse "fetchpriority=high should be applied")
+          fetchPriority={(preload ?? isPriority) ? "high" : undefined}
           unoptimized={resolved.startsWith("data:")}
           onLoad={() => setStatus("loaded")}
           onError={() => {

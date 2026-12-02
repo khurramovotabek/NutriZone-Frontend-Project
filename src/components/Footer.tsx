@@ -51,7 +51,7 @@ export default async function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
           <div className="col-span-2 sm:col-span-1">
             <p className="flex items-center gap-2 text-lg font-bold tracking-tight text-ink">
-              <BrandMark className="h-7 w-7 rounded-lg text-xs" />
+              <BrandMark className="h-7 w-7 rounded-lg text-xs" alt="" />
               {brand.name}
             </p>
             <p className="mt-3 max-w-xs text-sm text-ink-muted">{t("tagline")}</p>

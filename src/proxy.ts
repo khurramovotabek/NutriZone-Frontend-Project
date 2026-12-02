@@ -26,6 +26,8 @@ const PROTECTED_PREFIXES = ["/account", "/profile", "/orders"];
 const GUEST_ONLY_PREFIXES = ["/login", "/verify-otp"];
 const ACCESS_COOKIE = "nz_access_token";
 const REFRESH_COOKIE = "nz_refresh_token";
+// The cookies that make nginx pass a page straight to Next.js (docker/nginx host-nginx-tune.sh $nz_page_cookie_skip).
+const PERSONAL_COOKIES = [ACCESS_COOKIE, REFRESH_COOKIE, "nz_cart_code", "nz_cart_token", EMBED_COOKIE, "nz_ref"];
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000";
 
 type Tokens = { access_token: string; refresh_token: string };
@@ -117,7 +119,10 @@ export async function proxy(req: NextRequest) {
   }
   // Lax on the website, partitioned inside the Telegram Web Mini App iframe (cookie-policy.ts)
   const attrs = cookieAttrs(req.cookies.get(EMBED_COOKIE)?.value === "1");
-  if (pathLocale && req.cookies.get(LOCALE_COOKIE)?.value !== pathLocale) {
+  // A first-time anonymous visitor (every crawler) gets the language cookie from LOCALE_BOOT_SCRIPT in the browser
+  // instead: a Set-Cookie here would keep the nginx page cache from ever storing a /ru or /en page.
+  const anonymousFirstVisit = !req.cookies.has(LOCALE_COOKIE) && !PERSONAL_COOKIES.some((c) => req.cookies.has(c));
+  if (pathLocale && !anonymousFirstVisit && req.cookies.get(LOCALE_COOKIE)?.value !== pathLocale) {
     response.cookies.set(LOCALE_COOKIE, pathLocale, { ...attrs, path: "/", maxAge: 60 * 60 * 24 * 365 });
   }
 
