@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
-import { BookOpen, ChevronRight, Package, Percent, SlidersHorizontal, X } from "lucide-react";
+import { BookOpen, ChevronRight, Package, Percent, SlidersHorizontal, Trophy, X } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getBlogPosts, getBrandNameMap, getCategories, getCategoryDescription, searchProducts, searchQueryString } from "@/lib/api";
 import { guidesFor } from "@/lib/category-guides";
+import { TOP_COPY, fill, topKindForCategory } from "@/lib/top-lists";
 import MediaImage from "@/components/MediaImage";
 import CatalogFeed from "@/components/CatalogFeed";
 import { EmptyState, ErrorState } from "@/components/ui";
@@ -97,6 +98,8 @@ export default async function CategoryDetailPage({ params, searchParams }: Props
   const subCategories = allCategories.filter((c) => c.parent_id === id).sort((a, b) => a.sort_order - b.sort_order);
   const otherCategories = allCategories.filter((c) => c.id !== id && c.parent_id === category.parent_id).sort((a, b) => a.sort_order - b.sort_order).slice(0, 12);
   const pageLocale = (await getLocale()) as Locale;
+  // the "best X -- top 10" ranking for this category or its nearest ancestor (/top/<kind>)
+  const topList = topKindForCategory([category, ...ancestors.slice().reverse()].map((c) => c.slugs?.uz ?? c.slug ?? ""));
   const tGoals = await getTranslations("home.goals");
   // One tap from a big category into the full catalogue filter, already narrowed to this category: its best-stocked brands,
   // the training goals its products serve, and its current deals (counts from this category's own facets).
@@ -138,6 +141,12 @@ export default async function CategoryDetailPage({ params, searchParams }: Props
         <div>
           <h1 className="text-xl font-bold tracking-tight text-ink sm:text-3xl">{category.name}</h1>
           {!loadError && <p className="mt-0.5 text-sm text-ink-muted sm:mt-1.5">{t("resultCount", { count: totalCount })}</p>}
+          {topList && (
+            <Link href={`/top/${topList.slug}`} className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+              <Trophy className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              {fill(TOP_COPY[pageLocale].listName, { noun: topList.noun[pageLocale], n: 10 })}
+            </Link>
+          )}
         </div>
         {aboutParagraphs.length > 0 && (
           <details className="group col-span-2 w-full max-w-3xl text-left">

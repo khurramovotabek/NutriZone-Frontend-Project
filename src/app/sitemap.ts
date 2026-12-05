@@ -6,6 +6,7 @@ import { productPaths, sitemapAlternates, sitemapUrl, UZ_CYRILLIC_PATH, type Loc
 import { absoluteUrl } from "@/lib/site-url";
 import { SUPPORTED_LOCALES } from "@/i18n/config";
 import { brandPath, categoryPath, entityPaths } from "@/lib/entity-paths";
+import { TOP_KINDS } from "@/lib/top-lists";
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -61,6 +62,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...localized("/loyalty", { changeFrequency: "monthly", priority: 0.6 }),
     ...localized("/blog", { changeFrequency: "weekly", priority: 0.6 }),
     ...localized("/guides", { changeFrequency: "weekly", priority: 0.8 }),
+    ...localized("/top", { lastModified: now, changeFrequency: "daily", priority: 0.8 }),
+    ...TOP_KINDS.flatMap((k) => localized(`/top/${k.slug}`, { lastModified: now, changeFrequency: "daily", priority: 0.8 })),
     ...localized("/about", { changeFrequency: "monthly", priority: 0.4 }),
     ...localized("/delivery", { changeFrequency: "monthly", priority: 0.6 }),
     ...localized("/app", { changeFrequency: "monthly", priority: 0.6 }),

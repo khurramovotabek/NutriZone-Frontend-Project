@@ -6,6 +6,7 @@ import { getStores, type StoreListItem } from "@/lib/store-api";
 import { brandPath, categoryPath } from "@/lib/entity-paths";
 import { localizedPath, type Locale } from "@/i18n/config";
 import { FOUNDER } from "@/lib/founder";
+import { TOP_KINDS } from "@/lib/top-lists";
 
 /**
  * /llms.txt (llmstxt.org): a plain-language map of the site for AI answer engines (ChatGPT search, Perplexity, Gemini,
@@ -115,6 +116,10 @@ export async function GET() {
         ]
       : []),
     ...(brands.length ? ["## Brands", brands.map((b) => `[${b.name}](${u(brandPath(b, "en"), "en")})`).join(" · "), ""] : []),
+    "## Top 10 rankings (live: best sellers in stock, with price and price per serving)",
+    `Index: ${u("/top", "en")} · Uzbek: ${u("/top")} · Russian: ${u("/top", "ru")}`,
+    ...TOP_KINDS.map((k) => `- [Best ${k.noun.en} in Tashkent — top 10](${u(`/top/${k.slug}`, "en")}) — Uzbek: ${u(`/top/${k.slug}`)} · Russian: ${u(`/top/${k.slug}`, "ru")}`),
+    "",
     "## Expert guides (sports nutrition and vitamins)",
     `- [All guides](${u("/guides")}) — also in [Russian](${u("/guides", "ru")}) and [English](${u("/guides", "en")})`,
     ...guidesUz.map((g) => `- [${g.title}](${u(`/guides/${g.slug}`)})${en.get(g.slug) ? ` — ${en.get(g.slug)} ([English](${u(`/guides/${g.slug}`, "en")}))` : ""}`),
