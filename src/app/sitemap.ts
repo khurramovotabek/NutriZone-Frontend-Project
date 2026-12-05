@@ -6,7 +6,7 @@ import { productPaths, sitemapAlternates, sitemapUrl, UZ_CYRILLIC_PATH, type Loc
 import { absoluteUrl } from "@/lib/site-url";
 import { SUPPORTED_LOCALES } from "@/i18n/config";
 import { brandPath, categoryPath, entityPaths } from "@/lib/entity-paths";
-import { TOP_KINDS } from "@/lib/top-lists";
+import { TOP_KINDS, topHref } from "@/lib/top-lists";
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -14,6 +14,12 @@ type Entry = MetadataRoute.Sitemap[number];
 function localized(path: LocalePaths, rest: Omit<Entry, "url" | "alternates"> = {}): MetadataRoute.Sitemap {
   const alternates = sitemapAlternates(path);
   return SUPPORTED_LOCALES.map((l) => ({ url: sitemapUrl(path, l), alternates, ...rest }));
+}
+
+/** `localized` plus an Uzbek Cyrillic twin (/oz/...): four entries, each naming all four as hreflang alternates. */
+function withCyrillic(path: string, cyrillicPath: string, rest: Omit<Entry, "url" | "alternates"> = {}): MetadataRoute.Sitemap {
+  const alternates = { languages: { ...sitemapAlternates(path).languages, "uz-Cyrl": absoluteUrl(cyrillicPath) } };
+  return [...SUPPORTED_LOCALES.map((l) => ({ url: sitemapUrl(path, l), alternates, ...rest })), { url: absoluteUrl(cyrillicPath), alternates, ...rest }];
 }
 
 // Rebuilt at most hourly (never only at build time -- new products must appear without a redeploy).
@@ -62,8 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...localized("/loyalty", { changeFrequency: "monthly", priority: 0.6 }),
     ...localized("/blog", { changeFrequency: "weekly", priority: 0.6 }),
     ...localized("/guides", { changeFrequency: "weekly", priority: 0.8 }),
-    ...localized("/top", { lastModified: now, changeFrequency: "daily", priority: 0.8 }),
-    ...TOP_KINDS.flatMap((k) => localized(`/top/${k.slug}`, { lastModified: now, changeFrequency: "daily", priority: 0.8 })),
+    ...[undefined, ...TOP_KINDS.map((k) => k.slug)].flatMap((slug) => withCyrillic(topHref("uz", slug), topHref("oz", slug), { lastModified: now, changeFrequency: "daily", priority: 0.8 })),
     ...localized("/about", { changeFrequency: "monthly", priority: 0.4 }),
     ...localized("/delivery", { changeFrequency: "monthly", priority: 0.6 }),
     ...localized("/app", { changeFrequency: "monthly", priority: 0.6 }),

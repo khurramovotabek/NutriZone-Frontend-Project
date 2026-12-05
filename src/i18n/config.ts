@@ -9,6 +9,8 @@ export const LOCALE_COOKIE = "nz_locale";
  * src/proxy.ts strips the prefix and passes the language on in this request header (it wins over the cookie).
  */
 export const LOCALE_HEADER = "x-nz-locale";
+/** Set by src/proxy.ts on /oz pages (Uzbek in Cyrillic script) -> <html lang="uz-Cyrl">. */
+export const SCRIPT_HEADER = "x-nz-script";
 export const PREFIXED_LOCALES: readonly Locale[] = ["ru", "en"];
 
 /** "/ru/products/x" → { locale: "ru", path: "/products/x" }; an unprefixed path has no locale of its own. */

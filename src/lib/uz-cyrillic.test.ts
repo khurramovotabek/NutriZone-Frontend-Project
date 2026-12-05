@@ -9,6 +9,8 @@ describe("toUzCyrillic", () => {
     expect(toUzCyrillic("ta'mlar, ma'no, g'alaba, choy, yog' yoquvchi")).toBe("таъмлар, маъно, ғалаба, чой, ёғ ёқувчи");
     expect(toUzCyrillic("Ekspress, energiya, hamda")).toBe("Экспресс, энергия, ҳамда");
     expect(toUzCyrillic("Ha. Mahsulotlar originalmi?")).toBe("Ҳа. Маҳсулотлар оригиналми?");
+    expect(toUzCyrillic("pullik o'rinlar yo'q, yo'l, yo'g'on")).toBe("пуллик ўринлар йўқ, йўл, йўғон");
+    expect(toUzCyrillic("molekulyar distillyatsiya, kombinatsiyalar")).toBe("молекуляр дистилляция, комбинациялар");
   });
   it("spells English loanwords the established way", () => {
     expect(toUzCyrillic("gainerlar, Creatine, 1 coin, Hydration, multivitaminlar")).toBe("гейнерлар, Креатин, 1 коин, Гидратация, мультивитаминлар");

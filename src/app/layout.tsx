@@ -7,7 +7,8 @@ import { getBrand, getSearchVerification } from "@/lib/brand";
 import { SITE_URL } from "@/lib/site-url";
 import { FOUNDER } from "@/lib/founder";
 import { DEFAULT_OG_IMAGE, OG_LOCALE } from "@/lib/seo";
-import { LOCALE_BOOT_SCRIPT, type Locale } from "@/i18n/config";
+import { headers } from "next/headers";
+import { LOCALE_BOOT_SCRIPT, SCRIPT_HEADER, type Locale } from "@/i18n/config";
 import TopLoader from "@/components/TopLoader";
 import VisitBeacon from "@/components/VisitBeacon";
 import { PublicMessages } from "@/i18n/ClientMessages";
@@ -86,9 +87,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
   const brand = await getBrand();
+  const htmlLang = (await headers()).get(SCRIPT_HEADER) === "Cyrl" ? `${locale}-Cyrl` : locale;
 
   return (
-    <html lang={locale} className="h-full antialiased" suppressHydrationWarning>
+    <html lang={htmlLang} className="h-full antialiased" suppressHydrationWarning>
       <body className="min-h-full flex flex-col text-ink">
         {/* before hydration: marks the installed app (<html data-standalone>) and keeps the browser's install prompt */}
         <script dangerouslySetInnerHTML={{ __html: PWA_BOOT_SCRIPT }} />

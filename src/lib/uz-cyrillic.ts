@@ -4,7 +4,8 @@
  * Brand and product names, domains and Latin abbreviations listed in `keep` stay as they are.
  */
 const PAIRS: Array<[string, string]> = [
-  ["o'", "ў"], ["g'", "ғ"], ["sh", "ш"], ["ch", "ч"], ["yo", "ё"], ["yu", "ю"], ["ya", "я"], ["ye", "е"],
+  // "yo'q" is й + ў, not ё + ъ; Russian loanwords in -tsiya keep their ц (kombinatsiya -> комбинация)
+  ["yo'", "йў"], ["tsiya", "ция"], ["o'", "ў"], ["g'", "ғ"], ["sh", "ш"], ["ch", "ч"], ["yo", "ё"], ["yu", "ю"], ["ya", "я"], ["ye", "е"],
 ];
 const SINGLE: Record<string, string> = {
   a: "а", b: "б", c: "с", d: "д", e: "е", f: "ф", g: "г", h: "ҳ", i: "и", j: "ж", k: "к", l: "л", m: "м", n: "н", o: "о",

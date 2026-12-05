@@ -7,6 +7,7 @@ import { getStores, type StoreListItem } from "@/lib/store-api";
 import { categoryPath } from "@/lib/entity-paths";
 import { absoluteUrl, SITE_URL } from "@/lib/site-url";
 import { KEEP_LATIN, toUzCyrillic } from "@/lib/uz-cyrillic";
+import { TOP_KINDS, fill, kindNoun, topCopy, topHref } from "@/lib/top-lists";
 
 /**
  * /oz -- the shop in Uzbek Cyrillic ("Ўзбекча"): many people still type and search in Cyrillic
@@ -103,6 +104,19 @@ export default async function UzCyrillicPage() {
             <li key={k}>
               <Link href={`/products?q=${encodeURIComponent(t(`popular.q.${k}`))}`} className="inline-block rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-ink-muted hover:border-primary/40 hover:text-primary">
                 {cy(t(`popular.label.${k}`))}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-8" aria-labelledby="oz-top">
+        <h2 id="oz-top" className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{topCopy("oz").breadcrumb}</h2>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {TOP_KINDS.map((k) => (
+            <li key={k.slug}>
+              <Link href={topHref("oz", k.slug)} className="nz-glass inline-flex rounded-full px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:text-primary">
+                {fill(topCopy("oz").listName, { noun: kindNoun(k, "oz"), n: 10 })}
               </Link>
             </li>
           ))}

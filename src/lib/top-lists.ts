@@ -168,7 +168,7 @@ export const TOP_KINDS: TopKind[] = [
   {
     slug: "pre-workout",
     category: "pre-workout",
-    noun: { uz: "pre-workout kompleksler", ru: "предтренировочные комплексы", en: "pre-workouts" },
+    noun: { uz: "pre-workout komplekslar", ru: "предтренировочные комплексы", en: "pre-workouts" },
     tips: {
       uz: [
         "Porsiyadagi kofein miqdoriga qarang (odatda 150–300 mg); birinchi marta yarim porsiyadan boshlang.",
@@ -573,4 +573,42 @@ export function sum(value: number | string | null | undefined): string {
   const n = typeof value === "string" ? Number(value) : value;
   if (n == null || !Number.isFinite(n)) return "—";
   return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+
+/* ------------------------------------------------------------------------------------------------------------------
+ * Uzbek Cyrillic ("oz"): the same pages at /oz/top/<kind> for people who search in Cyrillic ("энг яхши протеин",
+ * "креатин нархи"). Every string is the Latin Uzbek copy transliterated (lib/uz-cyrillic.ts), so the two never drift.
+ * ------------------------------------------------------------------------------------------------------------------ */
+import { KEEP_LATIN, toUzCyrillic } from "@/lib/uz-cyrillic";
+
+export type TopLang = Locale | "oz";
+
+const KEEP_IN_TOP = [...KEEP_LATIN, "Protein", "Creapure", "EPA", "DHA", "IFOS", "IU", "EAA", "D3", "K2", "B6", "25(OH)D", "lean gainer", "Whey", "UZS"];
+/** Transliterates `text`; `{placeholders}` stay as they are for `fill`. */
+export const cyr = (text: string, keep: string[] = []) =>
+  text.split(/(\{\w+\})/).map((part, i) => (i % 2 ? part : toUzCyrillic(part, [...KEEP_IN_TOP, ...keep]))).join("");
+
+const OZ_COPY: Record<string, string> = Object.fromEntries(Object.entries(TOP_COPY.uz).map(([k, v]) => [k, cyr(v)]));
+
+export function topCopy(lang: TopLang): Record<string, string> {
+  return lang === "oz" ? OZ_COPY : TOP_COPY[lang];
+}
+
+export function kindNoun(kind: TopKind, lang: TopLang): string {
+  return lang === "oz" ? cyr(kind.noun.uz) : kind.noun[lang];
+}
+
+export function kindTips(kind: TopKind, lang: TopLang): string[] {
+  return lang === "oz" ? kind.tips.uz.map((t) => cyr(t)) : kind.tips[lang];
+}
+
+export function kindFaq(kind: TopKind, lang: TopLang): { q: string; a: string } {
+  return lang === "oz" ? { q: cyr(kind.faq.uz.q), a: cyr(kind.faq.uz.a) } : kind.faq[lang];
+}
+
+/** Where a ranking page lives in each language: /top/x, /ru/top/x, /en/top/x and /oz/top/x. */
+export function topHref(lang: TopLang, slug?: string): string {
+  const path = slug ? `/top/${slug}` : "/top";
+  if (lang === "oz") return `/oz${path}`;
+  return lang === "uz" ? path : `/${lang}${path}`;
 }

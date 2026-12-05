@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { clientIpFrom } from "@/lib/client-ip";
 import { isSafeRedirectPath } from "@/lib/safe-redirect";
-import { DEFAULT_LOCALE, LOCALE_COOKIE, LOCALE_HEADER, splitLocalePath } from "@/i18n/config";
+import { DEFAULT_LOCALE, LOCALE_COOKIE, LOCALE_HEADER, SCRIPT_HEADER, splitLocalePath } from "@/i18n/config";
 import { EMBED_COOKIE, cookieAttrs } from "@/lib/cookie-policy";
 
 /**
@@ -79,8 +79,13 @@ export async function proxy(req: NextRequest) {
   const pass = () => {
     // The language header is ours alone: set from the address, never passed on from a client.
     const headers = new Headers(req.headers);
+    // /oz pages are Uzbek in Cyrillic script: Uzbek chrome whatever the cookie says, and <html lang="uz-Cyrl">
+    const cyrillic = /^\/oz(?:\/|$)/.test(req.nextUrl.pathname);
     if (pathLocale) headers.set(LOCALE_HEADER, pathLocale);
+    else if (cyrillic) headers.set(LOCALE_HEADER, DEFAULT_LOCALE);
     else headers.delete(LOCALE_HEADER);
+    if (cyrillic) headers.set(SCRIPT_HEADER, "Cyrl");
+    else headers.delete(SCRIPT_HEADER);
     // next.config.ts rewrites /ru/x → /x after this; only the language travels from here.
     return NextResponse.next({ request: { headers } });
   };

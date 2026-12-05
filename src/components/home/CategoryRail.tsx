@@ -30,7 +30,7 @@ export default async function CategoryRail({ slug, tKey }: { slug: string; tKey:
           categoryId: category.id,
           inStock: true,
           sort: "-popularity",
-          pageSize: 10,
+          pageSize: 6, // 6 on a phone (+ "see all"), 3x2 on a tablet, 5 on desktop: 10 cards per shelf x 7 shelves made the home page 4 000 DOM nodes to hydrate
           locale,
         }),
         getBrandNameMap(),
@@ -62,7 +62,7 @@ export default async function CategoryRail({ slug, tKey }: { slug: string; tKey:
       />
       <div className="nz-snap-row -mx-4 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-5">
         {products.map((product, idx) => (
-          <div key={product.id} className={`w-[46%] shrink-0 snap-start sm:w-auto ${idx >= 6 ? "sm:hidden" : idx === 5 ? "lg:hidden" : ""}`}>
+          <div key={product.id} className={`w-[46%] shrink-0 snap-start sm:w-auto ${idx === 5 ? "lg:hidden" : ""}`}>
             <ProductCard product={product} brandName={brandNames[product.brand_id ?? ""] ?? null} />
           </div>
         ))}

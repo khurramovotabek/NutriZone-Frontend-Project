@@ -232,7 +232,10 @@ export default function HeroSlider({ banners }: { banners: Banner[] }) {
               src={b.image_url}
               alt=""
               fit="cover"
-              loading={isNeighbor ? "eager" : "lazy"}
+              // Server render: only slide 1 is eager. React 19 preloads every non-lazy <img> it streams, so eager
+              // neighbours put three hero photos in <head> racing the LCP one; after the first slide change they turn
+              // eager so the next slide is decoded before it shows.
+              loading={i === 0 || (index !== 0 && isNeighbor) ? "eager" : "lazy"}
               // only the first slide is the LCP image: preloading the neighbours too made three hero photos race
               preload={i === 0}
               sizes="(max-width: 1280px) 100vw, 1280px"
