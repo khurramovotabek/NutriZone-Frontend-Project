@@ -10,7 +10,8 @@ import ProductGrid from "@/components/ProductGrid";
 
 export async function generateMetadata() {
   const t = await getTranslations("wishlist");
-  return { title: t("title") };
+  // a personal list: nothing for a search engine to index
+  return { title: t("title"), robots: { index: false, follow: false } };
 }
 
 export default async function WishlistPage() {

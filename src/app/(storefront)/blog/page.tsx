@@ -6,7 +6,10 @@ import { getBlogCategories, getBlogPosts } from "@/lib/api";
 import { EmptyState, ErrorState } from "@/components/ui";
 import FullBleedImage from "@/components/FullBleedImage";
 import CatalogPagination from "@/components/CatalogPagination";
-import { pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, SITE_URL } from "@/lib/site-url";
+import { localizedPath, type Locale } from "@/i18n/config";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("seo");
@@ -62,6 +65,26 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([{ name: t("home"), path: "/" }, { name: t("title"), path: "/blog" }], locale as Locale),
+          {
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            name: t("title"),
+            url: absoluteUrl(localizedPath("/blog", locale as Locale)),
+            inLanguage: locale,
+            publisher: { "@id": `${SITE_URL}/#organization` },
+            blogPost: (data?.data ?? []).map((p) => ({
+              "@type": "BlogPosting",
+              headline: p.title,
+              url: absoluteUrl(localizedPath(`/blog/${p.slug}`, locale as Locale)),
+              ...(p.published_at ? { datePublished: p.published_at } : {}),
+              ...(p.cover_image_url ? { image: p.cover_image_url } : {}),
+            })),
+          },
+        ]}
+      />
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-ink sm:text-3xl">{t("title")}</h1>
         {!loadError && data && data.pagination && data.pagination.total_count > 0 && (

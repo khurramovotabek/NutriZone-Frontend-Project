@@ -4,7 +4,9 @@ import { ArrowRight, CalendarClock, CheckCircle2, ChevronDown, MapPinned, Packag
 import { getLocale } from "next-intl/server";
 import { deliveryInfo } from "@/lib/delivery-info";
 import { internalTokenHeader } from "@/lib/internal-token";
-import { pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import type { Locale } from "@/i18n/config";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000";
 
@@ -46,6 +48,8 @@ function money(value: string | null | undefined, currency: string): string {
 const PAY_LOGOS = ["payme", "click", "uzum", "uzcard", "humo"] as const;
 
 /** `/delivery` -- delivery & payment explained in plain words; the banner and the footer link here. */
+const HOME: Record<Locale, string> = { uz: "Bosh sahifa", ru: "Главная", en: "Home" };
+
 export default async function DeliveryPage() {
   const locale = await getLocale();
   const t = deliveryInfo(locale);
@@ -64,6 +68,16 @@ export default async function DeliveryPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([{ name: HOME[locale as Locale] ?? HOME.uz, path: "/" }, { name: t.title, path: "/delivery" }], locale as Locale),
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: t.faq.map((f) => ({ "@type": "Question", name: fill(f.q), acceptedAnswer: { "@type": "Answer", text: fill(f.a) } })),
+          },
+        ]}
+      />
       {/* Hero */}
       <section className="relative overflow-hidden rounded-3xl bg-[linear-gradient(135deg,color-mix(in_srgb,var(--nz-primary)_92%,black),color-mix(in_srgb,var(--nz-success)_70%,black))] px-5 py-10 text-white sm:px-10 sm:py-14">
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10 blur-3xl" />

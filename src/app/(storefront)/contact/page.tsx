@@ -1,14 +1,17 @@
 import { ArrowRight, BookOpen, Camera, Clock, Mail, MapPin, MessageCircle, Package, Phone, Send, ShoppingBag } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import JsonLd from "@/components/JsonLd";
+import { absoluteUrl, SITE_URL } from "@/lib/site-url";
+import { localizedPath, type Locale } from "@/i18n/config";
 import { getPublicSiteSettings } from "@/lib/settings-api";
 import { ErrorState } from "@/components/ui";
 import ContactForm from "@/components/ContactForm";
 import ContactChannelCard from "@/components/contact/ContactChannelCard";
 import ContactSpotlight from "@/components/contact/ContactSpotlight";
 import { getBrand } from "@/lib/brand";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [tSeo, { name }] = await Promise.all([getTranslations("seo"), getBrand()]);
@@ -54,8 +57,22 @@ export default async function ContactPage() {
     { href: "/about", icon: BookOpen, title: t("help.aboutTitle"), body: t("help.aboutBody") },
   ];
 
+  const locale = (await getLocale()) as Locale;
+  const jsonLd = [
+    breadcrumbJsonLd([{ name: tNav("home"), path: "/" }, { name: tNav("contact"), path: "/contact" }], locale),
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      url: absoluteUrl(localizedPath("/contact", locale)),
+      name: t("heroTitle"),
+      inLanguage: locale,
+      about: { "@id": `${SITE_URL}/#organization` },
+    },
+  ];
+
   return (
     <ContactSpotlight className="relative isolate overflow-hidden">
+      <JsonLd data={jsonLd} />
       {/* Ambient light behind the glass -- purely decorative. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="nz-orb left-[-8%] top-[-6%] h-[380px] w-[380px] bg-primary/25" />

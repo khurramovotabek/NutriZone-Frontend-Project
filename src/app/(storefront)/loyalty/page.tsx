@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SignupGiftBanner from "@/components/loyalty/SignupGiftBanner";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import JsonLd from "@/components/JsonLd";
+import type { Locale } from "@/i18n/config";
 import { getLoyaltyTiers, type LoyaltyTier } from "@/lib/loyalty-api";
 import ContactSpotlight from "@/components/contact/ContactSpotlight";
 import LoyaltyExperience from "@/components/loyalty/LoyaltyExperience";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("seo");
@@ -32,6 +34,7 @@ export default async function LoyaltyPage() {
       </div>
 
       <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:pt-14">
+        <JsonLd data={breadcrumbJsonLd([{ name: tNav("home"), path: "/" }, { name: t("title"), path: "/loyalty" }], (await getLocale()) as Locale)} />
         <nav aria-label="Breadcrumb" className="mb-10 flex items-center gap-1.5 text-xs text-ink-muted">
           <Link href="/" className="transition-colors hover:text-primary">
             {tNav("home")}

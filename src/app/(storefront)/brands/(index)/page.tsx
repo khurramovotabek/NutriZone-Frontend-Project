@@ -8,7 +8,11 @@ import BrandsGrid from "@/components/BrandsGrid";
 import TrustBar from "@/components/TrustBar";
 import { EmptyState, ErrorState } from "@/components/ui";
 import { getBrand } from "@/lib/brand";
-import { pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { brandPath } from "@/lib/entity-paths";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, SITE_URL } from "@/lib/site-url";
+import { localizedPath, type Locale } from "@/i18n/config";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, { name }] = await Promise.all([getTranslations("seo"), getBrand()]);
@@ -37,6 +41,24 @@ export default async function BrandsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-16 pt-5 sm:py-10">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([{ name: tNav("home"), path: "/" }, { name: t("title"), path: "/brands" }], locale as Locale),
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: t("title"),
+            url: absoluteUrl(localizedPath("/brands", locale as Locale)),
+            isPartOf: { "@id": `${SITE_URL}/#website` },
+            publisher: { "@id": `${SITE_URL}/#organization` },
+            mainEntity: {
+              "@type": "ItemList",
+              numberOfItems: brands.length,
+              itemListElement: brands.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.name, url: absoluteUrl(localizedPath(brandPath(b, locale), locale as Locale)) })),
+            },
+          },
+        ]}
+      />
       <nav aria-label={t("breadcrumbLabel")} className="mb-4 flex sm:mb-6 items-center gap-1.5 text-sm text-ink-soft">
         <Link href="/" className="transition-colors hover:text-primary">
           {tNav("home")}
