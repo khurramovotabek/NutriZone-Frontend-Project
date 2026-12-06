@@ -98,7 +98,7 @@
       "discount": "Chegirma va coins",
       "deliveryAddress": "Yetkazib berish manzili",
       "paymentMethod": "To'lov usuli",
-      "paymentCash": "Naqd",
+      "paymentCash": "Operator orqali",
       "needHelpTitle": "Buyurtma bo'yicha savol bormi?",
       "needHelpText": "Yordam chatida yozing — buyurtma raqamini ko'rsating.",
       "contactSupport": "Yordam chati",
@@ -256,9 +256,9 @@
     "cancelledDescription": "Ushbu buyurtma bekor qilingan.",
     "unknownTitle": "Buyurtma holati mavjud emas",
     "unknownDescription": "Ushbu buyurtmaning joriy holatini aniqlab bo'lmadi.",
-    "codTitle": "Naqd to'lov",
-    "codDescription": "Buyurtma uchun naqd pul bilan to'laysiz.",
-    "codPickupTitle": "Naqd to'lov",
+    "codTitle": "Operator orqali to'lov",
+    "codDescription": "To'lov tafsilotlarini operator buyurtmani tasdiqlashda aytadi.",
+    "codPickupTitle": "Do'konda to'lov",
     "codPickupDescription": "Do'konda naqd yoki karta bilan to'laysiz."
   },
   "common": {
@@ -736,7 +736,7 @@
     "deliveryText": "Butun O'zbekiston bo'ylab, buyurtma tasdiqlangach",
     "deliveryRatesText": "Toshkent shahri — {tashkent} gacha, viloyatlar — {regions} dan. Olib ketish bepul.",
     "paymentTitle": "To'lov",
-    "paymentText": "Naqd yoki onlayn karta",
+    "paymentText": "Onlayn karta yoki operator orqali",
     "originalTitle": "100% original",
     "originalText": "Rasmiy distribyutorlardan",
     "coinsEarn": "Bu xariddan coins to'planadi",
@@ -1027,8 +1027,8 @@
       "payReview": "To'lov va tasdiqlash"
     },
     "paymentMethod": "To'lov usuli",
-    "cashOnDelivery": "Naqd",
-    "cashOnDeliveryDescription": "Naqd pul bilan to'laysiz.",
+    "cashOnDelivery": "Operator orqali",
+    "cashOnDeliveryDescription": "To'lov tafsilotlarini operator buyurtmani tasdiqlashda aytadi.",
     "breadcrumbLabel": "Yo'l ko'rsatuvchi",
     "breadcrumbCart": "Savat",
     "couponLabel": "Kupon kodi",
@@ -1097,7 +1097,7 @@
     "pay": {
       "title": "To'lov usuli",
       "desc": {
-        "cash": "Naqd pul bilan to'lash",
+        "cash": "Tafsilotlarni operator tasdiqlashda aytadi",
         "payme": "Payme ilovasi yoki istalgan karta",
         "click": "Click Up ilovasi yoki karta",
         "uzum": "Uzum Bank ilovasi orqali",
@@ -1109,7 +1109,7 @@
       "test": "Test",
       "outOfLimit": "Bu summa uchun mavjud emas",
       "secure": "To'lov {name} ning xavfsiz sahifasida amalga oshiriladi — karta ma'lumotlaringiz bizda saqlanmaydi.",
-      "secureCash": "To'lov naqd pul bilan qabul qilinadi.",
+      "secureCash": "Operator buyurtmani qo'ng'iroq orqali tasdiqlaydi va to'lov tafsilotlarini aytadi.",
       "placeAndPay": "Buyurtma berish va to'lash",
       "redirecting": "To'lov sahifasiga o'tilmoqda…",
       "startFailed": "Buyurtma yaratildi, lekin to'lov sahifasini ochib bo'lmadi. Buyurtma sahifasidan qayta urinib ko'ring.",
@@ -1180,7 +1180,7 @@
       "number": "Buyurtma raqami",
       "call": "Operatorimiz tez orada {phone} raqamiga qo'ng'iroq qilib, buyurtmani tasdiqlaydi.",
       "total": "Jami",
-      "payCash": "To'lov: qabul qilganda naqd yoki karta orqali",
+      "payCash": "To'lov: tafsilotlarini operator tasdiqlash qo'ng'irog'ida aytadi",
       "continue": "Xaridni davom ettirish",
       "myOrder": "Buyurtmani ko'rish"
     },
@@ -1211,8 +1211,8 @@
       "label": "Nega NutriZone",
       "originalTitle": "100% original",
       "originalText": "Rasmiy yetkazib beruvchilardan, elektron chek bilan",
-      "payTitle": "To'lov qabul qilganda",
-      "payText": "Avval mahsulotni ko'rasiz, keyin to'laysiz",
+      "payTitle": "Operator tasdiqlaydi",
+      "payText": "Buyurtmani qo'ng'iroq orqali tasdiqlab, savollaringizga javob beramiz",
       "swapTitle": "Almashtirish kafolati",
       "swapText": "Muhri buzilgan yoki noto'g'ri mahsulotni almashtiramiz",
       "help": "Savolingiz bormi?",
@@ -3823,7 +3823,7 @@
       "q4": "NutriZone Coins nima?",
       "a4": "Bu sodiqlik dasturi: har bir xariddan keshbek coin olasiz, darajangiz oshgani sari foiz ham oshadi. 1 coin = 1 so'm — keyingi buyurtmaning bir qismini coin bilan to'laysiz.",
       "q5": "Qanday to'lash mumkin?",
-      "a5": "Naqd pul yoki karta orqali. Hozir mavjud to'lov usullari buyurtmani rasmiylashtirishda ko'rsatiladi."
+      "a5": "Buyurtma berganingizdan so'ng operator qo'ng'iroq qilib, buyurtmani tasdiqlaydi va to'lov tafsilotlarini aytadi. Payme, Click va Uzum orqali onlayn to'lov ham rasmiylashtirishda ko'rsatiladi."
     },
     "popular": {
       "title": "Ommabop qidiruvlar",

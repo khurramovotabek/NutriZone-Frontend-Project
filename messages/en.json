@@ -98,7 +98,7 @@
       "discount": "Discount & coins",
       "deliveryAddress": "Delivery address",
       "paymentMethod": "Payment method",
-      "paymentCash": "Cash",
+      "paymentCash": "Via operator",
       "needHelpTitle": "Question about this order?",
       "needHelpText": "Message support chat and mention your order number.",
       "contactSupport": "Support chat",
@@ -256,9 +256,9 @@
     "cancelledDescription": "This order was cancelled.",
     "unknownTitle": "Order status unavailable",
     "unknownDescription": "We could not determine the current status of this order.",
-    "codTitle": "Cash payment",
-    "codDescription": "You pay for the order in cash.",
-    "codPickupTitle": "Cash payment",
+    "codTitle": "Payment via operator",
+    "codDescription": "The operator gives the payment details when confirming your order.",
+    "codPickupTitle": "Pay at the store",
     "codPickupDescription": "At the store — cash or card."
   },
   "common": {
@@ -736,7 +736,7 @@
     "deliveryText": "Across Uzbekistan once your order is confirmed",
     "deliveryRatesText": "Tashkent city up to {tashkent}, regions from {regions}. Pickup is free.",
     "paymentTitle": "Payment",
-    "paymentText": "Cash or card online",
+    "paymentText": "Card online or via operator",
     "originalTitle": "100% original",
     "originalText": "From official distributors",
     "coinsEarn": "This purchase earns you coins",
@@ -1027,8 +1027,8 @@
       "payReview": "Payment & confirmation"
     },
     "paymentMethod": "Payment Method",
-    "cashOnDelivery": "Cash",
-    "cashOnDeliveryDescription": "Pay in cash.",
+    "cashOnDelivery": "Via operator",
+    "cashOnDeliveryDescription": "The operator gives the payment details when confirming your order.",
     "breadcrumbLabel": "Breadcrumb",
     "breadcrumbCart": "Cart",
     "couponLabel": "Coupon Code",
@@ -1097,7 +1097,7 @@
     "pay": {
       "title": "Payment method",
       "desc": {
-        "cash": "Pay in cash",
+        "cash": "Details given by the operator on confirmation",
         "payme": "Payme app or any card",
         "click": "Click Up app or card",
         "uzum": "Through the Uzum Bank app",
@@ -1109,7 +1109,7 @@
       "test": "Test",
       "outOfLimit": "Not available for this amount",
       "secure": "You pay on {name}'s secure page — we never store your card details.",
-      "secureCash": "Payment is accepted in cash.",
+      "secureCash": "The operator confirms your order by phone and gives the payment details.",
       "placeAndPay": "Place order and pay",
       "redirecting": "Taking you to the payment page…",
       "startFailed": "Your order was created, but the payment page couldn't be opened. Try again from the order page.",
@@ -1180,7 +1180,7 @@
       "number": "Order number",
       "call": "Our operator will call {phone} shortly to confirm the order.",
       "total": "Total",
-      "payCash": "Payment: cash or card on delivery",
+      "payCash": "Payment: the operator gives the details on the confirmation call",
       "continue": "Continue shopping",
       "myOrder": "View order"
     },
@@ -1211,8 +1211,8 @@
       "label": "Why NutriZone",
       "originalTitle": "100% original",
       "originalText": "From official suppliers, with an electronic receipt",
-      "payTitle": "Pay on delivery",
-      "payText": "See the product first, then pay",
+      "payTitle": "Confirmed by an operator",
+      "payText": "We confirm your order by phone and answer your questions",
       "swapTitle": "Exchange guarantee",
       "swapText": "We replace a product with a broken seal or the wrong item",
       "help": "Have a question?",
@@ -3823,7 +3823,7 @@
       "q4": "What are NutriZone Coins?",
       "a4": "Our loyalty programme: every purchase earns cashback coins, and the rate grows with your tier. 1 coin = 1 so'm — pay part of your next order with coins.",
       "q5": "How can I pay?",
-      "a5": "In cash or by card. The payment methods available right now are shown at checkout."
+      "a5": "After you place an order, an operator calls to confirm it and gives the payment details. Online payment via Payme, Click and Uzum is also offered at checkout."
     },
     "popular": {
       "title": "Popular searches",

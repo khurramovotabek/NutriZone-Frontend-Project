@@ -65,7 +65,7 @@ const uz: TermsText = {
       title: "4. Narxlar va to'lov",
       items: [
         "Narxlar O'zbekiston so'mida ko'rsatiladi. Buyurtma narxi uni rasmiylashtirish paytida qayd etiladi va keyinchalik o'zgarmaydi.",
-        "To'lov usullari: naqd pul (kuryerga yoki filialda), shuningdek Payme, Click, Uzum Bank tizimlari va Uzcard/Humo kartalari orqali onlayn to'lov.",
+        "To'lov usullari: filialda naqd yoki karta, shuningdek Payme, Click, Uzum Bank tizimlari va Uzcard/Humo kartalari orqali onlayn to'lov.",
         "Onlayn to'lov to'lov tizimining himoyalangan sahifasida amalga oshiriladi. Karta ma'lumotlari Sotuvchiga uzatilmaydi.",
         "Onlayn to'lov tanlangan, ammo belgilangan muddatda to'lanmagan buyurtma avtomatik ravishda bekor qilinishi mumkin; Xaridorga oldindan eslatma yuboriladi.",
         "Har bir xarid uchun elektron chek beriladi; qonunchilikda nazarda tutilgan hollarda chek fiskallashtiriladi.",
@@ -189,7 +189,7 @@ const ru: TermsText = {
       title: "4. Цены и оплата",
       items: [
         "Цены указаны в узбекских сумах. Цена заказа фиксируется в момент оформления и далее не меняется.",
-        "Способы оплаты: наличными (курьеру или в филиале), а также онлайн через Payme, Click, Uzum Bank и картами Uzcard/Humo.",
+        "Способы оплаты: в филиале наличными или картой, а также онлайн через Payme, Click, Uzum Bank и картами Uzcard/Humo.",
         "Онлайн-оплата проходит на защищённой странице платёжной системы. Данные карты Продавцу не передаются.",
         "Заказ с выбранной онлайн-оплатой, не оплаченный в установленный срок, может быть автоматически отменён; Покупатель заранее получает напоминание.",
         "На каждую покупку выдаётся электронный чек; в предусмотренных законом случаях чек фискализируется.",
@@ -313,7 +313,7 @@ const en: TermsText = {
       title: "4. Prices and payment",
       items: [
         "Prices are in Uzbek so'm. The order price is fixed when the order is placed and does not change afterwards.",
-        "Payment methods: cash (to the courier or in store) and online via Payme, Click, Uzum Bank and Uzcard/Humo cards.",
+        "Payment methods: cash or card in store and online via Payme, Click, Uzum Bank and Uzcard/Humo cards.",
         "Online payment takes place on the payment system's secure page. Card details are never passed to the Seller.",
         "An order with online payment that is not paid within the set time may be cancelled automatically; the Buyer receives a reminder first.",
         "An electronic receipt is issued for every purchase; receipts are fiscalised where the law requires.",
