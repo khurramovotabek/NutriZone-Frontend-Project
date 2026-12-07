@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, CalendarClock, CheckCircle2, ChevronDown, MapPinned, PackageCheck, PackageOpen, ShoppingBag, Store, Truck, Wallet, PhoneCall } from "lucide-react";
+import { ArrowRight, CalendarClock, CheckCircle2, ChevronDown, MapPinned, PackageCheck, PackageOpen, ShoppingBag, Store, Truck, Wallet, Banknote } from "lucide-react";
 import { getLocale } from "next-intl/server";
 import { deliveryInfo } from "@/lib/delivery-info";
 import { internalTokenHeader } from "@/lib/internal-token";
@@ -193,7 +193,7 @@ export default async function DeliveryPage() {
             <img key={p} src={`/payments/${p}.svg`} alt={p} className="h-10 w-[66px] rounded-lg shadow-sm" />
           ))}
           <span className="inline-flex h-10 items-center gap-2 rounded-lg bg-surface-2 px-3 text-sm font-medium text-ink">
-            <PhoneCall className="h-4 w-4 text-primary" aria-hidden="true" />
+            <Banknote className="h-4 w-4 text-primary" aria-hidden="true" />
             {t.paymentCash}
           </span>
         </div>

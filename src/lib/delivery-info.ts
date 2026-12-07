@@ -55,7 +55,7 @@ const uz: DeliveryInfoText = {
   workingDays: "Muddat buyurtma tasdiqlangan paytdan boshlab ish kunlarida hisoblanadi — dam olish va bayram kunlari kirmaydi.",
   paymentTitle: "To'lov usullari",
   paymentLead: "Payme, Click, Uzum orqali onlayn yoki operator tasdiqlash qo'ng'irog'ida aytgan usulda to'laysiz.",
-  paymentCash: "Operator orqali",
+  paymentCash: "Naqd — operator aloqaga chiqadi",
   faqTitle: "Ko'p beriladigan savollar",
   faq: [
     { q: "«Ish kuni» nima degani?", a: "Muddat buyurtma tasdiqlangan kundan boshlab hisoblanadi, dam olish va bayram kunlari kirmaydi. Masalan, Toshkentda juma kuni tasdiqlangan buyurtma keyingi ish kunida yetkaziladi." },
@@ -93,7 +93,7 @@ const ru: DeliveryInfoText = {
   workingDays: "Срок считается в рабочих днях с момента подтверждения заказа — выходные и праздники не входят.",
   paymentTitle: "Способы оплаты",
   paymentLead: "Онлайн через Payme, Click, Uzum или способом, который оператор назовёт при подтверждении.",
-  paymentCash: "Через оператора",
+  paymentCash: "Наличные — оператор свяжется с вами",
   faqTitle: "Частые вопросы",
   faq: [
     { q: "Что значит «рабочий день»?", a: "Срок отсчитывается со дня подтверждения заказа, выходные и праздники не учитываются. Например, заказ по Ташкенту, подтверждённый в пятницу, доставим в следующий рабочий день." },
@@ -131,7 +131,7 @@ const en: DeliveryInfoText = {
   workingDays: "Times are counted in working days from the moment the order is confirmed — weekends and public holidays are not included.",
   paymentTitle: "Payment methods",
   paymentLead: "Pay online via Payme, Click, Uzum, or the way the operator tells you on the confirmation call.",
-  paymentCash: "Via operator",
+  paymentCash: "Cash — an operator will contact you",
   faqTitle: "Frequently asked questions",
   faq: [
     { q: "What does «working day» mean?", a: "The time is counted from the day the order is confirmed; weekends and holidays don't count. For example, a Tashkent order confirmed on Friday arrives on the next working day." },
