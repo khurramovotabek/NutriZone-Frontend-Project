@@ -7,6 +7,7 @@ import { brandPath, categoryPath } from "@/lib/entity-paths";
 import { localizedPath, type Locale } from "@/i18n/config";
 import { FOUNDER } from "@/lib/founder";
 import { TOP_KINDS } from "@/lib/top-lists";
+import { CITIES, cityHref } from "@/lib/city-pages";
 
 /**
  * /llms.txt (llmstxt.org): a plain-language map of the site for AI answer engines (ChatGPT search, Perplexity, Gemini,
@@ -119,6 +120,10 @@ export async function GET() {
     "## Top 10 rankings (live: best sellers in stock, with price and price per serving)",
     `Index: ${u("/top", "en")} · Uzbek: ${u("/top")} · Russian: ${u("/top", "ru")} · Uzbek Cyrillic: ${absoluteUrl("/oz/top")}`,
     ...TOP_KINDS.map((k) => `- [Best ${k.noun.en} in Tashkent — top 10](${u(`/top/${k.slug}`, "en")}) — Uzbek: ${u(`/top/${k.slug}`)} · Russian: ${u(`/top/${k.slug}`, "ru")} · Ўзбекча: ${absoluteUrl(`/oz/top/${k.slug}`)}`),
+    "",
+    "## Sports nutrition by city (live: stores in the city, delivery price and time, best sellers)",
+    `Index: ${u(cityHref(), "en")} · Uzbek: ${u(cityHref())} · Russian: ${u(cityHref(), "ru")}`,
+    ...CITIES.map((c) => `- [Sports nutrition in ${c.name.en}](${u(cityHref(c.slug), "en")}) — Uzbek: ${u(cityHref(c.slug))} · Russian: ${u(cityHref(c.slug), "ru")}`),
     "",
     "## Expert guides (sports nutrition and vitamins)",
     `- [All guides](${u("/guides")}) — also in [Russian](${u("/guides", "ru")}) and [English](${u("/guides", "en")})`,

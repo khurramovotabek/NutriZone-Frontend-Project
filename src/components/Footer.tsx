@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Clock, FileSignature, Mail, MapPin, Phone, Send, ShieldCheck } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { TOP_COPY } from "@/lib/top-lists";
+import { cityCopy, cityHref } from "@/lib/city-pages";
 import type { Locale } from "@/i18n/config";
 import BrandMark from "@/components/BrandMark";
 import { getBrand } from "@/lib/brand";
@@ -79,6 +80,7 @@ export default async function Footer() {
               <li><Link href="/brands" className={link}>{t("brands")}</Link></li>
               <li><Link href="/stores" className={link}>{t("stores")}</Link></li>
               <li><Link href="/loyalty" className={link}>{t("loyaltyProgram")}</Link></li>
+              <li><Link href={cityHref()} className={link}>{cityCopy(await getLocale()).breadcrumb}</Link></li>
               <li><Link href="/top" className={link}>{(TOP_COPY[(await getLocale()) as Locale] ?? TOP_COPY.uz).breadcrumb}</Link></li>
               <li><Link href="/guides" className={link}>{tGuides("title")}</Link></li>
               <li><Link href="/blog" className={link}>{tBlog("title")}</Link></li>

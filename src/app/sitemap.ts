@@ -7,6 +7,7 @@ import { absoluteUrl } from "@/lib/site-url";
 import { SUPPORTED_LOCALES } from "@/i18n/config";
 import { brandPath, categoryPath, entityPaths } from "@/lib/entity-paths";
 import { TOP_KINDS, topHref } from "@/lib/top-lists";
+import { CITIES, cityHref } from "@/lib/city-pages";
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -69,6 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...localized("/blog", { changeFrequency: "weekly", priority: 0.6 }),
     ...localized("/guides", { changeFrequency: "weekly", priority: 0.8 }),
     ...[undefined, ...TOP_KINDS.map((k) => k.slug)].flatMap((slug) => withCyrillic(topHref("uz", slug), topHref("oz", slug), { lastModified: now, changeFrequency: "daily", priority: 0.8 })),
+    ...[undefined, ...CITIES.map((c) => c.slug)].flatMap((slug) => localized(cityHref(slug), { lastModified: now, changeFrequency: "daily", priority: 0.8 })),
     ...localized("/about", { changeFrequency: "monthly", priority: 0.4 }),
     ...localized("/delivery", { changeFrequency: "monthly", priority: 0.6 }),
     ...localized("/app", { changeFrequency: "monthly", priority: 0.6 }),
