@@ -5,6 +5,7 @@ import { getLocale } from "next-intl/server";
 import { deliveryInfo } from "@/lib/delivery-info";
 import { internalTokenHeader } from "@/lib/internal-token";
 import JsonLd from "@/components/JsonLd";
+import CityLinks from "@/components/city/CityLinks";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import type { Locale } from "@/i18n/config";
 
@@ -197,6 +198,8 @@ export default async function DeliveryPage() {
           </span>
         </div>
       </section>
+
+      <CityLinks lang={locale as Locale} />
 
       {/* FAQ */}
       <section className="mt-12">

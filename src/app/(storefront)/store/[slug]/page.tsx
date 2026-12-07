@@ -24,6 +24,7 @@ import { getBrand } from "@/lib/brand";
 import { pageMetadata } from "@/lib/seo";
 import type { Locale } from "@/i18n/config";
 import StoreJsonLd from "@/components/StoreJsonLd";
+import { cityByStoreName, cityHref } from "@/lib/city-pages";
 
 const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
 
@@ -102,6 +103,7 @@ export default async function StoreDetailPage({ params }: { params: Promise<{ sl
   // Yandex route -- the navigator people in Uzbekistan actually use (Google stays one tap away in MapLinks)
   const mapUrl = hasCoordinates ? yandexRouteUrl(store.latitude!, store.longitude!) : null;
   const locationLine = [store.city, store.district].filter(Boolean).join(", ");
+  const cityPage = cityByStoreName(store.city);
   // the branch's own cards on the map services: reviews there are what ranks a store in "near me" map results
   const mapCards = [
     store.google_maps_url && { href: store.google_maps_url, label: t("mapCardGoogle"), color: "#4285F4" },
@@ -189,7 +191,14 @@ export default async function StoreDetailPage({ params }: { params: Promise<{ sl
                   {locationLine && (
                     <span className="flex items-center gap-1">
                       <MapPin className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                      {locationLine}
+                      {cityPage ? (
+                        <>
+                          <Link href={cityHref(cityPage.slug)} className="underline decoration-white/40 underline-offset-2 transition-colors hover:text-white">{store.city}</Link>
+                          {store.district ? `, ${store.district}` : ""}
+                        </>
+                      ) : (
+                        locationLine
+                      )}
                     </span>
                   )}
                   <span>{t("productsCount", { count: store.products.length })}</span>

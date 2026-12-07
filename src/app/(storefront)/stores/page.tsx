@@ -11,6 +11,7 @@ import { getBrand } from "@/lib/brand";
 import { pageMetadata } from "@/lib/seo";
 import type { Locale } from "@/i18n/config";
 import StoreJsonLd from "@/components/StoreJsonLd";
+import CityLinks from "@/components/city/CityLinks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, { name }] = await Promise.all([getTranslations("seo"), getBrand()]);
@@ -201,6 +202,8 @@ export default async function StoresPage({
         )}
         </>
       )}
+
+      <CityLinks lang={(await getLocale()) as Locale} />
     </div>
   );
 }

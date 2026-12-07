@@ -299,3 +299,6 @@ export const CITY_COPY: Record<Locale, CityCopy> = {
 };
 
 export const cityCopy = (lang: string) => CITY_COPY[(lang as Locale) in CITY_COPY ? (lang as Locale) : "uz"];
+
+/** City page of a store's city ("Toshkent", "Andijon" ... as the stores API spells it). */
+export const cityByStoreName = (name?: string | null) => (name ? CITIES.find((x) => x.store === name.trim()) ?? null : null);
