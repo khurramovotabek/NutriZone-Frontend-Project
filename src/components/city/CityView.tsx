@@ -162,7 +162,7 @@ export default async function CityView({ city, lang }: { city: City; lang: Local
 
       <header className="max-w-3xl">
         <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
-          <MapPin className="h-4 w-4" aria-hidden="true" />{hasBranch ? `${c.withBranch} · ${v.branches}` : c.deliveryOnly}
+          <MapPin className="h-4 w-4" aria-hidden="true" />{hasBranch ? v.branches : c.deliveryOnly}
         </p>
         <h1 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{F(c.h1)}</h1>
         <p className="mt-4 text-[15px] leading-relaxed text-ink-muted">{F(hasBranch ? c.introBranch : c.introNoBranch)}</p>
