@@ -106,6 +106,15 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
     if (code.startsWith("sort:")) return sortLabels[code.slice(5)] ? [sortLabels[code.slice(5)]] : [];
     if (code === "on_sale") return [t("onSaleOnly")];
     if (code === "in_stock") return [t("inStockOnly")];
+    // the shelf the query names ("arzon protein" -> Proteinlar first) and a pack size typed into it ("5 lbs" -> ~2.27 kg)
+    if (code.startsWith("category:")) return [code.slice(9)];
+    if (code.startsWith("size:")) {
+      const [unit, raw] = code.slice(5).split(":");
+      const n = Number(raw);
+      if (!Number.isFinite(n)) return [];
+      if (unit === "count") return [t("understoodCount", { count: n })];
+      return [n >= 1000 ? `≈ ${(n / 1000).toLocaleString(locale === "en" ? "en-US" : "ru-RU", { maximumFractionDigits: 2 })} kg` : `≈ ${n} g`];
+    }
     const [kind, amount] = code.split(":");
     if (kind === "price_lte" && amount) return [t("priceUpTo", { amount: fmt(amount) })];
     if (kind === "price_gte" && amount) return [t("priceFrom", { amount: fmt(amount) })];

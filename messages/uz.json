@@ -624,6 +624,7 @@
     "showResults": "{count} ta mahsulotni ko'rsatish",
     "showResultsNone": "Natijalarni ko'rsatish",
     "understood": "Tushundim:",
+    "understoodCount": "{count} dona",
     "priceUpTo": "{amount} so'mgacha",
     "priceMin": "Narx, dan (so'm)",
     "priceMax": "gacha (so'm)",

@@ -624,6 +624,7 @@
     "showResults": "Show {count} products",
     "showResultsNone": "Show results",
     "understood": "Understood:",
+    "understoodCount": "{count} pcs",
     "priceUpTo": "up to {amount} UZS",
     "priceMin": "Price from (UZS)",
     "priceMax": "to (UZS)",

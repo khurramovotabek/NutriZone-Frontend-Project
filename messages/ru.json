@@ -624,6 +624,7 @@
     "showResults": "Показать {count} товаров",
     "showResultsNone": "Показать результаты",
     "understood": "Понял запрос:",
+    "understoodCount": "{count} шт.",
     "priceUpTo": "до {amount} сум",
     "priceMin": "Цена от (сум)",
     "priceMax": "до (сум)",
