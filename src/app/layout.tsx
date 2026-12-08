@@ -6,7 +6,7 @@ import { BrandProvider } from "@/components/BrandContext";
 import { getBrand, getSearchVerification } from "@/lib/brand";
 import { SITE_URL } from "@/lib/site-url";
 import { FOUNDER } from "@/lib/founder";
-import { DEFAULT_OG_IMAGE, OG_LOCALE } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, OG_LOCALE, clip } from "@/lib/seo";
 import { headers } from "next/headers";
 import { LOCALE_BOOT_SCRIPT, SCRIPT_HEADER, type Locale } from "@/i18n/config";
 import TopLoader from "@/components/TopLoader";
@@ -40,7 +40,7 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const [{ name }, t, locale, codes] = await Promise.all([getBrand(), getTranslations("seo"), getLocale(), getSearchVerification()]);
   const title = t("homeTitle", { brand: name });
-  const description = t("homeDescription");
+  const description = clip(t("homeDescription"), 160); // also the fallback for pages without their own
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: title, template: `%s | ${name}` },

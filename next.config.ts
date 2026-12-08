@@ -93,6 +93,11 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  // Metadata (title, description, canonical, hreflang) always rendered blocking in <head>, for every user agent.
+  // With Next's default, a browser request gets metadata streamed into <body> when generateMetadata is slow; nginx's
+  // page cache doesn't vary by user agent, so that copy was then served to Googlebot/Bing/Yandex too (seen
+  // 2026-12-08: store pages cached with an empty <head>). The cache hides the extra TTFB on a miss.
+  htmlLimitedBots: /.*/,
   // /ru/… and /en/… are the same pages as the plain (Uzbek) path; src/proxy.ts sets the language header first.
   // An internal rewrite here -- a proxy-made absolute URL behind nginx (X-Forwarded-Proto: https) became an
   // outgoing https request to the app's own http port.

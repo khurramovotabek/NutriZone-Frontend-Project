@@ -82,6 +82,9 @@ interface PageSeo {
   type?: "website" | "article";
 }
 
+const TITLE_MAX = 65;
+const DESCRIPTION_MAX = 160; // the snippet Google shows; longer was cut mid-word in results
+
 /** Metadata for an indexable page: title/description, canonical + hreflang, Open Graph and Twitter card. */
 export async function pageMetadata({ path, title, description, image, imageAlt, keywords, noindex, type = "website" }: PageSeo): Promise<Metadata> {
   const [locale, { name: siteName }] = await Promise.all([getLocale() as Promise<Locale>, getBrand()]);
@@ -89,9 +92,12 @@ export async function pageMetadata({ path, title, description, image, imageAlt, 
   const desc = description ? clip(description, 300) : undefined;
   const ogTitle = typeof title === "string" ? title : title && typeof title === "object" && "absolute" in title ? String(title.absolute) : undefined;
   const ogImage = image || DEFAULT_OG_IMAGE;
+  // Google shows ~60 characters: a long product name plus " | NUTRIZONE" pushed "narxi Toshkentda" out of sight,
+  // so a title that would pass that drops the site-name suffix (Google prints the site name above the result anyway).
+  const fullTitle = typeof title === "string" && title.length + siteName.length + 3 > TITLE_MAX ? { absolute: title } : title;
   return {
-    ...(title ? { title } : {}),
-    ...(desc ? { description: clip(desc, 170) } : {}),
+    ...(fullTitle ? { title: fullTitle } : {}),
+    ...(desc ? { description: clip(desc, DESCRIPTION_MAX) } : {}),
     ...(keywords?.length ? { keywords } : {}),
     alternates: languageAlternates(path, locale),
     openGraph: {
