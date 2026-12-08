@@ -17,6 +17,8 @@ import { absoluteUrl } from "@/lib/site-url";
 import type { Locale } from "@/i18n/config";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
+import BrandFacts from "@/components/brand/BrandFacts";
+import { brandFacts } from "@/lib/brand-facts";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -74,6 +76,7 @@ export default async function BrandDetailPage({ params, searchParams }: Props) {
   let totalCount = 0;
   let totalPages = 1;
   let onSaleCount = 0;
+  let facets: Awaited<ReturnType<typeof searchProducts>>["meta"]["facets"];
   let loadError = false;
   try {
     const result = await searchProducts({ q: "", brandIds: [id], page, pageSize: PAGE_SIZE, sort, onSale, locale });
@@ -81,6 +84,7 @@ export default async function BrandDetailPage({ params, searchParams }: Props) {
     totalCount = result.pagination?.total_count ?? 0;
     totalPages = result.pagination?.total_pages ?? 1;
     onSaleCount = result.meta.facets?.on_sale_count ?? 0;
+    facets = result.meta.facets;
   } catch {
     loadError = true;
   }
@@ -95,12 +99,15 @@ export default async function BrandDetailPage({ params, searchParams }: Props) {
   };
   const otherBrands = allBrands.filter((b) => b.id !== id).slice(0, 4);
   const productCount = brand.product_count ?? totalCount;
+  // the facts + FAQ live on the brand's main address only (page 1, all products): a sale-only view would state sale prices
+  const facts = page === 1 && !onSale && !loadError ? brandFacts({ name: brand.name, country: brand.country?.name ?? null, total: totalCount, facets }, locale as Locale) : null;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
       <JsonLd data={[
         breadcrumbJsonLd([{ name: tNav("home"), path: "/" }, { name: tBrands("title"), path: "/brands" }, { name: brand.name, path: self }], locale as Locale),
         { "@context": "https://schema.org", "@type": "CollectionPage", name: brand.name, url: absoluteUrl(localizedPath(self, locale as Locale)), about: { "@type": "Brand", name: brand.name }, isPartOf: { "@id": absoluteUrl("/#website") } },
+        ...(facts ? [{ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: locale, mainEntity: facts.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
       ]} />
       <nav aria-label={t("breadcrumbLabel")} className="mb-6 flex items-center gap-1.5 text-sm text-ink-soft">
         <Link href="/" className="transition-colors hover:text-primary">
@@ -214,6 +221,8 @@ export default async function BrandDetailPage({ params, searchParams }: Props) {
           </>
         )}
       </div>
+
+      {facts && <BrandFacts view={facts} />}
 
       {otherBrands.length > 0 && (
         <section className="mt-16">
