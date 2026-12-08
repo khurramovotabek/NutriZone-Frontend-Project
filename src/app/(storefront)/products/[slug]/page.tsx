@@ -22,6 +22,8 @@ import ProductCardFacts from "@/components/ProductCardFacts";
 import ProductDescription from "@/components/ProductDescription";
 import ProductQuestions from "@/components/pdp/ProductQuestions";
 import RecentlyViewed from "@/components/pdp/RecentlyViewed";
+import ProductFaq from "@/components/pdp/ProductFaq";
+import { productFaq } from "@/lib/product-faq";
 import { clip, pageMetadata, productPaths } from "@/lib/seo";
 import { brandPath, categoryPath } from "@/lib/entity-paths";
 import { ErrorState, Skeleton } from "@/components/ui";
@@ -296,6 +298,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           ]}
         />
       </div>
+
+      {(() => { const view = productFaq(product, locale as Locale, brandName); return view ? <ProductFaq view={view} locale={locale} /> : null; })()}
 
       <RelatedProducts products={relatedProducts} brandProducts={brandProducts} currentId={product.id} brandName={brandName} brandHref={brandHref} />
       <RecentlyViewed product={recentCard} brandName={brandName} />
