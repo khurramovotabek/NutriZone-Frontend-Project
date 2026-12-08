@@ -40,7 +40,16 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   // the description in the page's own language: without it /ru and /en brand pages had the Uzbek text as meta description
   const [{ brand }, t, site] = await Promise.all([resolveBrand(id, await getLocale()), getTranslations("seo"), getBrand()]);
   if (!brand) return { title: (await getTranslations("meta"))("brand") };
-  return pageMetadata({ path: paged(entityPaths(brandPath, brand), page), title: `${t("brandTitle", { name: brand.name })}${page > 1 ? ` — ${t("pageSuffix", { page })}` : ""}`, description: brand.description?.trim() || t("brandDescription", { name: brand.name, brand: site.name }), noindex: brand.product_count === 0 });
+  const locale = (await getLocale()) as Locale;
+  let description = brand.description?.trim() || t("brandDescription", { name: brand.name, brand: site.name });
+  if ((brand.description?.trim().length ?? 0) < 110 && (brand.product_count ?? 0) > 0) {
+    // a one-line Dashboard description made a 50-80 character snippet: add the live facts (count, prices, kinds)
+    const facts = await searchProducts({ q: "", brandIds: [brand.id], pageSize: 1, locale })
+      .then((r) => brandFacts({ name: brand.name, country: brand.country?.name ?? null, total: r.pagination?.total_count ?? 0, facets: r.meta.facets }, locale))
+      .catch(() => null);
+    if (facts) description = `${brand.description?.trim() ? `${brand.description.trim().replace(/[.\s]+$/, "")}. ` : ""}${facts.summary}`;
+  }
+  return pageMetadata({ path: paged(entityPaths(brandPath, brand), page), title: `${t("brandTitle", { name: brand.name })}${page > 1 ? ` — ${t("pageSuffix", { page })}` : ""}`, description, noindex: brand.product_count === 0 });
 }
 
 export default async function BrandDetailPage({ params, searchParams }: Props) {
