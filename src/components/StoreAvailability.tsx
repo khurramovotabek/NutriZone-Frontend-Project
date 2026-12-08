@@ -18,7 +18,13 @@ import { yandexRouteUrl } from "@/lib/maps";
  * "How far is it?" asks for the customer's location once: every branch then shows its distance, stocked branches
  * are ordered nearest first and the nearest one gets a route button.
  */
-export default function StoreAvailability({ stores, onlineInStock = false }: { stores: StoreAvailabilityRow[] | undefined; /** the variant still ships from the central warehouse */ onlineInStock?: boolean }) {
+export default function StoreAvailability({ stores, online, onlineInStock = false }: {
+  stores: StoreAvailabilityRow[] | undefined;
+  /** the online shop's own stock ("NutriZone Online Market" warehouse): listed first, so an item no branch carries still shows where it is */
+  online?: { name: string; available_quantity: number } | null;
+  /** the variant still ships from the central warehouse */
+  onlineInStock?: boolean;
+}) {
   const t = useTranslations("product");
   const panelId = useId();
   const [open, setOpen] = useState(false);
@@ -39,13 +45,16 @@ export default function StoreAvailability({ stores, onlineInStock = false }: { s
     return list;
   }, [stores, me]);
 
-  if (!stores) return null;
+  if (!stores && !online) return null;
 
-  const stocked = stores.filter((s) => s.available_quantity > 0);
-  const total = stocked.reduce((sum, s) => sum + s.available_quantity, 0);
-  const hasCoords = stores.some((s) => s.latitude != null && s.longitude != null);
+  const branchRows = stores ?? [];
+  const stocked = branchRows.filter((s) => s.available_quantity > 0);
+  const branchTotal = stocked.reduce((sum, s) => sum + s.available_quantity, 0);
+  const onlineQty = Math.max(online?.available_quantity ?? 0, 0);
+  const total = branchTotal + onlineQty;
+  const hasCoords = branchRows.some((s) => s.latitude != null && s.longitude != null);
   const nearest = me ? rows.find((r) => r.available_quantity > 0 && r.meters != null) : undefined;
-  const maxUnits = Math.max(1, ...stocked.map((s) => s.available_quantity));
+  const maxUnits = Math.max(1, onlineQty, ...stocked.map((s) => s.available_quantity));
 
   async function locate() {
     setLocating(true);
@@ -56,9 +65,28 @@ export default function StoreAvailability({ stores, onlineInStock = false }: { s
     else setGeoError(true);
   }
 
-  const summary = total > 0
-    ? t("storeSummary", { total, stores: stocked.length })
-    : t(onlineInStock ? "storeAvailabilityOnlineOnly" : "storeAvailabilityNone");
+  const summary = branchTotal > 0 && onlineQty > 0
+    ? t("storeSummaryWithOnline", { total, stores: stocked.length, online: online!.name })
+    : branchTotal > 0
+      ? t("storeSummary", { total, stores: stocked.length })
+      : onlineQty > 0
+        ? t("storeSummaryOnlineOnly", { online: online!.name, count: onlineQty })
+        : t(onlineInStock ? "storeAvailabilityOnlineOnly" : "storeAvailabilityNone");
+  const onlineRow = onlineQty > 0 && online ? (
+    <Link href="/delivery" className="group -mx-2 flex items-center gap-3 rounded-xl bg-primary/[0.05] px-2 py-2.5 transition-colors hover:bg-primary/[0.09]">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary" aria-hidden="true">
+        <Truck className="h-4 w-4" strokeWidth={2} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="flex items-center gap-1.5">
+          <span className="truncate text-sm font-semibold text-ink group-hover:text-primary">{online.name}</span>
+          <span className="shrink-0 rounded-full bg-primary px-1.5 py-px text-[10px] font-bold uppercase tracking-wide text-white">{t("storeOnlineBadge")}</span>
+        </span>
+        <span className="mt-0.5 block truncate text-xs text-ink-soft">{t("storeOnlineNote")}</span>
+      </span>
+      <span className="shrink-0 rounded-lg bg-success/10 px-2.5 py-1 text-xs font-semibold tabular-nums text-success">{t("storeUnits", { count: onlineQty })}</span>
+    </Link>
+  ) : null;
 
   return (
     <section className="nz-liquid mt-4 overflow-hidden rounded-2xl" aria-labelledby={`${panelId}-title`}>
@@ -94,8 +122,13 @@ export default function StoreAvailability({ stores, onlineInStock = false }: { s
       </button>
 
       {/* closed: a slim per-store stock bar so the spread across branches reads without opening */}
-      {!open && stocked.length > 1 && (
+      {!open && stocked.length + (onlineQty > 0 ? 1 : 0) > 1 && (
         <div className="flex gap-1 px-4 pb-4 sm:px-5" aria-hidden="true">
+          {onlineQty > 0 && (
+            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2">
+              <span className="block h-full rounded-full bg-gradient-to-r from-primary to-primary/60" style={{ width: `${Math.max(12, (onlineQty / maxUnits) * 100)}%` }} />
+            </span>
+          )}
           {rows.filter((r) => r.available_quantity > 0).slice(0, 8).map((s) => (
             <span key={s.store_id} className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2">
               <span className="block h-full rounded-full bg-gradient-to-r from-primary to-success" style={{ width: `${Math.max(12, (s.available_quantity / maxUnits) * 100)}%` }} />
@@ -107,13 +140,14 @@ export default function StoreAvailability({ stores, onlineInStock = false }: { s
       <div id={`${panelId}-panel`} className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
         <div className="min-h-0 overflow-hidden" inert={!open}>
           <div className="border-t border-border/70 px-4 pb-4 pt-3 sm:px-5">
-            {stores.length > 0 && (
+            {onlineRow && <div className={branchRows.length > 0 ? "mb-2 border-b border-border/70 pb-2" : ""}>{onlineRow}</div>}
+            {branchRows.length > 0 && (
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-1 text-xs font-semibold text-success">
                   <PackageCheck className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                   {t("storeAvailabilityCount", { count: stocked.length })}
                 </span>
-                {onlineInStock && (
+                {onlineInStock && !onlineRow && (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary">
                     <Truck className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                     {t("storeOnlineToo")}
@@ -143,7 +177,7 @@ export default function StoreAvailability({ stores, onlineInStock = false }: { s
               </div>
             )}
 
-            {stores.length === 0 ? (
+            {branchRows.length === 0 ? (onlineRow ? null :
               // Sold online from the central warehouse but not on any branch shelf: say it ships, not just "nowhere".
               <p className="py-1 text-sm text-ink-soft">{t(onlineInStock ? "storeAvailabilityOnlineOnly" : "storeAvailabilityNone")}</p>
             ) : (

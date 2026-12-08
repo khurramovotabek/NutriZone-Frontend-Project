@@ -193,6 +193,8 @@ export interface ProductCard {
     stock_quantity: number | null;
     /** Which stores (branches) carry this variant and how many units each has -- stores with stock first. Empty when no store stocks it. */
     store_availability?: StoreAvailability[];
+    /** The online shop's own stock (the warehouse named "NutriZone Online Market" in the Dashboard); null when it has no row for this variant. */
+    online_availability?: { name: string; available_quantity: number } | null;
   }[];
   /**
    * Detail-only fields (backend's `include_details=True`, only passed

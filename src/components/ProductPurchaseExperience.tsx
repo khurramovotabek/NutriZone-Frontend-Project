@@ -301,7 +301,7 @@ export default function ProductPurchaseExperience({ product, categoryName, brand
         {pdp?.gift && <GiftShakerCard gift={pdp.gift} currency={currency} />}
 
         {/* Which stores (branches) have the selected variant right now, and how many units each. */}
-        {selected && <StoreAvailability stores={selected.store_availability} onlineInStock={selected.stock_status === "in_stock" || selected.stock_status === "low_stock"} />}
+        {selected && <StoreAvailability stores={selected.store_availability} online={selected.online_availability} onlineInStock={selected.stock_status === "in_stock" || selected.stock_status === "low_stock"} />}
 
         {/* How long the tub lasts at the shopper's dose + the variant's price over time with "tell me when it's cheaper". */}
         {showCalc || priceHistory ? (
