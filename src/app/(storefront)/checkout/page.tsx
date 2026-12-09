@@ -43,6 +43,8 @@ export default function CheckoutPage() {
 
   const [guest, setGuest] = useState<boolean | null>(null);
   const [preview, setPreview] = useState<CheckoutPreview | null>(null);
+  /** A preview for a changed method/address is on its way (the delivery fee shows a spinner meanwhile). */
+  const [quoting, setQuoting] = useState(false);
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -144,6 +146,7 @@ export default function CheckoutPage() {
     if (!previewUrl) return;
     let cancelled = false;
     const timer = window.setTimeout(() => {
+      setQuoting(true);
       fetch(previewUrl)
         .then((r) => r.json())
         .then((body) => {
@@ -151,7 +154,8 @@ export default function CheckoutPage() {
           if (body.success) setPreview(body.data);
           else setLoadError((prev) => prev ?? (body.error?.code === "NO_SESSION" ? "login" : "load"));
         })
-        .catch(() => !cancelled && setLoadError((prev) => prev ?? "network"));
+        .catch(() => !cancelled && setLoadError((prev) => prev ?? "network"))
+        .finally(() => !cancelled && setQuoting(false));
     }, preview ? 250 : 0);
     return () => {
       cancelled = true;
@@ -419,7 +423,7 @@ export default function CheckoutPage() {
                   />
                 )}
                 <div className="mt-3 rounded-xl bg-primary-soft/40 px-3 py-2.5" aria-live="polite">
-                  <DeliveryLine preview={preview} pickup={false} />
+                  <DeliveryLine preview={preview} pickup={false} quoting={quoting} />
                 </div>
               </Card>
             </div>
@@ -452,7 +456,7 @@ export default function CheckoutPage() {
 
         {/* summary: items, delivery, total -- and the button on wide screens */}
         <div className="lg:sticky lg:top-24 lg:h-fit">
-          <OrderSummary preview={preview} onPreviewChange={refreshPreview} coins={effectiveCoins} pickup={fulfilment === "pickup"} guest={!!guest} noCoins={!!preview?.guest_account}>
+          <OrderSummary preview={preview} onPreviewChange={refreshPreview} quoting={quoting} coins={effectiveCoins} pickup={fulfilment === "pickup"} guest={!!guest} noCoins={!!preview?.guest_account}>
             <div className="hidden space-y-2 pt-1 lg:block">
               {error && <p role="alert" className="rounded-xl bg-red-500/10 px-3 py-2 text-sm font-medium text-red-600 dark:text-red-400">{error}</p>}
               {confirmButton}

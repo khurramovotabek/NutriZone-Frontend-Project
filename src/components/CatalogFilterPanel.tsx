@@ -129,7 +129,10 @@ export default function CatalogFilterPanel({ state, facets, categories, resultCo
       {(facets?.flavour?.length ?? 0) > 0 && (
         <Section title={t("filterFlavour")} badge={state.flavours.length}>
           <OptionList
-            items={facets!.flavour!.map((f) => ({ id: f.id, name: f.name, count: f.count, swatch: f.color_hex }))}
+            items={[...facets!.flavour!]
+              // most-stocked flavours first (chocolate, vanilla...), not the API's arbitrary order
+              .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+              .map((f) => ({ id: f.id, name: f.name, count: f.count, swatch: f.color_hex }))}
             isActive={(id) => state.flavours.includes(id)}
             onPick={(id) => go({ flavours: toggle(state.flavours, id) })}
             kind="checkbox"
@@ -367,11 +370,11 @@ function OptionList({
               aria-checked={active}
               disabled={disabled}
               onClick={() => onPick(item.id)}
-              className={`flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm transition-colors disabled:opacity-40 ${active ? "bg-primary-soft font-medium text-primary" : "text-ink-muted hover:bg-surface-2 hover:text-ink"}`}
+              className={`flex min-h-10 items-center gap-2.5 rounded-lg px-2 py-2 text-left text-sm transition-colors disabled:opacity-40 lg:min-h-0 lg:py-1.5 ${active ? "bg-primary-soft font-medium text-primary" : "text-ink-muted hover:bg-surface-2 hover:text-ink"}`}
             >
               <span
                 aria-hidden="true"
-                className={`flex h-4 w-4 shrink-0 items-center justify-center border transition-colors ${kind === "radio" ? "rounded-full" : "rounded"} ${active ? "border-primary bg-primary text-white" : "border-border-hover"}`}
+                className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center border-[1.5px] transition-colors ${kind === "radio" ? "rounded-full" : "rounded-[5px]"} ${active ? "border-primary bg-primary text-white" : "border-ink-muted/45 bg-surface"}`}
               >
                 {active && (kind === "radio" ? <span className="h-1.5 w-1.5 rounded-full bg-white" /> : <Check className="h-3 w-3" strokeWidth={3} />)}
               </span>

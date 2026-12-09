@@ -58,6 +58,7 @@ interface Props {
  */
 export default function ProductPurchaseExperience({ product, categoryName, brandName, isWishlisted, extras, pdp, signedIn = false }: Props) {
   const t = useTranslations("product");
+  const tCheckout = useTranslations("checkout");
   const tReviews = useTranslations("reviews");
   const searchParams = useSearchParams();
 
@@ -152,6 +153,20 @@ export default function ProductPurchaseExperience({ product, categoryName, brand
     void loadDeliveryOptions().then((o) => {
       if (alive) setDeliveryOptions(o);
     });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  // "card online or cash" only while an online method is really switched on in the Dashboard; until then it says cash
+  const [onlinePay, setOnlinePay] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/payments/methods")
+      .then((r) => r.json())
+      .then((body: { data?: { online?: boolean; available?: boolean }[] }) => {
+        if (alive) setOnlinePay((body.data ?? []).some((m) => m.online && m.available));
+      })
+      .catch(() => {});
     return () => {
       alive = false;
     };
@@ -276,7 +291,7 @@ export default function ProductPurchaseExperience({ product, categoryName, brand
           {/* Delivery, payment and rewards at the point of decision -- facts true for every order on this storefront. */}
           <ul className="mt-4 divide-y divide-border/60 rounded-xl border border-border/70 bg-surface/40 px-3 text-xs [&>li]:py-2.5">
             <BuyFact icon={Truck} title={t("deliveryTitle")} text={deliveryOptions ? (deliveryOptions.zones.tashkent.eta && deliveryOptions.zones.regions.eta ? t("deliveryRatesEtaText", { tashkent: formatPrice(deliveryOptions.zones.tashkent.fee, deliveryOptions.currency) ?? "", regions: formatPrice(deliveryOptions.zones.regions.fee, deliveryOptions.currency) ?? "", tashkentEta: lowerFirst(deliveryOptions.zones.tashkent.eta), regionsEta: lowerFirst(deliveryOptions.zones.regions.eta) }) : t("deliveryRatesText", { tashkent: formatPrice(deliveryOptions.zones.tashkent.fee, deliveryOptions.currency) ?? "", regions: formatPrice(deliveryOptions.zones.regions.fee, deliveryOptions.currency) ?? "" })) + (deliveryOptions.free_from && Number(deliveryOptions.free_from) > 0 ? ` ${t("deliveryFreeFrom", { amount: formatPrice(deliveryOptions.free_from, deliveryOptions.currency) ?? "" })}` : "") : t("deliveryText")} />
-            <BuyFact icon={Banknote} title={t("paymentTitle")} text={t("paymentText")} />
+            <BuyFact icon={Banknote} title={t("paymentTitle")} text={onlinePay ? t("paymentText") : `${tCheckout("cashOnDelivery")} — ${lowerFirst(tCheckout("pay.desc.cash"))}`} />
             <ProductCoinReward price={price} currency={currency} fallback={<BuyFact icon={Coins} title="NutriZone Coins" text={t("coinsEarn")} href="/loyalty" />} />
           </ul>
 

@@ -115,9 +115,19 @@ export default function ProductCard({
   const isFamily = (product.size_count ?? 0) > 1 || (product.flavour_count ?? 0) > 1;
 
   if (layout === "list") {
+    const listActions = (
+      <>
+        <WishlistButton productId={product.id} initialWishlisted={initialWishlisted} />
+        {isFamily ? (
+          <span className="nz-cta flex min-h-9 items-center justify-center whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold">{t("chooseOptions")}</span>
+        ) : (
+          <AddToCartButton variantId={product.default_variant_id ?? ""} outOfStock={outOfStock || product.default_variant_stock === 0} unavailable={!product.default_variant_id} />
+        )}
+      </>
+    );
     return (
       <Link href={targetHref} aria-label={outOfStock ? `${product.name} — ${t("outOfStock")}` : undefined}>
-        <Card className={`nz-glass-interactive group relative flex items-center gap-4 overflow-hidden p-3 transition-all duration-200 ease-out hover:-translate-y-0.5 ${outOfStock ? "nz-soldout" : ""}`}>
+        <Card className={`nz-glass-interactive group relative flex items-center gap-3 overflow-hidden p-3 sm:gap-4 transition-all duration-200 ease-out hover:-translate-y-0.5 ${outOfStock ? "nz-soldout" : ""}`}>
           <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-white">
             {discounted && product.discount_percent ? (
               <span className="absolute left-1 top-1 z-10 rounded-md bg-rose-600 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">{t("discountOff", { percent: product.discount_percent })}</span>
@@ -137,19 +147,19 @@ export default function ProductCard({
           </div>
           <div className="min-w-0 flex-1">
             {brandName && <p className="truncate text-xs font-medium uppercase tracking-wide text-ink-soft">{brandName}</p>}
-            <p className="line-clamp-1 text-sm font-medium text-ink transition-colors group-hover:text-primary">{product.name}</p>
+            <p className="line-clamp-2 text-sm font-medium leading-snug text-ink transition-colors group-hover:text-primary sm:line-clamp-1">{product.name}</p>
             <RatingRow hasRating={hasRating} average={product.rating_average} count={product.rating_count} reviewsLabel={tReviews("ratingCount", { count: product.rating_count })} size="sm" />
             <StockLine status={product.stock_status} quantity={product.stock_quantity} size="xs" />
-            {formattedPrice && <PriceTag price={product.price} compareAt={product.compare_at_price} discountPercent={product.discount_percent} currency={product.currency} size="sm" className="mt-1" />}
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <WishlistButton productId={product.id} initialWishlisted={initialWishlisted} />
-            {isFamily ? (
-              <span className="nz-cta flex items-center justify-center whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold">{t("chooseOptions")}</span>
+            {product.price_from ? (
+              // several sizes / flavours: the cheapest one "from", the same figure the catalog grid card shows
+              <p className="mt-1 text-sm font-bold tracking-tight text-ink">{t("priceFrom", { price: formatPrice(product.price_from, product.currency) ?? "" })}</p>
             ) : (
-              <AddToCartButton variantId={product.default_variant_id ?? ""} outOfStock={outOfStock || product.default_variant_stock === 0} unavailable={!product.default_variant_id} />
+              formattedPrice && <PriceTag price={product.price} compareAt={product.compare_at_price} discountPercent={product.discount_percent} currency={product.currency} size="sm" className="mt-1" />
             )}
+            {/* phones: the actions get their own row under the text, so the name is never squeezed to "A..." beside them */}
+            <div className="mt-2 flex items-center gap-2 sm:hidden">{listActions}</div>
           </div>
+          <div className="hidden shrink-0 items-center gap-2 sm:flex">{listActions}</div>
         </Card>
       </Link>
     );

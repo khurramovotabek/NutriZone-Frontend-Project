@@ -219,6 +219,9 @@ body::before {
 /* a <fieldset> defaults to min-inline-size: min-content, so a map or a long row inside it pushed the store dashboard forms past the phone edge */
 @layer base {
   fieldset { min-inline-size: 0; }
+  /* Chrome/Safari draw their own "x" in type=search fields; the search UIs have their own clear button, so the phone showed two */
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
 }
 
 /* in the base layer: unlayered, it out-ranked every `[scrollbar-width:none]` utility, so the swipeable tab rows grew a scrollbar */

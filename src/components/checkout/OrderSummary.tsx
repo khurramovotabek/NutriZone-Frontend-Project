@@ -1,5 +1,6 @@
 "use client";
 
+import { LoaderCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { formatPrice } from "@/components/PriceTag";
 import type { CheckoutPreview } from "@/lib/cart-api";
@@ -24,7 +25,8 @@ export function deliveryFeeOf(preview: CheckoutPreview, pickup: boolean): number
 }
 
 /** "Delivery · Tashkent city (Yandex Dostavka · today or tomorrow) — 24 000 so'm"; pickup is free. */
-export function DeliveryLine({ preview, pickup }: { preview: CheckoutPreview; pickup: boolean }) {
+/** `quoting`: the server is pricing a just-picked address -- a spinner, not "priced once an address is chosen" (the address is already chosen). */
+export function DeliveryLine({ preview, pickup, quoting = false }: { preview: CheckoutPreview; pickup: boolean; quoting?: boolean }) {
   const t = useTranslations("checkout");
   const q = preview.delivery;
   const currency = preview.total?.currency ?? preview.currency;
@@ -40,7 +42,11 @@ export function DeliveryLine({ preview, pickup }: { preview: CheckoutPreview; pi
     return (
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-sm text-ink-muted">{t("delivery")}</span>
-        <span className="text-right text-xs text-ink-soft">{t("deliveryQuote.chooseAddress")}</span>
+        {quoting ? (
+          <LoaderCircle className="h-4 w-4 shrink-0 animate-spin text-primary" strokeWidth={2.25} aria-hidden="true" />
+        ) : (
+          <span className="text-right text-xs text-ink-soft">{t("deliveryQuote.chooseAddress")}</span>
+        )}
       </div>
     );
   }
@@ -102,8 +108,11 @@ export default function OrderSummary({
   pickup = false,
   guest = false,
   noCoins = false,
+  quoting = false,
   children,
 }: {
+  /** The delivery fee for a just-picked address is being priced. */
+  quoting?: boolean;
   /** Not signed in: no coupon box (coupons are per customer) and coins are offered for signing up instead. */
   guest?: boolean;
   /** A guest-order account: no "you'll earn N coins" line (it wouldn't be paid). */
@@ -176,7 +185,7 @@ export default function OrderSummary({
           </div>
         )}
 
-        <DeliveryLine preview={preview} pickup={pickup} />
+        <DeliveryLine preview={preview} pickup={pickup} quoting={quoting} />
 
         {showCoupon && !guest && preview.subtotal && (
           <div className="pt-1">
