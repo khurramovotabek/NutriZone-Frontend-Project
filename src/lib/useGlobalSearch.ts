@@ -83,6 +83,20 @@ type SearchResult = {
  * over the real category list, fetched once and cached for the
  * component's lifetime -- never a fabricated category.
  */
+/**
+ * A category the matching products sit in is a useful suggestion only when it holds a real share of them:
+ * "kreatin" matched 67 creatines and one whey that lists creatine in its formula, and "Whey protein" was
+ * offered next to "Kreatin monogidrat". Keep a facet when its name has the query, or when it holds at least
+ * a tenth of the top facet's matches (and more than one product while the top one has several).
+ */
+export function relevantFacetCategories<T extends { name: string; count: number }>(facets: T[], query: string): T[] {
+  const live = facets.filter((c) => c.count > 0);
+  const top = Math.max(0, ...live.map((c) => c.count));
+  const needle = query.trim().toLowerCase();
+  const floor = top >= 5 ? Math.max(2, Math.ceil(top * 0.1)) : 1;
+  return live.filter((c) => c.count >= floor || (needle.length >= 2 && c.name.toLowerCase().includes(needle)));
+}
+
 export function useGlobalSearch() {
   const locale = useLocale();
 
@@ -165,7 +179,7 @@ export function useGlobalSearch() {
             key,
             products: res.data,
             brands: (res.meta.facets?.brand ?? []).slice(0, BRAND_MATCH_LIMIT),
-            facetCategories: (res.meta.facets?.category ?? []).filter((c) => c.count > 0),
+            facetCategories: relevantFacetCategories(res.meta.facets?.category ?? [], q),
             goals: (res.meta.facets?.goal ?? []).filter((g) => g.count > 0),
             totalCount: res.pagination?.total_count ?? res.data.length,
             suggestion: res.meta.suggestion ?? null,
