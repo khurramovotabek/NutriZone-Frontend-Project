@@ -738,6 +738,7 @@
     "deliveryRatesText": "Tashkent city up to {tashkent}, regions from {regions}. Pickup is free.",
     "paymentTitle": "Payment",
     "paymentText": "Card online or cash",
+    "paymentCashText": "Cash — an operator will call you to confirm the order",
     "originalTitle": "100% original",
     "originalText": "From official distributors",
     "coinsEarn": "This purchase earns you coins",

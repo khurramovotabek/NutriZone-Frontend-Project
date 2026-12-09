@@ -738,6 +738,7 @@
     "deliveryRatesText": "Ташкент — до {tashkent}, регионы — от {regions}. Самовывоз бесплатно.",
     "paymentTitle": "Оплата",
     "paymentText": "Картой онлайн или наличными",
+    "paymentCashText": "Наличными — оператор свяжется с вами и подтвердит заказ",
     "originalTitle": "100% оригинал",
     "originalText": "От официальных дистрибьюторов",
     "coinsEarn": "За эту покупку начислятся coins",

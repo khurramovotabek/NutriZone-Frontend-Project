@@ -738,6 +738,7 @@
     "deliveryRatesText": "Toshkent shahri — {tashkent} gacha, viloyatlar — {regions} dan. Olib ketish bepul.",
     "paymentTitle": "To'lov",
     "paymentText": "Onlayn karta yoki naqd",
+    "paymentCashText": "Naqd — operator aloqaga chiqadi va buyurtmani tasdiqlaydi",
     "originalTitle": "100% original",
     "originalText": "Rasmiy distribyutorlardan",
     "coinsEarn": "Bu xariddan coins to'planadi",
