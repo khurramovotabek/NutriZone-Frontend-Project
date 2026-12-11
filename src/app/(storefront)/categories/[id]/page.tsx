@@ -5,6 +5,7 @@ import { BookOpen, ChevronRight, Package, Percent, SlidersHorizontal, Trophy, X 
 import { getLocale, getTranslations } from "next-intl/server";
 import { getBlogPosts, getBrandNameMap, getCategories, getCategoryDescription, searchProducts, searchQueryString } from "@/lib/api";
 import { guidesFor } from "@/lib/category-guides";
+import { categoryTitleName } from "@/lib/category-keywords";
 import { TOP_COPY, fill, topKindForCategory } from "@/lib/top-lists";
 import MediaImage from "@/components/MediaImage";
 import CatalogFeed from "@/components/CatalogFeed";
@@ -48,7 +49,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const empty = await searchProducts({ q: "", categoryId: category.id, page: 1, pageSize: 1, locale })
     .then((r) => (r.pagination?.total_count ?? 0) === 0)
     .catch(() => false);
-  return pageMetadata({ path: paged(entityPaths(categoryPath, category), page), title: `${t("categoryTitle", { name: category.name })}${page > 1 ? ` — ${t("pageSuffix", { page })}` : ""}`, description, image: category.image_url, noindex: empty });
+  return pageMetadata({ path: paged(entityPaths(categoryPath, category), page), title: `${t("categoryTitle", { name: categoryTitleName(category, locale) })}${page > 1 ? ` — ${t("pageSuffix", { page })}` : ""}`, description, image: category.image_url, noindex: empty });
 }
 
 const PAGE_SIZE = 24;
