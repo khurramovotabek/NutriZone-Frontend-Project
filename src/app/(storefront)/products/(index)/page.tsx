@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PackageX, Percent, SearchX, Sparkles, X } from "lucide-react";
@@ -16,6 +17,9 @@ import { breadcrumbJsonLd, pageMetadata, paged } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { localizedPath, type Locale } from "@/i18n/config";
 import { absoluteUrl } from "@/lib/site-url";
+
+/** Search engines, AI crawlers, SEO tools and headless browsers (user-agent). */
+const CRAWLER_UA = /bot|crawl|spider|slurp|bing|yandex|google|baidu|duckduck|semrush|ahrefs|mj12|petal|gpt|claude|perplexity|bytespider|facebookexternalhit|headless|lighthouse|python|curl|wget/i;
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }): Promise<Metadata> {
   const [t, params] = await Promise.all([getTranslations("meta"), searchParams]);
@@ -70,7 +74,9 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         ...searchArgs,
         page,
         pageSize: 24,
-        record: Boolean(q) && page === 1,
+        // crawlers following /products?q= links (guide pages, home chips) are not shoppers: their visits filled the
+        // dashboard's search analytics with product names "searched" hundreds of times
+        record: Boolean(q) && page === 1 && !CRAWLER_UA.test((await headers()).get("user-agent") ?? ""),
       }),
       getCategories(locale),
       getBrands(),
