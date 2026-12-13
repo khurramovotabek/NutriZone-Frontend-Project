@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowUpRight, BadgeCheck, ChevronRight, Package, Percent, Tag } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { getBrands, searchProducts, searchQueryString, type CatalogSort } from "@/lib/api";
+import { getBrands, getCategories, searchProducts, searchQueryString, type CatalogSort } from "@/lib/api";
 import BrandCard from "@/components/BrandCard";
 import BrandGrid from "@/components/BrandGrid";
 import BrandLogo from "@/components/BrandLogo";
@@ -19,6 +19,7 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import BrandFacts from "@/components/brand/BrandFacts";
 import { brandFacts } from "@/lib/brand-facts";
+import { brandCategoryPairs, brandCategoryPath } from "@/lib/brand-category";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -110,6 +111,8 @@ export default async function BrandDetailPage({ params, searchParams }: Props) {
   const productCount = brand.product_count ?? totalCount;
   // the facts + FAQ live on the brand's main address only (page 1, all products): a sale-only view would state sale prices
   const facts = page === 1 && !onSale && !loadError ? brandFacts({ name: brand.name, country: brand.country?.name ?? null, total: totalCount, facets }, locale as Locale) : null;
+  // the brand's own category pages (/brands/<brand>/<category>), from the all-products facets only
+  const pairs = !onSale && !loadError ? brandCategoryPairs(facets?.category, await getCategories(locale).then((r) => r.data).catch(() => []), totalCount).slice(0, 16) : [];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
@@ -207,6 +210,16 @@ export default async function BrandDetailPage({ params, searchParams }: Props) {
           ))}
         </nav>
       </div>
+
+      {pairs.length > 0 && (
+        <nav aria-label={({ uz: `${brand.name}: bo'limlar`, ru: `${brand.name}: разделы`, en: `${brand.name}: categories` } as Record<string, string>)[locale] ?? brand.name} className="scrollbar-none -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          {pairs.map((p) => (
+            <Link key={p.category.id} href={brandCategoryPath(brand, p.category, locale)} className="nz-glass shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-primary hover:text-primary">
+              {p.category.name} <span className="text-xs text-ink-soft">{p.count}</span>
+            </Link>
+          ))}
+        </nav>
+      )}
 
       <div className="mt-6">
         {loadError && <ErrorState message={t("error")} />}

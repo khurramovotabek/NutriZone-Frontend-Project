@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { BookOpen, ChevronRight, Package, Percent, SlidersHorizontal, Trophy, X } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { getBlogPosts, getBrandNameMap, getCategories, getCategoryDescription, searchProducts, searchQueryString } from "@/lib/api";
+import { getBlogPosts, getBrandNameMap, getBrands, getCategories, getCategoryDescription, searchProducts, searchQueryString } from "@/lib/api";
 import { guidesFor } from "@/lib/category-guides";
 import { categoryTitleName } from "@/lib/category-keywords";
 import { TOP_COPY, fill, topKindForCategory } from "@/lib/top-lists";
@@ -18,6 +18,7 @@ import { absoluteUrl } from "@/lib/site-url";
 import type { Locale } from "@/i18n/config";
 import { breadcrumbJsonLd, clip } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
+import { brandCategoryPath, isPairPage } from "@/lib/brand-category";
 import { GOAL_CODES, catalogHref, parseCatalogParams } from "@/lib/catalog-params";
 
 interface Props {
@@ -108,6 +109,13 @@ export default async function CategoryDetailPage({ params, searchParams }: Props
   const topBrands = [...(facets?.brand ?? [])].sort((a, b) => (b.count ?? 0) - (a.count ?? 0)).slice(0, 10);
   const goals = GOAL_CODES.map((g) => ({ code: g, count: facets?.goal?.find((x) => x.id === g)?.count ?? 0 })).filter((g) => g.count > 0);
   const onSale = facets?.on_sale_count ?? 0;
+  // brands with their own page for this category (/brands/<brand>/<category>): crawlable links, not filter URLs
+  const brandList = topBrands.length ? await getBrands(pageLocale).then((r) => r.data).catch(() => []) : [];
+  const pairBrands = (facets?.brand ?? [])
+    .map((b) => ({ brand: brandList.find((x) => x.id === b.id), count: b.count ?? 0 }))
+    .filter((b): b is { brand: (typeof brandList)[number]; count: number } => Boolean(b.brand) && isPairPage(b.count, b.brand?.product_count ?? 0))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 20);
   const showQuickFilters = !loadError && totalCount > PAGE_SIZE && (topBrands.length > 1 || goals.length > 0 || onSale > 0);
 
   return (
@@ -250,6 +258,21 @@ export default async function CategoryDetailPage({ params, searchParams }: Props
           </>
         )}
       </div>
+
+      {pairBrands.length > 0 && (
+        <section className="mt-12" aria-labelledby="category-brands">
+          <h2 id="category-brands" className="text-lg font-bold tracking-tight text-ink">
+            {({ uz: `${category.name}: brendlar bo'yicha`, ru: `${category.name}: по брендам`, en: `${category.name} by brand` } as Record<string, string>)[pageLocale]}
+          </h2>
+          <nav className="mt-3 flex flex-wrap gap-2">
+            {pairBrands.map((b) => (
+              <Link key={b.brand.id} href={brandCategoryPath(b.brand, category, pageLocale)} className="nz-glass shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-primary hover:text-primary">
+                {b.brand.name} <span className="text-xs text-ink-soft">{b.count}</span>
+              </Link>
+            ))}
+          </nav>
+        </section>
+      )}
 
       {guides.length > 0 && (
         <section className="mt-12" aria-labelledby="category-guides">

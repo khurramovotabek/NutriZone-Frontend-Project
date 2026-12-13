@@ -8,6 +8,8 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
 import { brandPath, categoryPath, entityPaths } from "@/lib/entity-paths";
 import { TOP_KINDS, topHref } from "@/lib/top-lists";
 import { CITIES, cityHref } from "@/lib/city-pages";
+import { brandCategoryPairs, brandCategoryPaths, MIN_PAIR } from "@/lib/brand-category";
+import type { Brand, Category } from "@/lib/api";
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -48,6 +50,24 @@ async function productEntries(): Promise<MetadataRoute.Sitemap> {
       out.push(...localized(productPaths(p), { lastModified: p.created_at ? new Date(p.created_at) : undefined, changeFrequency: "daily", priority: 0.8, ...(p.primary_image_path ? { images: [p.primary_image_path] } : {}) }));
     }
     if (page >= (res.pagination?.total_pages ?? 1)) break;
+  }
+  return out;
+}
+
+/** Brand x category pages (/brands/<brand>/<category>): one facet read per brand big enough to have a pair. */
+async function pairEntries(brands: Brand[], categories: Category[]): Promise<MetadataRoute.Sitemap> {
+  const out: MetadataRoute.Sitemap = [];
+  const candidates = brands.filter((b) => (b.product_count ?? 0) > MIN_PAIR);
+  // a few at a time: the facet reads share the backend with live shoppers
+  for (let i = 0; i < candidates.length; i += 4) {
+    const batch = await Promise.all(candidates.slice(i, i + 4).map((b) => safely(() => searchProducts({ q: "", brandIds: [b.id], pageSize: 1 }).then((r) => ({ b, r })), null)));
+    for (const hit of batch) {
+      if (!hit) continue;
+      const total = hit.r.pagination?.total_count ?? 0;
+      for (const p of brandCategoryPairs(hit.r.meta.facets?.category, categories, total)) {
+        out.push(...localized(brandCategoryPaths(hit.b, p.category), { changeFrequency: "weekly", priority: 0.6 }));
+      }
+    }
   }
   return out;
 }
@@ -104,6 +124,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...products,
     ...categories.flatMap((c) => localized(entityPaths(categoryPath, c), { changeFrequency: "weekly", priority: 0.8 })),
     ...brands.filter((b) => b.product_count !== 0).flatMap((b) => localized(entityPaths(brandPath, b), { changeFrequency: "weekly", priority: 0.7 })),
+    ...(await pairEntries(brands, allCategories)),
     ...stores.flatMap((s) => localized(`/store/${s.slug}`, { changeFrequency: "weekly", priority: 0.7 })),
     ...guides.flatMap((g) => localized(`/guides/${g.slug}`, { lastModified: new Date(g.updated_at), changeFrequency: "monthly", priority: 0.7 })),
     ...posts.flatMap((p) => localized(`/blog/${p.slug}`, { lastModified: p.published_at ? new Date(p.published_at) : undefined, changeFrequency: "monthly", priority: 0.5 })),
