@@ -21,7 +21,7 @@ const LISTEN_MS = 9000; // ...or after this long, keeping the best fix
  * "Use my location" for the map pickers. Inside the Telegram Mini App it asks Telegram (Bot API 8.0+ LocationManager --
  * the in-app browser often has no GPS access); otherwise the browser: watchPosition, not getCurrentPosition, because
  * phones answer first from Wi-Fi / cell towers and then GPS -- it keeps listening a few seconds and reports every
- * better fix, then the best one as `final`.
+ * better fix, then the best one as `final`. Without a GPS signal it falls back once to the network position.
  */
 export function useGpsLocate({ onFix, onError }: { onFix: (fix: GpsFix) => void; onError: (help: LocateHelp) => void }) {
   const [locating, setLocating] = useState(false);
@@ -76,29 +76,39 @@ export function useGpsLocate({ onFix, onError }: { onFix: (fix: GpsFix) => void;
     }
     setLocating(true);
     bestRef.current = null;
-    watchRef.current = navigator.geolocation.watchPosition(
-      (position) => {
-        const best = bestRef.current;
-        if (best && position.coords.accuracy >= best.coords.accuracy) return; // keep the most precise fix
-        bestRef.current = position;
-        setAccuracy(position.coords.accuracy);
-        if (position.coords.accuracy <= GOOD_ACCURACY_M || expiredRef.current) {
-          // precise enough -- or the first fix came after the listening window: nothing better is worth waiting for
-          stop(true);
-          return;
-        }
-        cbRef.current.onFix({ lat: position.coords.latitude, lng: position.coords.longitude, accuracy: position.coords.accuracy, final: false });
-      },
-      (error) => {
-        if (bestRef.current) {
-          stop(true); // a later failure after a fix: keep the best one we have
-          return;
-        }
-        stop();
-        cbRef.current.onError(error.code === error.PERMISSION_DENIED ? "denied" : error.code === error.TIMEOUT ? "timeout" : "off");
-      },
-      { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 },
-    );
+    const watch = (precise: boolean) => {
+      watchRef.current = navigator.geolocation.watchPosition(
+        (position) => {
+          const best = bestRef.current;
+          if (best && position.coords.accuracy >= best.coords.accuracy) return; // keep the most precise fix
+          bestRef.current = position;
+          setAccuracy(position.coords.accuracy);
+          if (position.coords.accuracy <= GOOD_ACCURACY_M || expiredRef.current) {
+            // precise enough -- or the first fix came after the listening window: nothing better is worth waiting for
+            stop(true);
+            return;
+          }
+          cbRef.current.onFix({ lat: position.coords.latitude, lng: position.coords.longitude, accuracy: position.coords.accuracy, final: false });
+        },
+        (error) => {
+          if (bestRef.current) {
+            stop(true); // a later failure after a fix: keep the best one we have
+            return;
+          }
+          if (precise && error.code !== error.PERMISSION_DENIED) {
+            // no GPS signal (indoors, a desktop, some Android power modes): ask once more for the Wi-Fi / cell-tower
+            // position -- tens or hundreds of metres, which the picker shows with its circle, beats an error
+            navigator.geolocation.clearWatch(watchRef.current ?? -1);
+            watch(false);
+            return;
+          }
+          stop();
+          cbRef.current.onError(error.code === error.PERMISSION_DENIED ? "denied" : error.code === error.TIMEOUT ? "timeout" : "off");
+        },
+        precise ? { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 } : { enableHighAccuracy: false, timeout: 15000, maximumAge: 120000 },
+      );
+    };
+    watch(true);
     expiredRef.current = false;
     timerRef.current = window.setTimeout(() => {
       if (bestRef.current) stop(true);

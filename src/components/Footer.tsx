@@ -45,7 +45,8 @@ export default async function Footer() {
   const email = site?.support_email?.trim();
   const telegram = site?.telegram_username?.trim().replace(/^@/, "");
   // phones: every footer link is a 40px-tall tap target (the rows stay compact by dropping the list gaps)
-  const link = "inline-flex min-h-10 items-center text-ink-muted transition-colors hover:text-primary md:min-h-0";
+  // hyphens + overflow-wrap: one long Russian word ("конфиденциальности") was wider than a 320px phone's footer column
+  const link = "inline-flex min-h-10 max-w-full items-center text-ink-muted transition-colors hyphens-auto [overflow-wrap:anywhere] hover:text-primary md:min-h-0";
   const social = "flex h-10 w-10 items-center justify-center rounded-xl bg-surface-2 text-ink-muted ring-1 ring-border transition hover:-translate-y-0.5 hover:text-primary";
 
   return (
