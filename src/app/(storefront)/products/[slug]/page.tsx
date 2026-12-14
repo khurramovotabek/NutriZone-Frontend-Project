@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       imageAlt: product.name,
     });
   } catch {
-    return { title: (await getTranslations("meta"))("product") };
+    return { title: (await getTranslations("meta"))("product"), robots: { index: false, follow: true } };
   }
 }
 

@@ -28,7 +28,6 @@ function withCyrillic(path: string, cyrillicPath: string, rest: Omit<Entry, "url
 // Rebuilt at most hourly (never only at build time -- new products must appear without a redeploy).
 export const revalidate = 3600;
 
-const MAX_PRODUCT_PAGES = 50; // 100 per page -> up to 5 000 products
 
 async function safely<T>(load: () => Promise<T>, fallback: T): Promise<T> {
   try {
@@ -40,18 +39,37 @@ async function safely<T>(load: () => Promise<T>, fallback: T): Promise<T> {
 
 async function productEntries(): Promise<MetadataRoute.Sitemap> {
   const out: MetadataRoute.Sitemap = [];
-  for (let page = 1; page <= MAX_PRODUCT_PAGES; page++) {
+  let totalPages = 1;
+  for (let page = 1; page <= totalPages; page++) {
     const load = () => searchProducts({ page, pageSize: 100, sort: "-created_at" });
-    // one retry: a single failed page used to end the list there (on 2026-11-09 a 429 on page 11 cut it to 1 000 of 1 185)
+    // Retry once: catalog search can briefly rate-limit sitemap generation.
     const res = (await safely(load, null)) ?? (await new Promise((r) => setTimeout(r, 1500)).then(() => safely(load, null)));
     if (!res) break;
+    totalPages = Math.max(totalPages, res.pagination?.total_pages ?? 1);
     for (const p of res.data) {
       // the product photo rides along as an image-sitemap entry, so Google Images finds it with its page
       out.push(...localized(productPaths(p), { lastModified: p.created_at ? new Date(p.created_at) : undefined, changeFrequency: "daily", priority: 0.8, ...(p.primary_image_path ? { images: [p.primary_image_path] } : {}) }));
     }
-    if (page >= (res.pagination?.total_pages ?? 1)) break;
   }
   return out;
+}
+
+async function blogEntries(): Promise<MetadataRoute.Sitemap> {
+  const first = await safely(() => getBlogPosts(50, 1), null);
+  if (!first) return [];
+  const posts = [...first.data];
+  const totalPages = Math.max(1, first.pagination?.total_pages ?? 1);
+  // The backend caps page_size at 50; walk every page so older articles remain discoverable from the sitemap.
+  for (let page = 2; page <= totalPages; page++) {
+    const result = await safely(() => getBlogPosts(50, page), null);
+    if (!result) break;
+    posts.push(...result.data);
+  }
+  return posts.flatMap((p) => localized(`/blog/${p.slug}`, {
+    lastModified: p.updated_at || p.published_at ? new Date(p.updated_at ?? p.published_at!) : undefined,
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
 }
 
 /** Brand x category pages (/brands/<brand>/<category>): one facet read per brand big enough to have a pair. */
@@ -79,7 +97,7 @@ async function filledCategoryIds(): Promise<string[] | null> {
   return facet ? facet.filter((f) => f.count > 0).map((f) => f.id) : null;
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+async function allSitemapEntries(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const staticPages: MetadataRoute.Sitemap = [
     ...localized("/", { lastModified: now, changeFrequency: "daily", priority: 1 }),
@@ -101,12 +119,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl(UZ_CYRILLIC_PATH), alternates: sitemapAlternates("/"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
   ];
 
-  const [products, allCategories, brands, stores, posts, guides, filled] = await Promise.all([
+  const [products, allCategories, brands, stores, blogPosts, guides, filled] = await Promise.all([
     productEntries(),
     safely(() => getCategories().then((r) => r.data), []),
     safely(() => getBrands().then((r) => r.data), []),
     safely(() => getStores().then((r) => r.results), []),
-    safely(() => getBlogPosts(100).then((r) => r.data), []),
+    blogEntries(),
     safely(() => getGuides("uz"), []),
     filledCategoryIds(),
   ]);
@@ -127,6 +145,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(await pairEntries(brands, allCategories)),
     ...stores.flatMap((s) => localized(`/store/${s.slug}`, { changeFrequency: "weekly", priority: 0.7 })),
     ...guides.flatMap((g) => localized(`/guides/${g.slug}`, { lastModified: new Date(g.updated_at), changeFrequency: "monthly", priority: 0.7 })),
-    ...posts.flatMap((p) => localized(`/blog/${p.slug}`, { lastModified: p.published_at ? new Date(p.published_at) : undefined, changeFrequency: "monthly", priority: 0.5 })),
+    ...blogPosts,
   ];
+}
+
+/**
+ * One /sitemap.xml -- the URL robots.txt, Google Search Console and Bing already know. generateSitemaps() would move it
+ * to /sitemap/0.xml and leave /sitemap.xml a 404; split only when the site nears Google's 50 000-URL limit (~5 600 now).
+ */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  return allSitemapEntries();
 }

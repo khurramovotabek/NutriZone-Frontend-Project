@@ -15,8 +15,9 @@ export default function SiteJsonLd({
   const maps = [site?.map_listings?.google, site?.map_listings?.yandex, site?.map_listings?.two_gis].filter((u): u is string => Boolean(u));
   // the map cards first: they are what joins this website and the Google/Yandex business profile into one entity
   const sameAs = Array.from(new Set([...maps, telegramUrl, site?.telegram_channel_url, site?.instagram_url].filter((u): u is string => Boolean(u))));
-  const host = SITE_URL.replace(/^https?:\/\//, "");
-  const alternateName = Array.from(new Set([host, "NutriZone", "Nutri Zone", "Nutrizone.uz", "Nutrizon", "Nutri Zon", "Nutrizon.uz", "Нутризон", "Нутризона", "Нутри Зон", "НутриЗон", "Нутризон уз", "NutriZone Uzbekistan", "NutriZone Toshkent", "LifeSport", "Life Sport", "LifeSport Pit", "Life Sport Pit", "Лайфспорт"].filter((n) => n.toLowerCase() !== name.toLowerCase())));
+  // Keep only genuine brand forms here. Search misspellings and unrelated retail labels belong in editorial context,
+  // not Organization identity markup.
+  const alternateName = Array.from(new Set(["Nutri Zone", "Нутризон", "Nutrizone.uz"].filter((n) => n.toLowerCase() !== name.toLowerCase())));
   const orgId = `${SITE_URL}/#organization`;
   const data = [
     {

@@ -30,7 +30,7 @@ export async function generateMetadata({
       type: "article",
     });
   } catch {
-    return { title: (await getTranslations("meta"))("blog") };
+    return { title: (await getTranslations("meta"))("blog"), robots: { index: false, follow: true } };
   }
 }
 
@@ -87,9 +87,8 @@ export default async function BlogPostPage({
       headline: clip(post.title, 110),
       description: post.excerpt || clip(body, 200),
       inLanguage: locale,
-      ...(post.published_at
-        ? { datePublished: post.published_at, dateModified: post.published_at }
-        : {}),
+      ...(post.published_at ? { datePublished: post.published_at } : {}),
+      ...(post.updated_at ? { dateModified: post.updated_at } : {}),
       ...(post.cover_image_url
         ? { image: post.cover_image_url }
         : { image: absoluteUrl("/og-image") }),

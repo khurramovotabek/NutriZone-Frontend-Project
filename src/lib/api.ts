@@ -499,6 +499,7 @@ export interface BlogPostCard {
   category: string | null;
   cover_image_url: string | null;
   published_at: string | null;
+  updated_at: string | null;
   view_count: number;
   /** Estimated reading time in minutes (backend, ~200 words a minute). */
   reading_minutes?: number;

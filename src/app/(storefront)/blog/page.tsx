@@ -11,9 +11,14 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { absoluteUrl, SITE_URL } from "@/lib/site-url";
 import { localizedPath, type Locale } from "@/i18n/config";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ page?: string; category?: string }> }): Promise<Metadata> {
   const t = await getTranslations("seo");
-  return pageMetadata({ path: "/blog", title: t("blogTitle"), description: t("blogDescription") });
+  const params = await searchParams;
+  const page = Math.max(1, Number(params.page ?? "1") || 1);
+  // Unfiltered pagination has distinct content and keeps its own canonical URL. Category filters remain
+  // consolidated on the editorial index until they have dedicated, independently useful landing pages.
+  const path = params.category ? "/blog" : page > 1 ? `/blog?page=${page}` : "/blog";
+  return pageMetadata({ path, title: page > 1 && !params.category ? `${t("blogTitle")} — ${t("pageSuffix", { page })}` : t("blogTitle"), description: t("blogDescription") });
 }
 export const revalidate = 60;
 
