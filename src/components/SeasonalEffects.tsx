@@ -53,24 +53,53 @@ function makeSprites(season: Season, dark: boolean, dpr: number): HTMLCanvasElem
     return [c, ctx] as const;
   };
   if (season === "winter") {
-    for (const r of [1.4, 2, 2.6, 3.3]) {
-      const s = r * 2 + 8;
+    // snowflake crystals (six arms with side branches), four sizes; not plain dots
+    for (const [r, style] of [[5, 0], [6.5, 1], [8, 0], [10, 1]] as const) {
+      const s = r * 2 + 6;
       const [c, ctx] = canvas(s);
-      const g = ctx.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, r + 3);
-      // on a light page a white flake vanishes: a soft blue-grey halo keeps it readable without looking grey
-      g.addColorStop(0, "rgba(255,255,255,1)");
-      g.addColorStop(r / (r + 3), dark ? "rgba(255,255,255,0.9)" : "rgba(240,247,255,0.95)");
-      g.addColorStop(1, dark ? "rgba(255,255,255,0)" : "rgba(120,160,205,0)");
-      if (!dark) {
-        ctx.fillStyle = "rgba(120,160,205,0.35)";
+      ctx.translate(s / 2, s / 2);
+      const arms = () => {
         ctx.beginPath();
-        ctx.arc(s / 2, s / 2, r + 1.4, 0, Math.PI * 2);
-        ctx.fill();
+        for (let i = 0; i < 6; i++) {
+          const a = (Math.PI / 3) * i;
+          const cos = Math.cos(a);
+          const sin = Math.sin(a);
+          const at = (d: number, side: number, len: number) => {
+            // a side branch leaving the arm at distance d, angled 50 degrees outwards
+            const bx = cos * d;
+            const by = sin * d;
+            const b = a + side * 0.87;
+            ctx.moveTo(bx, by);
+            ctx.lineTo(bx + Math.cos(b) * len, by + Math.sin(b) * len);
+          };
+          ctx.moveTo(0, 0);
+          ctx.lineTo(cos * r, sin * r);
+          if (style === 0) {
+            at(r * 0.55, 1, r * 0.38);
+            at(r * 0.55, -1, r * 0.38);
+          } else {
+            at(r * 0.4, 1, r * 0.3);
+            at(r * 0.4, -1, r * 0.3);
+            at(r * 0.72, 1, r * 0.22);
+            at(r * 0.72, -1, r * 0.22);
+          }
+        }
+        ctx.stroke();
+      };
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      if (!dark) {
+        // on a light page a white flake vanishes: a soft blue outline under the white keeps it crisp, never grey
+        ctx.strokeStyle = "rgba(96,140,196,0.55)";
+        ctx.lineWidth = r > 6 ? 2.6 : 2.2;
+        arms();
+      } else {
+        ctx.shadowColor = "rgba(186,220,255,0.8)";
+        ctx.shadowBlur = 3;
       }
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(s / 2, s / 2, r + 3, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.strokeStyle = dark ? "rgba(255,255,255,0.95)" : "#ffffff";
+      ctx.lineWidth = r > 6 ? 1.3 : 1.1;
+      arms();
       sprites.push(c);
     }
     return sprites;
@@ -166,7 +195,7 @@ export default function SeasonalEffects() {
         phase: Math.random() * Math.PI * 2,
         sway: snow ? 8 + Math.random() * 14 : 18 + Math.random() * 26,
         rot: Math.random() * Math.PI * 2,
-        spin: (snow ? 0 : 0.6 + Math.random() * 1.2) * (Math.random() < 0.5 ? -1 : 1),
+        spin: (snow ? 0.15 + Math.random() * 0.35 : 0.6 + Math.random() * 1.2) * (Math.random() < 0.5 ? -1 : 1),
         sprite,
         alpha: snow ? 0.55 + sprite * 0.12 : 0.8 + Math.random() * 0.2,
       };
@@ -181,8 +210,8 @@ export default function SeasonalEffects() {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const area = width * height;
-      // few enough to stay out of the way: ~40 flakes on a phone, ~75 on a desktop; leaves 8–16
-      const target = snow ? Math.round(Math.min(80, Math.max(30, area / 14000))) : Math.round(Math.min(16, Math.max(8, area / 90000)));
+      // few enough to stay out of the way: ~25 flakes on a phone, ~55 on a desktop; leaves 8–16
+      const target = snow ? Math.round(Math.min(55, Math.max(22, area / 18000))) : Math.round(Math.min(16, Math.max(8, area / 90000)));
       particles = particles.slice(0, target);
       while (particles.length < target) particles.push(spawn(false));
     };
@@ -216,7 +245,12 @@ export default function SeasonalEffects() {
         const h = (img.height / dpr) * p.size;
         ctx.globalAlpha = p.alpha * fade;
         if (snow) {
-          ctx.drawImage(img, p.x - w / 2, p.y - h / 2, w, h);
+          // a flake turns slowly as it falls
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.drawImage(img, -w / 2, -h / 2, w, h);
+          ctx.restore();
         } else {
           // tumbling: the leaf turns and its width breathes as it flips over
           ctx.save();
