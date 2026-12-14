@@ -47,3 +47,50 @@ describe("language cookie on /ru and /en addresses", () => {
     expect(res.headers.get("set-cookie")).toBeNull();
   });
 });
+
+describe("messages follow the site language", () => {
+  const withFetch = async (fn: (calls: { url: string; body: string; headers: Record<string, string> }[]) => Promise<void>, ok = true) => {
+    const calls: { url: string; body: string; headers: Record<string, string> }[] = [];
+    const real = globalThis.fetch;
+    globalThis.fetch = (async (url: string, init: RequestInit) => {
+      calls.push({ url: String(url), body: String(init?.body ?? ""), headers: (init?.headers ?? {}) as Record<string, string> });
+      return new Response("{}", { status: ok ? 200 : 500 });
+    }) as typeof fetch;
+    try {
+      await fn(calls);
+    } finally {
+      globalThis.fetch = real;
+    }
+  };
+
+  it("a signed-in shopper on /ru gets the profile language set once", async () => {
+    await withFetch(async (calls) => {
+      const res = await run("/ru/products", "nz_access_token=t; nz_locale=ru");
+      expect(calls).toHaveLength(1);
+      expect(calls[0].url).toContain("/identity/users/me");
+      expect(JSON.parse(calls[0].body)).toEqual({ language: "ru" });
+      expect(res.cookies.get("nz_lang_sync")?.value).toBe("ru");
+    });
+  });
+
+  it("an already-synced language makes no call", async () => {
+    await withFetch(async (calls) => {
+      await run("/ru/products", "nz_access_token=t; nz_locale=ru; nz_lang_sync=ru");
+      expect(calls).toHaveLength(0);
+    });
+  });
+
+  it("anonymous visitors make no call", async () => {
+    await withFetch(async (calls) => {
+      await run("/en/products", "nz_locale=en");
+      expect(calls).toHaveLength(0);
+    });
+  });
+
+  it("a failed call sets no marker (tried again on the next page)", async () => {
+    await withFetch(async () => {
+      const res = await run("/products", "nz_access_token=t; nz_locale=en");
+      expect(res.cookies.get("nz_lang_sync")).toBeUndefined();
+    }, false);
+  });
+});

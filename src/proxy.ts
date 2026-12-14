@@ -65,6 +65,25 @@ function exchange(refreshToken: string, ip: string | null): Promise<Exchange> {
   return job;
 }
 
+const LANG_SYNC_COOKIE = "nz_lang_sync";
+const SYNC_LOCALES = new Set(["uz", "ru", "en"]);
+
+/** PATCH the customer's profile language; false on any failure (tried again on the next page). */
+async function syncLanguage(accessToken: string, language: string, ip: string | null): Promise<boolean> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/v1/identity/users/me`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}`, "X-Client-Locale": language, ...(ip ? { "X-Forwarded-For": ip } : {}) },
+      body: JSON.stringify({ language }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(2500),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 export async function proxy(req: NextRequest) {
   // Uzbek lives at the plain path; /uz and /uz/… (typed, or linked from outside) go there for good, in Uzbek.
   const uzPath = /^\/uz(\/.*)?$/.exec(req.nextUrl.pathname);
@@ -129,6 +148,16 @@ export async function proxy(req: NextRequest) {
   const anonymousFirstVisit = !req.cookies.has(LOCALE_COOKIE) && !PERSONAL_COOKIES.some((c) => req.cookies.has(c));
   if (pathLocale && !anonymousFirstVisit && req.cookies.get(LOCALE_COOKIE)?.value !== pathLocale) {
     response.cookies.set(LOCALE_COOKIE, pathLocale, { ...attrs, path: "/", maxAge: 60 * 60 * 24 * 365 });
+  }
+
+  // 4. Messages follow the site language: a signed-in shopper's language (address, else cookie) is written to the
+  //    profile once per change, so Telegram notifications / login codes / reminders arrive in the language they read.
+  const accessToken = fresh?.access_token ?? (dropSession ? undefined : req.cookies.get(ACCESS_COOKIE)?.value);
+  const siteLocale = pathLocale ?? (/^\/oz(?:\/|$)/.test(req.nextUrl.pathname) ? DEFAULT_LOCALE : req.cookies.get(LOCALE_COOKIE)?.value);
+  if (accessToken && siteLocale && SYNC_LOCALES.has(siteLocale) && req.cookies.get(LANG_SYNC_COOKIE)?.value !== siteLocale && !req.headers.has("rsc")) {
+    if (await syncLanguage(accessToken, siteLocale, clientIpFrom(req.headers))) {
+      response.cookies.set(LANG_SYNC_COOKIE, siteLocale, { httpOnly: true, ...attrs, path: "/", maxAge: 60 * 60 * 24 * 365 });
+    }
   }
 
   if (fresh) {

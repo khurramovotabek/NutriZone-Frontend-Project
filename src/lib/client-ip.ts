@@ -1,3 +1,5 @@
+import { LOCALE_COOKIE, LOCALE_HEADER } from "@/i18n/config";
+
 /**
  * The shopper's real IP for server-to-server calls to Django.
  *
@@ -14,7 +16,7 @@ export function clientIpFrom(headers: Headers): string | null {
 }
 
 /**
- * `{ "X-Forwarded-For": ip, "X-Client-User-Agent": ua }` for the current request (empty outside a request scope).
+ * `{ "X-Forwarded-For": ip, "X-Client-User-Agent": ua, "X-Client-Locale": lang }` for the current request (empty outside a request scope).
  * The user agent lets the dashboard show which browser / device a login session belongs to -- without it every
  * session read "node" (this server), not the shopper's browser.
  */
@@ -24,7 +26,12 @@ export async function forwardedForHeader(): Promise<Record<string, string>> {
     const h = await headers();
     const ip = clientIpFrom(h);
     const ua = h.get("user-agent")?.slice(0, 500);
-    return { ...(ip ? { "X-Forwarded-For": ip } : {}), ...(ua ? { "X-Client-User-Agent": ua } : {}) };
+    // The language the shopper reads the site in (the address's language, else the cookie): the backend stores it
+    // as the customer's language, so Telegram messages and login codes arrive in it (identity site_language.py).
+    const { cookies } = await import("next/headers");
+    const locale = h.get(LOCALE_HEADER) ?? (await cookies()).get(LOCALE_COOKIE)?.value;
+    const lang = locale && ["uz", "ru", "en"].includes(locale) ? locale : null;
+    return { ...(ip ? { "X-Forwarded-For": ip } : {}), ...(ua ? { "X-Client-User-Agent": ua } : {}), ...(lang ? { "X-Client-Locale": lang } : {}) };
   } catch {
     return {};
   }
