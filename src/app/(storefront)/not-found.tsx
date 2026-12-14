@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Home, LayoutGrid, Store } from "lucide-react";
+import { ArrowRight, Compass, Home, LayoutGrid, Store } from "lucide-react";
+import NotFoundSuggestions from "@/components/NotFoundSuggestions";
 import { getTranslations } from "next-intl/server";
 
 /**
@@ -17,9 +18,12 @@ export default async function StorefrontNotFound() {
   ];
 
   return (
-    <div className="relative mx-auto flex max-w-2xl flex-col items-center px-4 py-20 text-center sm:py-28">
+    <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 py-14 text-center sm:py-20">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-6 -z-10 mx-auto h-64 w-64 rounded-full bg-primary/20 blur-3xl" />
-      <p aria-hidden="true" className="nz-gradient-text select-none text-[7rem] font-black leading-none tracking-tighter sm:text-[9rem]">
+      <span aria-hidden="true" className="nz-liquid mb-4 flex h-14 w-14 items-center justify-center rounded-2xl text-primary">
+        <Compass className="h-7 w-7" strokeWidth={1.8} />
+      </span>
+      <p aria-hidden="true" className="nz-gradient-text select-none text-[5.5rem] font-black leading-none tracking-tighter sm:text-[8rem]">
         404
       </p>
       <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{t("notFoundTitle")}</h1>
@@ -35,6 +39,7 @@ export default async function StorefrontNotFound() {
           </li>
         ))}
       </ul>
+      <NotFoundSuggestions />
     </div>
   );
 }

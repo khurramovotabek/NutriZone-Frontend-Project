@@ -274,6 +274,7 @@
     "imageUnavailable": "Image unavailable",
     "notFoundTitle": "Page not found",
     "notFoundMessage": "The page you're looking for doesn't exist or may have been moved.",
+    "notFoundSuggestions": "You might be looking for these",
     "list": {
       "more": "Show more",
       "loading": "Loading…",
@@ -1803,6 +1804,7 @@
     "hours": "Daily {hours}",
     "paymentMethods": "Payment methods",
     "rights": "All rights reserved.",
+    "seasonFx": "Seasonal animation",
     "telegramChannel": "Telegram channel",
     "terms": "Public Offer",
     "delivery": "Delivery and payment",

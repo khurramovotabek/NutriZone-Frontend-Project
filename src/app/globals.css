@@ -1201,3 +1201,17 @@ html[data-standalone] .nz-installed-only { display: inline-flex; }
 .nz-cv:empty {
   display: none;
 }
+
+/* Santa hat on the logo (December): its brim sits on the mark's top edge over the N's peak, swaying a little */
+.nz-santa-hat {
+  transform: rotate(-10deg);
+  transform-origin: 45% 92%;
+  animation: nz-hat-sway 5s ease-in-out infinite;
+}
+@keyframes nz-hat-sway {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(-5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nz-santa-hat { animation: none; }
+}

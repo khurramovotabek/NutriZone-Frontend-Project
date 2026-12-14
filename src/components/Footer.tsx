@@ -5,6 +5,7 @@ import { TOP_COPY } from "@/lib/top-lists";
 import { cityCopy, cityHref } from "@/lib/city-pages";
 import type { Locale } from "@/i18n/config";
 import BrandMark from "@/components/BrandMark";
+import SeasonToggle from "@/components/SeasonToggle";
 import { getBrand } from "@/lib/brand";
 import { getAccessToken, getRefreshToken } from "@/lib/session";
 import { getPublicSiteSettings, type PublicSiteSettings } from "@/lib/settings-api";
@@ -168,6 +169,7 @@ export default async function Footer() {
                 <ShieldCheck className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                 {t("privacy")}
               </Link>
+              <SeasonToggle label={t("seasonFx")} />
             </div>
             <span>
               © {year} {brand.name}. {t("rights")}

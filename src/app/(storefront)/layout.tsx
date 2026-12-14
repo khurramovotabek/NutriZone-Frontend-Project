@@ -3,6 +3,7 @@ import CoinIcon from "@/components/loyalty/CoinIcon";
 import ReferralCapture from "@/components/loyalty/ReferralCapture";
 import Link from "next/link";
 import BrandMark from "@/components/BrandMark";
+import SeasonalEffects from "@/components/SeasonalEffects";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getCategories } from "@/lib/api";
 import { getMe } from "@/lib/auth-api";
@@ -79,7 +80,7 @@ export default async function StorefrontLayout({ children }: { children: React.R
           <div className="flex items-center gap-2 sm:gap-3">
             <StandaloneBackButton />
             <Link href="/" className="group flex items-center gap-2 text-lg font-bold tracking-tight text-ink">
-              <BrandMark className="h-8 w-8 rounded-xl text-sm" />
+              <BrandMark className="h-8 w-8 rounded-xl text-sm" festive />
               {/* Real overflow fix, live-verified: at 375px the full wordmark
                   (~95px) plus CatalogButton plus the header's own icon row
                   added up to 400px in a 363px-wide flex row -- below `sm`
@@ -148,6 +149,7 @@ export default async function StorefrontLayout({ children }: { children: React.R
         <AssistantWidget />
         {!signedIn && <SignupNudge />}
       </HideOnFocusRoutes>
+      <SeasonalEffects />
       <CartAddedBar />
       <MiniAppTabBar />
       <InstallAppSheet />

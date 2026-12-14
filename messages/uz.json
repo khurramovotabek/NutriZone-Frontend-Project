@@ -274,6 +274,7 @@
     "imageUnavailable": "Rasm mavjud emas",
     "notFoundTitle": "Sahifa topilmadi",
     "notFoundMessage": "Siz qidirayotgan sahifa mavjud emas yoki ko'chirilgan bo'lishi mumkin.",
+    "notFoundSuggestions": "Balki shu mahsulotlarni qidirayotgandirsiz",
     "list": {
       "more": "Yana ko'rsatish",
       "loading": "Yuklanmoqda…",
@@ -1803,6 +1804,7 @@
     "hours": "Har kuni {hours}",
     "paymentMethods": "To'lov usullari",
     "rights": "Barcha huquqlar himoyalangan.",
+    "seasonFx": "Fasl animatsiyasi",
     "telegramChannel": "Telegram kanal",
     "terms": "Ommaviy oferta",
     "delivery": "Yetkazib berish va to'lov",

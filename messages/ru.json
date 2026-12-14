@@ -274,6 +274,7 @@
     "imageUnavailable": "Изображение недоступно",
     "notFoundTitle": "Страница не найдена",
     "notFoundMessage": "Страница, которую вы ищете, не существует или была перемещена.",
+    "notFoundSuggestions": "Возможно, вы искали эти товары",
     "list": {
       "more": "Показать ещё",
       "loading": "Загрузка…",
@@ -1803,6 +1804,7 @@
     "hours": "Ежедневно {hours}",
     "paymentMethods": "Способы оплаты",
     "rights": "Все права защищены.",
+    "seasonFx": "Сезонная анимация",
     "telegramChannel": "Telegram-канал",
     "terms": "Публичная оферта",
     "delivery": "Доставка и оплата",
