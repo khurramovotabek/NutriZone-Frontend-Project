@@ -54,7 +54,7 @@ function makeSprites(season: Season, dark: boolean, dpr: number): HTMLCanvasElem
   };
   if (season === "winter") {
     // snowflake crystals (six arms with side branches), four sizes; not plain dots
-    for (const [r, style] of [[5, 0], [6.5, 1], [8, 0], [10, 1]] as const) {
+    for (const [r, style] of [[6, 0], [7.5, 1], [9.5, 0], [12, 1]] as const) {
       const s = r * 2 + 6;
       const [c, ctx] = canvas(s);
       ctx.translate(s / 2, s / 2);
@@ -90,15 +90,19 @@ function makeSprites(season: Season, dark: boolean, dpr: number): HTMLCanvasElem
       ctx.lineJoin = "round";
       if (!dark) {
         // on a light page a white flake vanishes: a soft blue outline under the white keeps it crisp, never grey
-        ctx.strokeStyle = "rgba(96,140,196,0.55)";
-        ctx.lineWidth = r > 6 ? 2.6 : 2.2;
+        // on a light page: an ice-blue crystal with a white core -- a plain white flake disappears on the pale background
+        ctx.strokeStyle = "rgba(37,99,235,0.42)";
+        ctx.lineWidth = r > 8 ? 3.6 : 3.1;
+        arms();
+        ctx.strokeStyle = "#bfdbfe";
+        ctx.lineWidth = r > 8 ? 2.3 : 2;
         arms();
       } else {
-        ctx.shadowColor = "rgba(186,220,255,0.8)";
-        ctx.shadowBlur = 3;
+        ctx.shadowColor = "rgba(147,197,253,0.95)";
+        ctx.shadowBlur = 5;
       }
       ctx.strokeStyle = dark ? "rgba(255,255,255,0.95)" : "#ffffff";
-      ctx.lineWidth = r > 6 ? 1.3 : 1.1;
+      ctx.lineWidth = r > 8 ? 1.6 : 1.3;
       arms();
       sprites.push(c);
     }
@@ -153,8 +157,9 @@ function pickSeason(): Season | null {
 
 /**
  * The season drifting gently down the storefront (snow, blossom petals, green or yellow leaves). Decoration only:
- * a fixed canvas under the header that ignores the pointer, a handful of particles, paused in a hidden tab, off with
- * "reduce motion" / data saver, on checkout and staff screens, and when the shopper switches it off in the footer.
+ * a fixed canvas under the header that ignores the pointer, a handful of particles, paused in a hidden tab, calmer
+ * (half the flakes, half the speed) with "reduce motion", off on checkout and staff screens and when the shopper
+ * switches it off in the footer.
  */
 export default function SeasonalEffects() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -166,8 +171,10 @@ export default function SeasonalEffects() {
 
   useEffect(() => {
     if (!on || quiet) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    // "Reduce motion" (iOS) / "Remove animations" (Android battery saver) is on in many phones: a calm version then --
+    // half the flakes, half the speed -- instead of nothing; the footer switch turns it off completely
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const pace = calm ? 0.45 : 1;
     const season = pickSeason();
     const canvas = ref.current;
     if (!season || !canvas) return;
@@ -184,26 +191,31 @@ export default function SeasonalEffects() {
 
     const spawn = (top: boolean): Particle => {
       const sprite = Math.floor(Math.random() * sprites.length);
-      const size = snow ? 1 : 0.65 + Math.random() * 0.55;
+      const phone = width < 640;
+      const size = snow ? (phone ? 1.1 : 1) : (0.65 + Math.random() * 0.55) * (phone ? 1.1 : 1);
       return {
         x: Math.random() * width,
         y: top ? -30 - Math.random() * 60 : Math.random() * height,
         size,
         // a flake's speed follows its size (near = big = faster) -- reads as depth
-        vy: snow ? 16 + sprite * 9 + Math.random() * 10 : 22 + Math.random() * 22,
+        vy: (snow ? 18 + sprite * 10 + Math.random() * 10 : 22 + Math.random() * 22) * pace,
         vx: snow ? -4 + Math.random() * 8 : -10 + Math.random() * 20,
         phase: Math.random() * Math.PI * 2,
         sway: snow ? 8 + Math.random() * 14 : 18 + Math.random() * 26,
         rot: Math.random() * Math.PI * 2,
-        spin: (snow ? 0.15 + Math.random() * 0.35 : 0.6 + Math.random() * 1.2) * (Math.random() < 0.5 ? -1 : 1),
+        spin: (snow ? 0.15 + Math.random() * 0.35 : 0.6 + Math.random() * 1.2) * pace * (Math.random() < 0.5 ? -1 : 1),
         sprite,
-        alpha: snow ? 0.55 + sprite * 0.12 : 0.8 + Math.random() * 0.2,
+        alpha: snow ? 0.78 + sprite * 0.07 : 0.85 + Math.random() * 0.15,
       };
     };
 
     const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      // phones fire resize while scrolling (the address bar hides / shows): rebuild only on a real size change
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (w === width && h <= height) return; // the bar came back: the taller canvas still covers the screen
+      width = w;
+      height = h;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`;
@@ -211,7 +223,8 @@ export default function SeasonalEffects() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const area = width * height;
       // few enough to stay out of the way: ~25 flakes on a phone, ~55 on a desktop; leaves 8–16
-      const target = snow ? Math.round(Math.min(55, Math.max(22, area / 18000))) : Math.round(Math.min(16, Math.max(8, area / 90000)));
+      const full = snow ? Math.round(Math.min(55, Math.max(24, area / 16000))) : Math.round(Math.min(16, Math.max(8, area / 90000)));
+      const target = Math.max(snow ? 14 : 6, Math.round(full * (calm ? 0.6 : 1)));
       particles = particles.slice(0, target);
       while (particles.length < target) particles.push(spawn(false));
     };
@@ -235,7 +248,7 @@ export default function SeasonalEffects() {
       fade = Math.min(1, fade + dt / 1.5);
       ctx.clearRect(0, 0, width, height);
       for (const p of particles) {
-        p.phase += dt * (snow ? 0.9 : 1.4);
+        p.phase += dt * (snow ? 0.9 : 1.4) * pace;
         p.y += p.vy * dt;
         p.x += (p.vx + Math.sin(p.phase) * p.sway) * dt;
         p.rot += p.spin * dt;
