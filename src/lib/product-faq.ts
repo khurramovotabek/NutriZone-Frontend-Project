@@ -52,7 +52,11 @@ function excerpt(text: string, max = 320): string {
 }
 
 export function productFaq(product: ProductCard, locale: Locale, brandName: string | null): ProductFaqView | null {
-  const name = product.name;
+  // Questions name the product the way a shopper says it ("Hi-Tech L-Glutamine"), not the full catalogue line with
+  // descriptor, flavour and pack ("— L-glutamin, ta'msiz, 500 g (100 porsiya)") repeated in every question; the section
+  // title keeps the full name.
+  const fullName = product.name;
+  const name = fullName.split(" — ")[0].trim() || fullName;
   const variants = (product.variants ?? []).filter((v) => v.status === "active" || !v.status);
 
   // Price: the lowest and highest priced variants (a family) or the product's own price.
@@ -91,7 +95,7 @@ export function productFaq(product: ProductCard, locale: Locale, brandName: stri
   const guide = { href: localizedPath("/blog/original-sport-ozuqasini-qanday-ajratish", locale), label: { uz: "Qalbakisini qanday ajratish — 9 belgi", ru: "Как отличить подделку — 9 признаков", en: "How to spot a fake — 9 signs" }[locale] };
   const delivery = { href: localizedPath("/delivery", locale), label: { uz: "Yetkazib berish shartlari", ru: "Условия доставки", en: "Delivery terms" }[locale] };
   const stores = { href: localizedPath("/stores", locale), label: { uz: "Filiallar manzillari", ru: "Адреса филиалов", en: "Branch addresses" }[locale] };
-  const brandOf = brandName && !name.toLowerCase().includes(brandName.toLowerCase()) ? brandName : null;
+  const brandOf = brandName && !fullName.toLowerCase().includes(brandName.toLowerCase()) ? brandName : null;
 
   const faq: ProductFaqView["faq"] = [];
 
@@ -110,7 +114,7 @@ export function productFaq(product: ProductCard, locale: Locale, brandName: stri
     if (directions) faq.push({ q: `Как принимать ${name}?`, a: directions });
     faq.push({ q: `${name} в NutriZone — оригинал?`, a: `Да. NutriZone продаёт только оригинальную продукцию${brandOf ? ` ${brandOf}` : ""}: на каждой упаковке номер партии и срок годности.`, link: guide });
     faq.push({ q: `Как быстро доставят ${name}?`, a: `По Ташкенту — за 1 рабочий день, в регионы Узбекистана — за 2 рабочих дня. Самовывоз из филиала бесплатный. Оператор свяжется с вами для подтверждения заказа.`, link: delivery });
-    return { title: `${name}: частые вопросы`, faq };
+    return { title: `${fullName}: частые вопросы`, faq };
   }
   if (locale === "en") {
     if (min && max) {
@@ -127,7 +131,7 @@ export function productFaq(product: ProductCard, locale: Locale, brandName: stri
     if (directions) faq.push({ q: `How do I take ${name}?`, a: directions });
     faq.push({ q: `Is ${name} at NutriZone genuine?`, a: `Yes. NutriZone sells genuine${brandOf ? ` ${brandOf}` : ""} products only: every pack carries its batch number and expiry date.`, link: guide });
     faq.push({ q: `How fast is ${name} delivered?`, a: `1 working day in Tashkent and 2 working days to the regions of Uzbekistan. Pickup from a branch is free. An operator contacts you to confirm the order.`, link: delivery });
-    return { title: `${name}: questions and answers`, faq };
+    return { title: `${fullName}: questions and answers`, faq };
   }
   if (min && max) {
     const range = min === max ? money(min, locale) : `${money(min, locale)}dan ${money(max, locale)}gacha`;
@@ -143,5 +147,5 @@ export function productFaq(product: ProductCard, locale: Locale, brandName: stri
   if (directions) faq.push({ q: `${name} qanday ichiladi?`, a: directions });
   faq.push({ q: `NutriZone'dagi ${name} originalmi?`, a: `Ha. NutriZone faqat original${brandOf ? ` ${brandOf}` : ""} mahsulot sotadi: har bir qadoqda partiya raqami va yaroqlilik muddati bor.`, link: guide });
   faq.push({ q: `${name} qancha vaqtda yetkaziladi?`, a: `Toshkent bo'ylab 1 ish kunida, O'zbekiston viloyatlariga 2 ish kunida. Filialdan olib ketish bepul. Buyurtmani tasdiqlash uchun operator siz bilan aloqaga chiqadi.`, link: delivery });
-  return { title: `${name}: ko'p so'raladigan savollar`, faq };
+  return { title: `${fullName}: ko'p so'raladigan savollar`, faq };
 }
