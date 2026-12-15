@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { Package, RefreshCw } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import AddToCartButton from "@/components/AddToCartButton";

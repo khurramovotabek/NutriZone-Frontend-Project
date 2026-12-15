@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useIsClient } from "@/hooks/useIsClient";
 import { createPortal } from "react-dom";
 import { BookOpen, Coins, Heart, Info, LayoutDashboard, LayoutGrid, Lightbulb, Mail, MapPin, Menu, MessageCircle, Package, Percent, Send, Settings, Tag, X } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useTranslations } from "next-intl";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";

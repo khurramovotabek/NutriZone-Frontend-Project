@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ChevronDown, Coins, ShieldCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 

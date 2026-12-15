@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowLeft, BadgeCheck, ExternalLink, Headset, MapPin, Store as StoreIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { Conversation } from "@/lib/account-api";

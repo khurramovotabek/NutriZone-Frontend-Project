@@ -1,5 +1,5 @@
 import { storeMetaDescription } from "@/lib/seo";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Phone, Mail, Send, MapPin, Star, Camera, Store as StoreIcon, Navigation, Clock, ChevronRight, User, Package, CalendarDays, Landmark, ShoppingBag } from "lucide-react";

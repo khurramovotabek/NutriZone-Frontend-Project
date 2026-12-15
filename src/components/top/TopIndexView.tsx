@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ChevronRight, Trophy } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import { absoluteUrl } from "@/lib/site-url";

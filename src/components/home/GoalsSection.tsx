@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { Activity, ArrowRight, Dumbbell, Flame, HeartPulse } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { getGoals } from "@/lib/api";

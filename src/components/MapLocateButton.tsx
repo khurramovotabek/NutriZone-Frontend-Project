@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useTranslations } from "next-intl";
 import L from "leaflet";
 import { LoaderCircle, LocateFixed, Navigation, X } from "lucide-react";

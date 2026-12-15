@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { ChevronRight, Tag } from "lucide-react";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useTranslations } from "next-intl";
 import type { ProductCard } from "@/lib/api";
 import MediaImage from "@/components/MediaImage";

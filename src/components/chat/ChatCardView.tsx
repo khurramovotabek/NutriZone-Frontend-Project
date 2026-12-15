@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { Package, Receipt, Truck } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { ChatCard } from "@/lib/account-api";

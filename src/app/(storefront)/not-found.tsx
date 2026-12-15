@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowRight, Compass, Home, LayoutGrid, Store } from "lucide-react";
 import NotFoundSuggestions from "@/components/NotFoundSuggestions";
 import { getTranslations } from "next-intl/server";

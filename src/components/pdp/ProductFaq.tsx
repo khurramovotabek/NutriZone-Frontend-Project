@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import type { ProductFaqView } from "@/lib/product-faq";

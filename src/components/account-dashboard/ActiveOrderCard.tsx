@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight, Truck } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useTranslations } from "next-intl";
 import type { Order } from "@/lib/orders-api";
 import { formatMoney, orderItemCount, orderTotal } from "@/lib/account-insights";

@@ -2,7 +2,7 @@
 
 import { Bell, Coins, LayoutDashboard, LogOut, Mail, MapPin, MessageCircle, Package, PackageSearch, ReceiptText, Settings, User } from "lucide-react";
 import { useEffect, useRef } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useChatUnread } from "@/hooks/useChatUnread";

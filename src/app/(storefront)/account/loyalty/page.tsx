@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowDownLeft, ArrowRight, CalendarClock, Calculator, Crown, Gift, History, Hourglass, Info, LayoutGrid, Map as MapIcon, PackageCheck, ShoppingBag, ShoppingCart, Sparkles, Wallet } from "lucide-react";
 import type { LoyaltySummary } from "@/lib/loyalty-api";

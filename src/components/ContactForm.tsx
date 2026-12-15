@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useTranslations } from "next-intl";
 import { AlertCircle, CheckCircle2, Loader2, Lock, Send } from "lucide-react";
 import { submitContactMessage } from "@/lib/settings-api";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { notFound } from "next/navigation";
 import { BookOpen, ChevronRight, Info, Package, ShieldAlert, Star, Trophy } from "lucide-react";
 import JsonLd from "@/components/JsonLd";

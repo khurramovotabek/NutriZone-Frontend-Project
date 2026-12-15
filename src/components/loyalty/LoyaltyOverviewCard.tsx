@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useTranslations } from "next-intl";
 import { ChevronRight, ShieldAlert } from "lucide-react";
 import type { LoyaltySummary } from "@/lib/loyalty-api";

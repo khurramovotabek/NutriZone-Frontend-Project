@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { AlertTriangle, ArrowLeft, Check, Gift, ChevronRight, Copy, LifeBuoy, LoaderCircle, MapPin, Package, PartyPopper, Phone, RotateCcw, ShoppingBag, User, Store as StoreIcon, Clock, Landmark, ReceiptText } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import MapLinks from "@/components/MapLinks";
 import { useLocale, useTranslations } from "next-intl";
 import type { Order, OrderLine } from "@/lib/orders-api";

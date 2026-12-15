@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import ArticleBody from "@/components/ArticleBody";
 import { ChevronRight, Clock, Eye, Newspaper } from "lucide-react";
 import { notFound } from "next/navigation";

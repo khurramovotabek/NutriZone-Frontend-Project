@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowRight, Coins, Gift, MapPinCheck, PackageCheck, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import CoinIcon from "@/components/loyalty/CoinIcon";

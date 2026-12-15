@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { Heart, Send } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { getWishlist } from "@/lib/wishlist-api";

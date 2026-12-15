@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { PenLine, Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { getPublicProductReviews, type PublicReviewCard, type ReviewCard } from "@/lib/reviews-api";

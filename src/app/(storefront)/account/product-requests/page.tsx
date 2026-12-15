@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { CheckCircle2, ExternalLink, ImagePlus, Loader2, MessageCircle, PackageSearch, Search, SearchX, Send, X, XCircle } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useLocale, useTranslations } from "next-intl";
 import AccountLayout from "@/components/AccountLayout";
 import LoadMore, { useSteppedList } from "@/components/LoadMore";

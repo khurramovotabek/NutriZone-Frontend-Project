@@ -1,7 +1,7 @@
 import { Heart, Package, Tag } from "lucide-react";
 import CoinIcon from "@/components/loyalty/CoinIcon";
 import ReferralCapture from "@/components/loyalty/ReferralCapture";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import BrandMark from "@/components/BrandMark";
 import SeasonalEffects from "@/components/SeasonalEffects";
 import { getLocale, getTranslations } from "next-intl/server";

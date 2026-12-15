@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowRight, Flame, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { Brand } from "@/lib/api";

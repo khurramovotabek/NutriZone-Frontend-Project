@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronRight, LogIn, Minus, Package, Plus, ShieldCheck, ShoppingCart, Trash2 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { OrderCoinEarn } from "@/components/loyalty/ProductCoinReward";
 import { useTranslations } from "next-intl";
 import type { Cart } from "@/lib/cart-api";

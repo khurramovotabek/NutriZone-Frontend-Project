@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { ChevronRight, Globe, ReceiptText, ShieldCheck, Store } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useLocale, useTranslations } from "next-intl";
 import { EmptyState, ErrorState, Skeleton } from "@/components/ui";
 import AccountLayout from "@/components/AccountLayout";

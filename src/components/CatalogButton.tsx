@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useIsClient } from "@/hooks/useIsClient";
 import { createPortal } from "react-dom";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight, LayoutGrid, Package, X } from "lucide-react";
 import { useTranslations } from "next-intl";

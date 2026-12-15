@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import HomeSearch from "@/components/home/HomeSearch";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowRight, Send, Zap } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getBanners, getBestSellers, getBrandNameMap, getProducts, type Banner } from "@/lib/api";

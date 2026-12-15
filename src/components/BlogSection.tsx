@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowRight, ArrowUpRight, CalendarDays, Clock, Eye, Newspaper } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getBlogPosts, type BlogPostCard } from "@/lib/api";

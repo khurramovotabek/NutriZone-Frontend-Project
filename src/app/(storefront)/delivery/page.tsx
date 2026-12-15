@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import type { Metadata } from "next";
 import { ArrowRight, CalendarClock, CheckCircle2, ChevronDown, MapPinned, PackageCheck, PackageOpen, ShoppingBag, Store, Truck, Wallet, Banknote } from "lucide-react";
 import { getLocale } from "next-intl/server";

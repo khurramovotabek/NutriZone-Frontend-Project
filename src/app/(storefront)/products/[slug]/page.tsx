@@ -1,5 +1,5 @@
 import { Suspense, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { AlertTriangle, ChevronRight, Home, ListChecks } from "lucide-react";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";

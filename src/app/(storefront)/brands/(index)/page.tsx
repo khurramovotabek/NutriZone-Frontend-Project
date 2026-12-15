@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import type { Metadata } from "next";
 import { BadgeCheck, ChevronRight, Package, Tag } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowLeft, Info, ShieldCheck, ShoppingBag, Sparkles, Zap } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import BrandMark from "@/components/BrandMark";

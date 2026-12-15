@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ChevronLeft, ChevronRight, ImageOff } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { API_BASE_URL, type Banner } from "@/lib/api";

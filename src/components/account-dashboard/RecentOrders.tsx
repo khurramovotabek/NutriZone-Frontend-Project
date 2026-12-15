@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight, Package, ShoppingBag } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useLocale, useTranslations } from "next-intl";
 import type { Order } from "@/lib/orders-api";
 import { Badge, Button } from "@/components/ui";

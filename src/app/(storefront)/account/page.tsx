@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, ChevronRight, LifeBuoy, PieChart, Package, PackageSearch, ShoppingBag, TrendingUp, Truck, UserRoundPen, Wallet } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useTranslations } from "next-intl";
 import type { Order } from "@/lib/orders-api";
 import { Button, ErrorState, Skeleton } from "@/components/ui";

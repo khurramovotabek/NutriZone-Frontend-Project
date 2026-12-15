@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useTranslations } from "next-intl";
 import { AlertTriangle, ArrowRight, CheckCircle2, Clock, ImageIcon, MapPin, MessageCircle, MonitorSmartphone, Package, PackageCheck, ShoppingBag, Sparkles, Star, Store as StoreIcon, Truck } from "lucide-react";
 import { Card } from "@/components/ui";

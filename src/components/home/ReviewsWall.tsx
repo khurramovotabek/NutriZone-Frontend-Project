@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { BadgeCheck, Package, Quote, Star } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getFeaturedReviews } from "@/lib/api";

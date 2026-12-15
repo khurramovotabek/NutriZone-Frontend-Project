@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import type { Metadata } from "next";
 import { DoorOpen, LayoutGrid, Map as MapIcon, MapPinned, Store as StoreIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";

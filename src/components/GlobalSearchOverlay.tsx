@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { Activity, AlertCircle, Clock, Dumbbell, Flame, HeartPulse, Loader2, Search, SearchX, Sparkles, Tag, TrendingUp, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useGlobalSearch, saveRecentSearch } from "@/lib/useGlobalSearch";

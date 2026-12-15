@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowLeft, LoaderCircle, MessageSquarePlus, ShieldCheck, ShoppingCart, TriangleAlert } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { CheckoutPreview } from "@/lib/cart-api";

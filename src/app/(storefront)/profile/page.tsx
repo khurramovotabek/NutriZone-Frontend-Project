@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Activity, ChevronRight, CircleCheck, FileText, Lock, MapPin, ShieldCheck, UserRound } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useLocale, useTranslations } from "next-intl";
 import { Button, ErrorState, Skeleton } from "@/components/ui";
 import AccountLayout from "@/components/AccountLayout";

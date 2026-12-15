@@ -28,6 +28,22 @@ export function localizedPath(path: string, locale: Locale): string {
   return clean === "/" ? `/${locale}` : `/${locale}${clean}`;
 }
 
+/** Paths that are files or APIs, never a page with a /ru or /en twin. */
+const NOT_A_PAGE = /^\/(?:api|_next|feeds|pwa|media|og-image)(?:\/|$)|\.[a-z0-9]{2,5}(?:[?#]|$)/i;
+
+/**
+ * An in-site link in the page's language: on a Russian page "/categories/sports-nutrition" becomes
+ * "/ru/categories/sports-nutrition". Unprefixed links on /ru and /en pages sent every crawler (no language cookie) to
+ * the Uzbek page through a 308, so the Russian and English pages had no internal links at all. Uzbek, external,
+ * already-prefixed and file links are left alone.
+ */
+export function localizeHref(href: string, locale: string | null | undefined): string {
+  if (!locale || locale === DEFAULT_LOCALE || !PREFIXED_LOCALES.includes(locale as Locale)) return href;
+  if (!href.startsWith("/") || href.startsWith("//") || NOT_A_PAGE.test(href)) return href;
+  if (splitLocalePath(href.split(/[?#]/)[0]).locale) return href;
+  return href === "/" ? `/${locale}` : href.startsWith("/?") || href.startsWith("/#") ? `/${locale}${href.slice(1)}` : `/${locale}${href}`;
+}
+
 /**
  * Inlined at the top of <body>: on a /ru or /en address, remembers that language in LOCALE_COOKIE before the page
  * hydrates, so the plain (unprefixed) links on the page keep the visitor in it. src/proxy.ts no longer sends this

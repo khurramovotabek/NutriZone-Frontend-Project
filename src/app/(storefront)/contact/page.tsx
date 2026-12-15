@@ -1,5 +1,5 @@
 import { ArrowRight, BookOpen, Camera, Clock, Mail, MapPin, MessageCircle, Package, Phone, Send, ShoppingBag } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import JsonLd from "@/components/JsonLd";

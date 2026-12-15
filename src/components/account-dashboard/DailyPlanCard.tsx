@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight, Droplets, Dumbbell, Flame, Sparkles } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useTranslations } from "next-intl";
 import { openAssistant } from "@/lib/assistant-events";
 

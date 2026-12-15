@@ -2,7 +2,7 @@ import { Package } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getBrandNameMap, getCategories, searchProducts, type Category, type ProductCard as ProductCardData } from "@/lib/api";
 import { categoryPath } from "@/lib/entity-paths";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import FullBleedImage from "@/components/FullBleedImage";
 import ProductCard from "@/components/ProductCard";
 import SectionHeader from "@/components/SectionHeader";

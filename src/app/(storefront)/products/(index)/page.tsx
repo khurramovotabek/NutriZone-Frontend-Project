@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { headers } from "next/headers";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import type { Metadata } from "next";
 import { PackageX, Percent, SearchX, Sparkles, X } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { Lock, Send, Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 

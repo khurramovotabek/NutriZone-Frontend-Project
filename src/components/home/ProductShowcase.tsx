@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowRight, BadgeCheck, Coins, Flame, LayoutGrid, Sparkles, Truck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ProductCard as ProductCardData } from "@/lib/api";

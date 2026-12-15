@@ -2,7 +2,7 @@
 
 import { Coins, MessageCircle, Package, ShoppingBag, User } from "lucide-react";
 import AvatarImage from "@/components/AvatarImage";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useLocale, useTranslations } from "next-intl";
 import { useChatUnread } from "@/hooks/useChatUnread";
 import { formatDate } from "@/lib/dates";

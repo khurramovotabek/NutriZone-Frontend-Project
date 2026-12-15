@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { Store, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import MediaImage from "@/components/MediaImage";

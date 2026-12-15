@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { Building2, FileSignature, ShieldCheck } from "lucide-react";
 import { getLocale } from "next-intl/server";
 import LegalDocument from "@/components/legal/LegalDocument";

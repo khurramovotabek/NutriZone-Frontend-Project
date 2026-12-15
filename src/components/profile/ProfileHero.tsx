@@ -2,7 +2,7 @@
 
 import { AtSign, BadgeCheck, Camera, ChevronRight, LoaderCircle, Mail, Package, Phone, User } from "lucide-react";
 import AvatarImage from "@/components/AvatarImage";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useLocale, useTranslations } from "next-intl";
 import type { LoyaltySummary } from "@/lib/loyalty-api";
 import CoinIcon from "@/components/loyalty/CoinIcon";

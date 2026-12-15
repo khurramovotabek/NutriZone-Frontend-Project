@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { Clock, MapPin, Navigation, Package, Phone, Star, Store as StoreIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { StoreListItem } from "@/lib/store-api";

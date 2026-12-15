@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowDownRight, ArrowUpRight, BarChart3, CheckCircle2, Lightbulb, PackageCheck, RotateCcw, ShoppingBag, Timer, Store as StoreIcon, Truck, Undo2, Warehouse } from "lucide-react";

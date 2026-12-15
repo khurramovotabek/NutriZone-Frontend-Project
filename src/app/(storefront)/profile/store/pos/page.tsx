@@ -3,7 +3,7 @@
 import { Suspense } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowRight, BarChart3, Boxes, History, LockKeyhole, MonitorSmartphone, ShoppingBag } from "lucide-react";
 import { useStoreOrders } from "@/components/store-dashboard/useStoreOrders";
 import PosAnalytics from "@/components/store-pos/PosAnalytics";

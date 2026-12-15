@@ -5,7 +5,7 @@
  *   a block starting with "Muhim:" / "Важно:" / "Important:" becomes a highlighted note;
  *   "[matn](/categories/kreatin)" inside any text is a link (site paths and https URLs only).
  */
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import type { ReactNode } from "react";
 type Block = {
   kind: "h" | "num" | "p" | "ul" | "note";

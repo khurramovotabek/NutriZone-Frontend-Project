@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import type { Metadata } from "next";
 import { ChevronDown, MapPin, Phone, ShieldCheck, Store, Truck } from "lucide-react";
 import { getTranslations } from "next-intl/server";

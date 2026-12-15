@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import AvatarImage from "@/components/AvatarImage";
 import { useRouter } from "next/navigation";
 import { Bell, Check, ChevronDown, ExternalLink, Globe, Laptop, LifeBuoy, LoaderCircle, LogOut, Monitor, Moon, Palette, Send, Shield, ShieldCheck, Smartphone, Sun, User, Volume2 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import type { LucideIcon } from "lucide-react";

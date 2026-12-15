@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { Clock, FileSignature, Mail, MapPin, Phone, Send, ShieldCheck } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { TOP_COPY } from "@/lib/top-lists";

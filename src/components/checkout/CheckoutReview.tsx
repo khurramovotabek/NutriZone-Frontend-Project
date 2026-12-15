@@ -1,7 +1,7 @@
 "use client";
 
 import { AtSign, LoaderCircle, MapPin, MessageSquare, Phone, Store as StoreIcon, User } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useTranslations } from "next-intl";
 import type { PaymentMethod } from "@/lib/payments-api";
 import { methodName } from "@/components/checkout/PaymentMethodCard";

@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowRight, Coins, Gift, TrendingUp } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { getLoyaltyTiers } from "@/lib/loyalty-api";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import SignupGiftBanner from "@/components/loyalty/SignupGiftBanner";
 import { getLocale, getTranslations } from "next-intl/server";
 import JsonLd from "@/components/JsonLd";

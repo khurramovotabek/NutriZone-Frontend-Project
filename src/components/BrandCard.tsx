@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowRight, Package } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { Brand } from "@/lib/api";

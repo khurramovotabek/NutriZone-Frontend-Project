@@ -1,7 +1,7 @@
 "use client";
 
 import { Heart } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useTranslations } from "next-intl";
 import { useWishlist } from "@/components/WishlistContext";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useRouter } from "next/navigation";
 import { Check, LoaderCircle, Package, Plus, ShoppingBag, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";

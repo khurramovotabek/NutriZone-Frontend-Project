@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowDownLeft, ArrowUpRight, ChevronRight, Gift, Hourglass, RotateCcw, ShoppingBag, ShoppingCart, Sparkles, Undo2 } from "lucide-react";
 import type { WalletDirection, WalletTransaction } from "@/lib/loyalty-api";

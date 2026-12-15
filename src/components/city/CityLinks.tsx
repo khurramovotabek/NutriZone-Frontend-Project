@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { MapPin } from "lucide-react";
 import { CITIES, CITY_BASE, cityHref } from "@/lib/city-pages";
 import type { Locale } from "@/i18n/config";

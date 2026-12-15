@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Home, LayoutGrid, Package, ShoppingBag, Sparkles, UserRound } from "lucide-react";

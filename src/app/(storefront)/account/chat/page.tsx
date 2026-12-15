@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AlertCircle, Bot, Check, Clock, Copy, Headset, LoaderCircle, MessageCircle, Plus, RotateCcw, Search, Send, Store as StoreIcon, Volume2, VolumeX } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { AttachmentUpload, Conversation, ConversationDetail, Message } from "@/lib/account-api";

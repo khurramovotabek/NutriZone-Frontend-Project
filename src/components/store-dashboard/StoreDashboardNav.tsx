@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { BarChart3, Clock, ImageIcon, LayoutDashboard, MapPin, MessageCircle, MonitorSmartphone, PackageCheck, ReceiptText, ShoppingBag, Store as StoreIcon, type LucideIcon } from "lucide-react";

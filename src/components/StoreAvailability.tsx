@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ChevronDown, ChevronRight, LoaderCircle, LocateFixed, MapPin, Navigation, PackageCheck, Store, Truck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { StoreAvailability as StoreAvailabilityRow } from "@/lib/api";

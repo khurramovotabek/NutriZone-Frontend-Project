@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import type { Metadata } from "next";
 import { AppWindow, ArrowRight, CheckCircle2, ChevronDown, HardDrive, Map, Monitor, MousePointerClick, RefreshCw, Smartphone, WifiOff } from "lucide-react";
 import { getLocale } from "next-intl/server";

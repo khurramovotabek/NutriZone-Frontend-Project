@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowRight, Tag } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getBrands } from "@/lib/api";

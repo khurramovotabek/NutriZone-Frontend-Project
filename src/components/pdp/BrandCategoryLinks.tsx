@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { Layers } from "lucide-react";
 import { getBrands, getCategories, searchProducts } from "@/lib/api";
 import { brandCategoryPairs, brandCategoryPath } from "@/lib/brand-category";
