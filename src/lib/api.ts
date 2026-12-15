@@ -116,6 +116,8 @@ export interface ProductCard {
   /** Units of the default variant itself (what the card's quick add buys); 0 = sold out even if other sizes aren't. */
   default_variant_stock?: number | null;
   created_at: string;
+  /** Last change to the product's texts, photos, sizes or price -- the sitemap's lastmod. */
+  updated_at?: string;
   /**
    * Real, closed gap: previously absent from every card, list and
    * detail alike -- confirmed directly against the backend's own

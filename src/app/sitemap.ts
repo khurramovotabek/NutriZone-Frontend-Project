@@ -47,8 +47,9 @@ async function productEntries(): Promise<MetadataRoute.Sitemap> {
     if (!res) break;
     totalPages = Math.max(totalPages, res.pagination?.total_pages ?? 1);
     for (const p of res.data) {
-      // the product photo rides along as an image-sitemap entry, so Google Images finds it with its page
-      out.push(...localized(productPaths(p), { lastModified: p.created_at ? new Date(p.created_at) : undefined, changeFrequency: "daily", priority: 0.8, ...(p.primary_image_path ? { images: [p.primary_image_path] } : {}) }));
+      // the product photo rides along as an image-sitemap entry, so Google Images finds it with its page; lastmod is the
+      // last change to its texts, photos, sizes or price (updated_at), so a re-priced or re-photographed page is re-read
+      out.push(...localized(productPaths(p), { lastModified: p.updated_at || p.created_at ? new Date(p.updated_at ?? p.created_at) : undefined, changeFrequency: "daily", priority: 0.8, ...(p.primary_image_path ? { images: [p.primary_image_path] } : {}) }));
     }
   }
   return out;
