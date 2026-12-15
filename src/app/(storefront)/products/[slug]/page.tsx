@@ -109,7 +109,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   let brandHref: string | null = null;
   if (product.brand_id) {
     try {
-      const { data: brands } = await getBrands();
+      const { data: brands } = await getBrands(await getLocale()); // localized slug: the bare list gave some brands their English slug (a 308 hop)
       const brand = brands.find((b) => b.id === product.brand_id);
       brandName = brand?.name ?? null;
       brandHref = brand ? brandPath(brand) : null;

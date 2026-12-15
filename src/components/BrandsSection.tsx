@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { getBrands } from "@/lib/api";
 import BrandCard from "@/components/BrandCard";
 
@@ -15,7 +15,7 @@ export default async function BrandsSection() {
 
   let brands;
   try {
-    const result = await getBrands();
+    const result = await getBrands(await getLocale());
     brands = result.data;
   } catch {
     return null;

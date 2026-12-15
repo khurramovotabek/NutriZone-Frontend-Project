@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Tag } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { getBrands } from "@/lib/api";
 import FullBleedImage from "@/components/FullBleedImage";
 import SectionHeader from "@/components/SectionHeader";
@@ -14,7 +14,7 @@ export default async function BrandStrip() {
   const t = await getTranslations("home.brands");
   let brands: Awaited<ReturnType<typeof getBrands>>["data"] = [];
   try {
-    brands = (await getBrands()).data;
+    brands = (await getBrands(await getLocale())).data; // this language's slugs, not the default list's
   } catch {
     return null;
   }

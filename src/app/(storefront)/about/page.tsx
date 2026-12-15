@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * is simply left out rather than shown as a guess.
  */
 async function loadFacts() {
-  const [products, brands, stores, categories] = await Promise.allSettled([getProducts({ pageSize: 1 }), getBrands(), getStores(), getCategories(await getLocale())]);
+  const [products, brands, stores, categories] = await Promise.allSettled([getProducts({ pageSize: 1 }), getBrands(await getLocale()), getStores(), getCategories(await getLocale())]);
   return {
     productCount: products.status === "fulfilled" ? (products.value.pagination?.total_count ?? null) : null,
     brands: brands.status === "fulfilled" ? brands.value.data : ([] as Brand[]),
