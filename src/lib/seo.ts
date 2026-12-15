@@ -82,7 +82,7 @@ interface PageSeo {
   type?: "website" | "article";
 }
 
-const TITLE_MAX = 65;
+export const TITLE_MAX = 65;
 const DESCRIPTION_MAX = 160; // the snippet Google shows; longer was cut mid-word in results
 
 /** Metadata for an indexable page: title/description, canonical + hreflang, Open Graph and Twitter card. */
@@ -113,6 +113,38 @@ export async function pageMetadata({ path, title, description, image, imageAlt, 
     twitter: { card: "summary_large_image", ...(ogTitle ? { title: ogTitle } : {}), ...(desc ? { description: clip(desc, 200) } : {}), images: [ogImage] },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
+}
+
+const SIZE_PART = /\d[\d.,]*\s*(?:g|gr|kg|mg|mcg|ml|l|lb|lbs|oz|porsiya|kapsula|tabletka|softgel|kapsul|tablet|tablets|capsules|caps|softgels|servings|gummies|chewables|sachets|sticks|шт|г|кг|мл|л|капсул|таблет|порци|мягких|желатиновых|жевательных|пакетиков|саше|пастилок)/i;
+
+/**
+ * The product name to put in the <title>: Google shows about 60 characters, so a long name ("Brand Product —
+ * descriptor, flavour, 300 g (60 porsiya)") is shortened step by step until `fits` accepts it -- serving counts in
+ * brackets go first, then the flavour, then the descriptor, keeping the brand + product + size as long as possible.
+ * The page's H1 and structured data keep the full name. `fitsLoosely` is the allowance for keeping a bracketed
+ * local-language name in the product's own name.
+ */
+export function seoProductName(name: string, fits: (candidate: string) => boolean, fitsLoosely: (candidate: string) => boolean = fits): string {
+  const tidy = (s: string) => s.replace(/\s+/g, " ").replace(/\s+([,)])/g, "$1").replace(/[,\s—-]+$/, "").trim();
+  const candidates: string[] = [name];
+  const noCounts = tidy(name.replace(/\s*\([^)]*\d[^)]*\)/g, ""));
+  candidates.push(noCounts);
+  const dash = noCounts.indexOf(" — ");
+  if (dash > 0) {
+    const head = noCounts.slice(0, dash).trim();
+    const parts = noCounts.slice(dash + 3).split(/,\s+/).map((x) => x.trim()).filter(Boolean);
+    const size = parts.filter((x) => SIZE_PART.test(x));
+    const other = parts.filter((x) => !SIZE_PART.test(x));
+    if (other.length && size.length) candidates.push(`${head} — ${[other[0], ...size].join(", ")}`);
+    if (size.length) candidates.push(`${head} — ${size.join(", ")}`);
+    if (other.length) candidates.push(`${head} — ${other[0]}`);
+    candidates.push(head);
+    // A bracketed Uzbek/Russian name ("Iron Bisglycinate (temir bisglitsinat)") is what local shoppers type, so a
+    // slightly long title keeps it rather than lose it.
+    const bare = tidy(head.replace(/\s*\([^)]*\)/g, ""));
+    return candidates.find(fits) ?? (bare !== head && fitsLoosely(head) ? head : bare);
+  }
+  return candidates.find(fits) ?? candidates[candidates.length - 1];
 }
 
 /** Plain text of at most `max` characters, cut at a word boundary (meta descriptions, JSON-LD). */

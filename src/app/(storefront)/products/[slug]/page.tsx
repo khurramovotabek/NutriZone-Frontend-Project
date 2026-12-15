@@ -25,7 +25,7 @@ import RecentlyViewed from "@/components/pdp/RecentlyViewed";
 import ProductFaq from "@/components/pdp/ProductFaq";
 import BrandCategoryLinks from "@/components/pdp/BrandCategoryLinks";
 import { productFaq } from "@/lib/product-faq";
-import { clip, pageMetadata, productPaths } from "@/lib/seo";
+import { clip, pageMetadata, productPaths, seoProductName, TITLE_MAX } from "@/lib/seo";
 import { brandPath, categoryPath } from "@/lib/entity-paths";
 import { ErrorState, Skeleton } from "@/components/ui";
 
@@ -49,7 +49,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         : t("productDescriptionNoPrice", { name: product.name, brandPart });
     return pageMetadata({
       path: productPaths(product),
-      title: t("productTitle", { name: product.name }),
+      title: t("productTitle", {
+        name: seoProductName(
+          product.name,
+          (n) => t("productTitle", { name: n }).length <= TITLE_MAX,
+          (n) => t("productTitle", { name: n }).length <= TITLE_MAX + 12,
+        ),
+      }),
       description,
       image: product.primary_image_path,
       imageAlt: product.name,

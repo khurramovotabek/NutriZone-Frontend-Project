@@ -76,7 +76,7 @@ export function brandFacts({ name, country, total, facets }: BrandFactsInput, lo
         ...(range ? [{ label: "Prices", value: range }] : []),
         ...(onSale > 0 ? [{ label: "On sale", value: String(onSale) }] : []),
       ],
-      summary: `NutriZone carries ${total} ${name} products${kindText ? `, most of them ${kindText}` : ""}. Genuine products only, with the batch number and expiry date on every pack. Delivery takes 1 working day in Tashkent and 2 working days to the regions of Uzbekistan; pickup from a branch is free.`,
+      summary: `NutriZone carries ${total} ${name} ${total === 1 ? "product" : "products"}${kindText ? `, most of them ${kindText}` : ""}. Genuine products only, with the batch number and expiry date on every pack. Delivery takes 1 working day in Tashkent and 2 working days to the regions of Uzbekistan; pickup from a branch is free.`,
       faqTitle: `${name} questions`,
       faq: [
         ...(country ? [{ q: `Which country is ${name} from?`, a: `${name}'s country of origin: ${country}.` }] : []),

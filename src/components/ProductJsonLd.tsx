@@ -84,7 +84,7 @@ export function productJsonLd(product: ProductCard, brandName: string | null, de
     url,
     ...(images.length ? { image: images } : {}),
     ...desc,
-    ...(defaultVariant?.sku ? { sku: defaultVariant.sku, mpn: defaultVariant.sku } : {}),
+    ...(defaultVariant?.sku ? { sku: defaultVariant.sku } : {}), // no mpn: our SKU is not the maker's part number
     ...(defaultVariant?.gtin ? { gtin: defaultVariant.gtin } : {}),
     ...(defaultVariant && sizeOf(defaultVariant) ? { size: sizeOf(defaultVariant) } : {}),
     ...brand,
