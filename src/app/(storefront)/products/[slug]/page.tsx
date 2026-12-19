@@ -17,6 +17,7 @@ import RelatedProducts from "@/components/RelatedProducts";
 import ReviewsSection from "@/components/ReviewsSection";
 import SupplementFactsSection from "@/components/SupplementFactsSection";
 import TrustBar from "@/components/TrustBar";
+import { loadShippingDetails } from "@/lib/shipping-jsonld";
 import ProductJsonLd from "@/components/ProductJsonLd";
 import ProductCardFacts from "@/components/ProductCardFacts";
 import ProductDescription from "@/components/ProductDescription";
@@ -122,7 +123,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
   // Everything below the buy box is a bonus: loaded in parallel, and each one failing on its own never breaks the page.
   const locale = await getLocale();
-  const [isWishlisted, relatedProducts, brandProducts, reviewsResult, pdpExtras, questions] = await Promise.all([
+  const [isWishlisted, relatedProducts, brandProducts, reviewsResult, pdpExtras, questions, shipping] = await Promise.all([
     accessToken
       ? getWishlist(accessToken).then((list) => list.some((item) => item.id === product.id)).catch(() => false)
       : Promise.resolve(false),
@@ -136,6 +137,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     getProductExtras(slug, locale, accessToken),
     // Savol-javob: answered questions (+ the shopper's own pending ones).
     getProductQuestions(slug, accessToken),
+    // live delivery tariffs for the product's schema.org offer (Google: "Delivery ... · 1–2 days")
+    loadShippingDetails(),
   ]);
   // Only the card-level fields go to the browser's "recently viewed" list -- never the variants / long texts again.
   const recentCard = Object.fromEntries(
@@ -171,7 +174,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
-      <ProductJsonLd product={product} brandName={brandName} description={product.description} categoryName={categoryName} categoryHref={categoryHref} locale={locale as Locale} catalogName={tCatalog("title")} />
+      <ProductJsonLd product={product} brandName={brandName} description={product.description} categoryName={categoryName} categoryHref={categoryHref} locale={locale as Locale} catalogName={tCatalog("title")} shipping={shipping} />
       <nav aria-label={t("breadcrumbLabel")} className="nz-snap-row -mx-4 mb-5 overflow-x-auto px-4 sm:mx-0 sm:px-0">
         <ol className="nz-glass inline-flex min-w-max items-center gap-1 rounded-full px-2 py-1.5 text-[13px] text-ink-soft">
           <li>

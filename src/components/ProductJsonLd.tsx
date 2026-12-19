@@ -5,7 +5,7 @@ import { absoluteUrl, SITE_URL } from "@/lib/site-url";
 import { breadcrumbJsonLd, clip } from "@/lib/seo";
 
 /** The public offer's 14-day return window (section 7 of /terms), for Google's merchant listings -- shared with the
- *  Organization (SiteJsonLd). Delivery price is agreed per order, so no shippingDetails are claimed. */
+ *  Organization (SiteJsonLd). Delivery (shippingDetails) comes from the live tariffs -- see lib/shipping-jsonld. */
 export const RETURN_POLICY = {
   "@type": "MerchantReturnPolicy",
   applicableCountry: "UZ",
@@ -28,7 +28,7 @@ function sizeOf(v: Variant): string | null {
  * is a ProductGroup whose `hasVariant` lists each one with its own SKU, GTIN, price and stock, as Google's
  * product-variant markup expects. Only facts the page already shows -- no invented ratings or prices.
  */
-export function productJsonLd(product: ProductCard, brandName: string | null, description?: string | null, locale: Locale = "uz"): Record<string, unknown> {
+export function productJsonLd(product: ProductCard, brandName: string | null, description?: string | null, locale: Locale = "uz", shipping?: Record<string, unknown>[] | null): Record<string, unknown> {
   const url = absoluteUrl(localizedPath(`/products/${product.slug}`, locale));
   const variants = (product.variants ?? []).filter((v) => v.status === "active");
   const defaultVariant = variants.find((v) => v.is_default) ?? variants[0];
@@ -41,7 +41,7 @@ export function productJsonLd(product: ProductCard, brandName: string | null, de
     : {};
   const offerFor = (price: string | null | undefined, currency: string | null | undefined, inStock: boolean, offerUrl: string) =>
     price && Number(price) > 0 && currency
-      ? { offers: { "@type": "Offer", price: Number(price).toFixed(0), priceCurrency: currency, availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", itemCondition: "https://schema.org/NewCondition", url: offerUrl, seller, hasMerchantReturnPolicy: RETURN_POLICY } }
+      ? { offers: { "@type": "Offer", price: Number(price).toFixed(0), priceCurrency: currency, availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", itemCondition: "https://schema.org/NewCondition", url: offerUrl, seller, hasMerchantReturnPolicy: RETURN_POLICY, ...(shipping?.length ? { shippingDetails: shipping } : {}) } }
       : {};
   const desc = description ? { description: clip(description, 500) } : {};
 
@@ -94,14 +94,14 @@ export function productJsonLd(product: ProductCard, brandName: string | null, de
 }
 
 export default function ProductJsonLd({
-  product, brandName, description, categoryName, categoryHref, locale = "uz", catalogName,
-}: { product: ProductCard; brandName: string | null; description?: string | null; categoryName?: string | null; categoryHref?: string | null; locale?: Locale; catalogName?: string }) {
+  product, brandName, description, categoryName, categoryHref, locale = "uz", catalogName, shipping,
+}: { product: ProductCard; brandName: string | null; description?: string | null; categoryName?: string | null; categoryHref?: string | null; locale?: Locale; catalogName?: string; shipping?: Record<string, unknown>[] | null }) {
   const trail = [
     ...(catalogName ? [{ name: catalogName, path: "/products" }] : []),
     ...(categoryName && product.category_id ? [{ name: categoryName, path: categoryHref ?? `/categories/${product.category_id}` }] : []),
     { name: product.name, path: `/products/${product.slug}` },
   ];
-  const data = [productJsonLd(product, brandName, description, locale), breadcrumbJsonLd(trail, locale)];
+  const data = [productJsonLd(product, brandName, description, locale, shipping), breadcrumbJsonLd(trail, locale)];
   // `<` escaped so a product text can never close the script tag.
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
