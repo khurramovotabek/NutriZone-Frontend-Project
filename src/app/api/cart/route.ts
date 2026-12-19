@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { CartApiError, addCartItem, createCart, getCart, updateCartNote } from "@/lib/cart-api";
+import { type Cart, CartApiError, addCartItem, createCart, getCart, updateCartNote } from "@/lib/cart-api";
 import { getAccessToken, getCartCode, getCartToken, setCartCookies } from "@/lib/session";
 
 // Merging a guest cart into an authenticated one is handled once, at the
@@ -23,10 +23,31 @@ async function ensureCart(accessToken: string | null) {
   return cart;
 }
 
+// What a guest without a cart sees: nothing is stored until they add something. Every page's cart badge reads
+// `GET /api/cart`, so creating a cart here gave each new visitor an empty cart row (~90% of all carts were empty).
+function emptyGuestCart(): Cart {
+  return {
+    id: "", code: "", token: "", version: 0, currency: "UZS", cart_type: "guest", status: "active", customer_id: null,
+    items: [], coupon_ids: [], is_locked: false, expires_at: null, bundle_discount: null, gift: null,
+  };
+}
+
+async function readCart(accessToken: string | null): Promise<Cart> {
+  if (accessToken) return ensureCart(accessToken); // a signed-in shopper may have a saved cart from another device
+  const code = await getCartCode();
+  const token = await getCartToken();
+  if (!code || !token) return emptyGuestCart();
+  try {
+    return await getCart(null, code, token);
+  } catch {
+    return emptyGuestCart(); // stale reference: the next add creates a fresh cart
+  }
+}
+
 export async function GET() {
   const accessToken = await getAccessToken();
   try {
-    const cart = await ensureCart(accessToken);
+    const cart = await readCart(accessToken);
     // `meta.authenticated` lets the client tell a guest cart (can add/edit
     // freely, but pricing + checkout need sign-in) from a signed-in one
     // without a second /api/auth/me round-trip.
