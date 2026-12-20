@@ -109,6 +109,14 @@ const nextConfig: NextConfig = {
       ]),
     };
   },
+  // URLs people (and AI answer engines) guess that had no page: /search?q=… is the catalog search, /categories the
+  // catalog itself. Query strings ride along with the redirect.
+  async redirects() {
+    return ["", "/ru", "/en"].flatMap((l) => [
+      { source: `${l}/search`, destination: `${l}/products`, permanent: true },
+      { source: `${l}/categories`, destination: `${l}/products`, permanent: true },
+    ]);
+  },
   poweredByHeader: false,
   async headers() {
     return [
