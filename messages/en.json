@@ -660,6 +660,7 @@
     "jumpLabel": "Jump to letter"
   },
   "product": {
+    "sharedPhotoNote": "The photo shows the range's packaging — the selected flavour's pack may look slightly different.",
     "status": "Status",
     "loadError": "Unable to load this product right now. Please try again shortly.",
     "variant": "Variant",

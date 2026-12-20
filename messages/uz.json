@@ -660,6 +660,7 @@
     "jumpLabel": "Harf bo'yicha o'tish"
   },
   "product": {
+    "sharedPhotoNote": "Rasmda umumiy qadoq ko'rsatilgan — tanlangan ta'mning qadoqi biroz farq qilishi mumkin.",
     "status": "Holati",
     "loadError": "Ushbu mahsulotni yuklab bo'lmadi. Birozdan keyin qayta urinib ko'ring.",
     "variant": "Variant",

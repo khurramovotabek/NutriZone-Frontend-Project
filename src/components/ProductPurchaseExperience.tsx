@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "@/components/LocaleLink";
 import { useSearchParams } from "next/navigation";
-import { Banknote, BadgeCheck, Coins, Droplets, PhoneCall, Ruler, Star, Truck } from "lucide-react";
+import { Banknote, BadgeCheck, Coins, Droplets, Info, PhoneCall, Ruler, Star, Truck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ProductCard } from "@/lib/api";
 import { formatWeight } from "@/lib/format-weight";
@@ -195,6 +195,13 @@ export default function ProductPurchaseExperience({ product, categoryName, brand
           the two columns stay balanced, no empty space under the photo. Phones: gallery → info → companions. */}
       <div className="mx-auto w-full min-w-0 max-w-[460px] lg:sticky lg:top-24 lg:col-start-1 lg:row-start-1 lg:max-w-none lg:self-start">
         <ProductGallery media={galleryMedia} alt={product.name} badge={discountPercent ? `−${discountPercent}%` : null} />
+        {/* A flavour without photos of its own shows the range's shared photo -- say so, so nobody expects that exact pack. */}
+        {selected && selected.gallery.length === 0 && selected.flavour && variantFlavourCount > 1 && familyGallery.length > 0 && (
+          <p className="mt-2 flex items-start gap-1.5 px-1 text-xs leading-snug text-ink-soft">
+            <Info className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <span>{t("sharedPhotoNote")}</span>
+          </p>
+        )}
         {/* Desktop: the trust badges ride along under the photo (the whole column stays pinned while the info scrolls). */}
         {extras && <div className="mt-4 hidden lg:block">{extras}</div>}
       </div>
