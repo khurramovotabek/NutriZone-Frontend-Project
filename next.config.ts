@@ -115,6 +115,8 @@ const nextConfig: NextConfig = {
     return ["", "/ru", "/en"].flatMap((l) => [
       { source: `${l}/search`, destination: `${l}/products`, permanent: true },
       { source: `${l}/categories`, destination: `${l}/products`, permanent: true },
+      // the branches were renamed LifeSport -> NutriZone (2026-12-21); their old addresses keep their links and rankings
+      { source: `${l}/store/lifesport-:rest`, destination: `${l}/store/nutrizone-:rest`, permanent: true },
     ]);
   },
   poweredByHeader: false,

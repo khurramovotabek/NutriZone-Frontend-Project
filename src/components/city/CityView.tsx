@@ -95,7 +95,7 @@ export function cityVars(city: City, lang: Locale, data: CityData) {
     eta: inline(data.zone?.eta ?? ""),
     price: sum(data.zone?.fee),
     branches: data.branches.length ? fill(c.branchesCount, { n: data.branches.length }) : "",
-    list: data.branches.map((s) => `${s.name} (${s.address})`).join("; "),
+    list: data.branches.map((s) => `${s.name.replace(/^(nutrizone|lifesport)\s+/i, "") || s.name} (${s.address})`).join("; "),
     addresses: data.branches.length <= 2 ? data.branches.map((s) => s.address).join("; ") : Array.from(new Set(data.branches.map((s) => s.district || s.address))).join(", "),
     store: data.nearest?.store.name ?? "",
     city: data.nearest ? CITIES.find((x) => x.store === data.nearest!.store.city)?.name[lang] ?? data.nearest.store.city : "",

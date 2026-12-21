@@ -62,7 +62,7 @@ export function brandFacts({ name, country, total, facets }: BrandFactsInput, lo
       faq: [
         ...(country ? [{ q: `${name} — бренд какой страны?`, a: `Страна бренда ${name} — ${country}.` }] : []),
         ...(range ? [{ q: `Сколько стоит ${name}?`, a: `Цены на ${name} в NutriZone — ${range}${onSale > 0 ? `; сейчас ${onSale} товаров со скидкой` : ""}. Актуальная цена — в карточке товара.` }] : []),
-        { q: `Где купить ${name} в Ташкенте?`, a: `Закажите на nutrizone.uz или в Telegram-боте: по Ташкенту доставка за 1 рабочий день, в регионы — за 2 рабочих дня. Можно забрать в филиале LifeSport бесплатно.`, link: delivery },
+        { q: `Где купить ${name} в Ташкенте?`, a: `Закажите на nutrizone.uz или в Telegram-боте: по Ташкенту доставка за 1 рабочий день, в регионы — за 2 рабочих дня. Можно забрать в филиале NutriZone бесплатно.`, link: delivery },
         { q: `${name} в NutriZone оригинал?`, a: `Да. NutriZone продаёт только оригинальную продукцию: на каждой упаковке номер партии и срок годности.`, link: guide },
       ],
     };
@@ -81,7 +81,7 @@ export function brandFacts({ name, country, total, facets }: BrandFactsInput, lo
       faq: [
         ...(country ? [{ q: `Which country is ${name} from?`, a: `${name}'s country of origin: ${country}.` }] : []),
         ...(range ? [{ q: `How much does ${name} cost?`, a: `${name} prices at NutriZone are ${range}${onSale > 0 ? `; ${onSale} products are on sale right now` : ""}. The current price is on each product card.` }] : []),
-        { q: `Where can I buy ${name} in Tashkent?`, a: `Order on nutrizone.uz or in our Telegram bot: delivery takes 1 working day in Tashkent and 2 working days to the regions. Free pickup from a LifeSport branch.`, link: delivery },
+        { q: `Where can I buy ${name} in Tashkent?`, a: `Order on nutrizone.uz or in our Telegram bot: delivery takes 1 working day in Tashkent and 2 working days to the regions. Free pickup from a NutriZone branch.`, link: delivery },
         { q: `Is ${name} at NutriZone genuine?`, a: `Yes. NutriZone sells genuine products only: every pack carries its batch number and expiry date.`, link: guide },
       ],
     };
@@ -99,7 +99,7 @@ export function brandFacts({ name, country, total, facets }: BrandFactsInput, lo
     faq: [
       ...(country ? [{ q: `${name} qaysi davlat brendi?`, a: `${name} — ${country} brendi.` }] : []),
       ...(range ? [{ q: `${name} narxlari qancha?`, a: `NutriZone'da ${name} narxlari ${range}${onSale > 0 ? `; hozir ${onSale} ta mahsulot chegirmada` : ""}. Aniq narx — mahsulot kartochkasida.` }] : []),
-      { q: `${name}ni Toshkentda qayerdan sotib olsa bo'ladi?`, a: `nutrizone.uz saytida yoki Telegram bot orqali buyurtma bering: Toshkent bo'ylab 1 ish kunida, viloyatlarga 2 ish kunida yetkazamiz. LifeSport filialidan bepul olib ketishingiz ham mumkin.`, link: delivery },
+      { q: `${name}ni Toshkentda qayerdan sotib olsa bo'ladi?`, a: `nutrizone.uz saytida yoki Telegram bot orqali buyurtma bering: Toshkent bo'ylab 1 ish kunida, viloyatlarga 2 ish kunida yetkazamiz. NutriZone filialidan bepul olib ketishingiz ham mumkin.`, link: delivery },
       { q: `NutriZone'dagi ${name} originalmi?`, a: `Ha. NutriZone faqat original mahsulot sotadi: har bir qadoqda partiya raqami va yaroqlilik muddati bor.`, link: guide },
     ],
   };

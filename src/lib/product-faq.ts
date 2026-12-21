@@ -81,7 +81,8 @@ export function productFaq(product: ProductCard, locale: Locale, brandName: stri
     online += v.online_availability?.available_quantity ?? 0;
   }
   const inStock = variants.some((v) => v.stock_status !== "out_of_stock") || online > 0 || branches.size > 0;
-  const branchNames = [...branches.values()];
+  // "NutriZone Andijon" -> "Andijon": the sentence already says "N NutriZone branches (...)"
+  const branchNames = [...branches.values()].map((n) => n.replace(/^(nutrizone|lifesport)\s+/i, "") || n);
   const branchText = branchNames.length > 5 ? `${branchNames.slice(0, 5).join(", ")}…` : branchNames.join(", ");
 
   const facts = product.card_facts;
@@ -108,7 +109,7 @@ export function productFaq(product: ProductCard, locale: Locale, brandName: stri
       faq.push({ q: `Какие объёмы и вкусы есть у ${name}?`, a: [sizes.length ? `Объём: ${list(sizes, locale)}.` : "", flavours.length ? `Вкусы: ${list(flavours, locale)}.` : ""].filter(Boolean).join(" ") });
     }
     faq.push(inStock
-      ? { q: `Где купить ${name} в Ташкенте?`, a: `${name} есть в наличии${online > 0 ? " на складе интернет-магазина" : ""}${branches.size ? `${online > 0 ? " и" : ""} в ${branches.size} филиалах LifeSport (${branchText})` : ""}. Закажите на nutrizone.uz или в Telegram-боте, либо заберите в филиале бесплатно.`, link: branches.size ? stores : delivery }
+      ? { q: `Где купить ${name} в Ташкенте?`, a: `${name} есть в наличии${online > 0 ? " на складе интернет-магазина" : ""}${branches.size ? `${online > 0 ? " и" : ""} в ${branches.size} филиалах NutriZone (${branchText})` : ""}. Закажите на nutrizone.uz или в Telegram-боте, либо заберите в филиале бесплатно.`, link: branches.size ? stores : delivery }
       : { q: `Есть ли ${name} в наличии?`, a: `Сейчас ${name} закончился. Напишите нам в Telegram (@nutrizone_admin) — сообщим, когда товар появится.` });
     if (servings) faq.push({ q: `Сколько порций в упаковке ${name}?`, a: `В упаковке${packSize ? ` ${packSize}` : ""} ${servings} порций${servingG ? ` по ${servingG} г` : ""}${perServing ? `; одна порция обходится примерно в ${money(perServing, locale)}` : ""}.` });
     if (directions) faq.push({ q: `Как принимать ${name}?`, a: directions });
@@ -125,7 +126,7 @@ export function productFaq(product: ProductCard, locale: Locale, brandName: stri
       faq.push({ q: `Which sizes and flavours of ${name} are available?`, a: [sizes.length ? `Sizes: ${list(sizes, locale)}.` : "", flavours.length ? `Flavours: ${list(flavours, locale)}.` : ""].filter(Boolean).join(" ") });
     }
     faq.push(inStock
-      ? { q: `Where can I buy ${name} in Tashkent?`, a: `${name} is in stock${online > 0 ? " in our online warehouse" : ""}${branches.size ? `${online > 0 ? " and" : ""} at ${branches.size} LifeSport branches (${branchText})` : ""}. Order on nutrizone.uz or in our Telegram bot, or pick it up at a branch for free.`, link: branches.size ? stores : delivery }
+      ? { q: `Where can I buy ${name} in Tashkent?`, a: `${name} is in stock${online > 0 ? " in our online warehouse" : ""}${branches.size ? `${online > 0 ? " and" : ""} at ${branches.size} NutriZone branches (${branchText})` : ""}. Order on nutrizone.uz or in our Telegram bot, or pick it up at a branch for free.`, link: branches.size ? stores : delivery }
       : { q: `Is ${name} in stock?`, a: `${name} is sold out right now. Message us on Telegram (@nutrizone_admin) and we will tell you when it is back.` });
     if (servings) faq.push({ q: `How many servings are in ${name}?`, a: `One${packSize ? ` ${packSize}` : ""} pack holds ${servings} servings${servingG ? ` of ${servingG} g` : ""}${perServing ? `; a serving costs about ${money(perServing, locale)}` : ""}.` });
     if (directions) faq.push({ q: `How do I take ${name}?`, a: directions });
@@ -141,7 +142,7 @@ export function productFaq(product: ProductCard, locale: Locale, brandName: stri
     faq.push({ q: `${name} qanday hajm va ta'mlarda bor?`, a: [sizes.length ? `Hajmlar: ${list(sizes, locale)}.` : "", flavours.length ? `Ta'mlar: ${list(flavours, locale)}.` : ""].filter(Boolean).join(" ") });
   }
   faq.push(inStock
-    ? { q: `Toshkentda ${name} qayerdan sotib olinadi?`, a: `${name} mavjud${online > 0 ? ": onlayn do'kon omborida" : ""}${branches.size ? `${online > 0 ? " va" : ":"} ${branches.size} ta LifeSport filialida (${branchText})` : ""}. nutrizone.uz saytida yoki Telegram bot orqali buyurtma bering, yoki filialdan bepul olib keting.`, link: branches.size ? stores : delivery }
+    ? { q: `Toshkentda ${name} qayerdan sotib olinadi?`, a: `${name} mavjud${online > 0 ? ": onlayn do'kon omborida" : ""}${branches.size ? `${online > 0 ? " va" : ":"} ${branches.size} ta NutriZone filialida (${branchText})` : ""}. nutrizone.uz saytida yoki Telegram bot orqali buyurtma bering, yoki filialdan bepul olib keting.`, link: branches.size ? stores : delivery }
     : { q: `${name} hozir bormi?`, a: `Hozircha ${name} tugagan. Telegram orqali @nutrizone_admin ga yozing — mahsulot kelishi bilan xabar beramiz.` });
   if (servings) faq.push({ q: `${name} qadog'ida necha porsiya bor?`, a: `${packSize ? `${packSize} qadoqda` : "Bir qadoqda"} ${servings} porsiya${servingG ? `, har biri ${servingG} g` : ""}${perServing ? `; bir porsiya taxminan ${money(perServing, locale)}ga tushadi` : ""}.` });
   if (directions) faq.push({ q: `${name} qanday ichiladi?`, a: directions });
