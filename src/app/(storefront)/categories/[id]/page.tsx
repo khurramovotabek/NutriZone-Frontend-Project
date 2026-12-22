@@ -5,6 +5,8 @@ import { BookOpen, ChevronRight, Package, Percent, SlidersHorizontal, Trophy, X 
 import { getLocale, getTranslations } from "next-intl/server";
 import { getBlogPosts, getBrandNameMap, getBrands, getCategories, getCategoryDescription, searchProducts, searchQueryString } from "@/lib/api";
 import { guidesFor } from "@/lib/category-guides";
+import { categoryFaq } from "@/lib/category-faq";
+import ProductFaq from "@/components/pdp/ProductFaq";
 import { categoryHeading, categoryTitleName } from "@/lib/category-keywords";
 import { TOP_COPY, fill, topKindForCategory } from "@/lib/top-lists";
 import MediaImage from "@/components/MediaImage";
@@ -116,13 +118,42 @@ export default async function CategoryDetailPage({ params, searchParams }: Props
     .filter((b): b is { brand: (typeof brandList)[number]; count: number } => Boolean(b.brand) && isPairPage(b.count, b.brand?.product_count ?? 0))
     .sort((a, b) => b.count - a.count)
     .slice(0, 20);
+  // "<Category>: savollar" -- price range, brands, best sellers, deals, all from the in-stock catalogue (page 1 only).
+  const faqView = page === 1 && !loadError && totalCount > 0
+    ? await (async () => {
+        const base = { q: "", categoryId: id, inStock: true, locale: pageLocale } as const;
+        const [cheap, dear, popular] = await Promise.all([
+          searchProducts({ ...base, sort: "price", pageSize: 24 }),
+          searchProducts({ ...base, sort: "-price", pageSize: 1 }),
+          searchProducts({ ...base, sort: "-popularity", pageSize: 5 }),
+        ]).catch(() => [null, null, null] as const);
+        if (!cheap || !dear || !popular) return null;
+        const low = (p: (typeof cheap.data)[number]) => Number(p.price_from ?? p.price) || Infinity;
+        const cheapest = [...cheap.data].sort((a, b) => low(a) - low(b))[0];
+        return categoryFaq({
+          heading: categoryHeading(category, pageLocale),
+          inStock: cheap.pagination?.total_count ?? 0,
+          minPrice: cheapest && Number.isFinite(low(cheapest)) ? low(cheapest) : null,
+          maxPrice: Number(dear.data[0]?.price) || null,
+          cheapest: cheapest?.name ?? null,
+          popular: popular.data.map((p) => p.name),
+          brands: topBrands.map((b) => b.name ?? "").filter(Boolean),
+          onSale,
+          topHref: topList ? `/top/${topList.slug}` : null,
+          saleHref: onSale > 0 ? catalogHref(inCategory, { sale: true, sort: "-discount" }) : null,
+        }, pageLocale);
+      })()
+    : null;
   const showQuickFilters = !loadError && totalCount > PAGE_SIZE && (topBrands.length > 1 || goals.length > 0 || onSale > 0);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-5 sm:py-10">
       <JsonLd data={[
         breadcrumbJsonLd([{ name: tNav("home"), path: "/" }, { name: t("title"), path: "/products" }, ...ancestors.map((a) => ({ name: a.name, path: categoryPath(a) })), { name: category.name, path: categoryPath(category) }], pageLocale),
-        { "@context": "https://schema.org", "@type": "CollectionPage", name: category.name, url: absoluteUrl(localizedPath(categoryPath(category), pageLocale)), isPartOf: { "@id": absoluteUrl("/#website") } },
+        {
+          "@context": "https://schema.org", "@type": "CollectionPage", name: categoryHeading(category, pageLocale), url: absoluteUrl(localizedPath(categoryPath(category), pageLocale)), isPartOf: { "@id": absoluteUrl("/#website") },
+          ...(products.length ? { mainEntity: { "@type": "ItemList", numberOfItems: totalCount, itemListElement: products.slice(0, 10).map((p, i) => ({ "@type": "ListItem", position: (page - 1) * PAGE_SIZE + i + 1, name: p.name, url: absoluteUrl(localizedPath(`/products/${p.slugs?.[pageLocale] ?? p.slug}`, pageLocale)) })) } } : {}),
+        },
       ]} />
       <nav aria-label={t("breadcrumbLabel")} className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-ink-soft sm:mb-6">
         <Link href="/" className="transition-colors hover:text-primary">
@@ -291,6 +322,8 @@ export default async function CategoryDetailPage({ params, searchParams }: Props
           </div>
         </section>
       )}
+
+      {faqView && <ProductFaq view={faqView} locale={pageLocale} />}
 
       {otherCategories.length > 0 && (
         <section className="mt-16">
