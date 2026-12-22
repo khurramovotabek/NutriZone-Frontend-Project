@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Phone, Mail, Send, MapPin, Star, Camera, Store as StoreIcon, Navigation, Clock, ChevronRight, User, Package, CalendarDays, Landmark, ShoppingBag } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { getStoreBySlug } from "@/lib/store-api";
+import { getStoreBySlug, getStores } from "@/lib/store-api";
+import { buildStoreSeo, type StoreSeoLang } from "@/lib/store-seo";
+import StoreSeoBlock from "@/components/StoreSeoBlock";
 import { ApiError, API_BASE_URL } from "@/lib/api";
 import { getAccessToken } from "@/lib/session";
 import { resolveImageUrl } from "@/lib/media";
@@ -68,7 +70,7 @@ const STATUS_DOT: Record<string, string> = {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   try {
-    const [{ data: store }, t, { name }] = await Promise.all([getStoreBySlug(slug), getTranslations("seo"), getBrand()]);
+    const [{ data: store }, t, { name }] = await Promise.all([getStoreBySlug(slug, await getLocale()), getTranslations("seo"), getBrand()]);
     const address = [store.address, store.city].filter(Boolean).join(", ");
     return pageMetadata({ path: `/store/${store.slug}`, title: t("storeTitle", { name: store.name }), description: storeMetaDescription(store.description, t("storeDescription", { name: store.name, address, brand: name })) });
   } catch {
@@ -82,9 +84,10 @@ export default async function StoreDetailPage({ params }: { params: Promise<{ sl
   const ta = await getTranslations("storeAmenity");
   const tNav = await getTranslations("navigation");
 
+  const pageLocale = await getLocale();
   let store;
   try {
-    const result = await getStoreBySlug(slug);
+    const result = await getStoreBySlug(slug, pageLocale);
     store = result.data;
   } catch (err) {
     if (err instanceof ApiError && err.status === 404) notFound();
@@ -137,7 +140,9 @@ export default async function StoreDetailPage({ params }: { params: Promise<{ sl
   const today = store.today_hours;
   const todayText = !today || store.status !== "active" ? statusLabel : today.closed ? t("dayOff") : store.is_open_now ? t("closesAt", { time: today.close }) : t("opensAt", { time: today.open });
   const upcoming = (store.upcoming_special_days ?? []).filter((d) => d.date !== now.toISOString().slice(0, 10)).slice(0, 5);
-  const pageLocale = await getLocale();
+  // other branches for "nearest stores" (one cached list call; a failure only drops that block)
+  const others = await getStores({}).then((r) => r.results).catch(() => []);
+  const seoView = buildStoreSeo(store, others, (["uz", "ru", "en"].includes(pageLocale) ? pageLocale : "uz") as StoreSeoLang);
   const fmtDate = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString(pageLocale === "uz" ? "uz-Latn" : pageLocale, { day: "numeric", month: "long", weekday: "short" });
 
   return (
@@ -493,6 +498,7 @@ export default async function StoreDetailPage({ params }: { params: Promise<{ sl
             ]}
           />
         </div>
+        <StoreSeoBlock view={seoView} kmLabel={pageLocale === "ru" ? "км" : "km"} />
       </div>
     </div>
   );

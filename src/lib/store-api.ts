@@ -57,6 +57,9 @@ export interface StoreProductItem {
   currency?: string | null;
   compare_at_price?: string | null;
   discount_percent?: number | null;
+  /** The product's brand and category in the request's language (X-Locale) -- the branch page's "here you'll find" copy and links. */
+  brand?: { name: string; slug: string } | null;
+  category?: { name: string; slug: string } | null;
 }
 
 export interface StoreDetail extends StoreListItem {
@@ -111,8 +114,11 @@ export async function getStores(filters: StoreListFilters = {}): Promise<Paginat
   return response.json();
 }
 
-export async function getStoreBySlug(slug: string) {
-  return apiFetch<StoreDetail>(`/api/v1/stores/${slug}`);
+/** `locale` -> product, brand and category names (and slugs) in the page's language; the query keeps one cache entry per language. */
+export async function getStoreBySlug(slug: string, locale?: string) {
+  return locale
+    ? apiFetch<StoreDetail>(`/api/v1/stores/${slug}?locale=${encodeURIComponent(locale)}`, { headers: { "X-Locale": locale } })
+    : apiFetch<StoreDetail>(`/api/v1/stores/${slug}`);
 }
 
 // --- My Store (authenticated, customer self-service) ---
