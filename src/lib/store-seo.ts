@@ -90,8 +90,9 @@ export function buildStoreSeo(store: StoreDetail, others: StoreListItem[], lang:
   const tg = store.telegram_username ? `@${store.telegram_username.replace(/^@/, "")}` : "";
   const pickup = Boolean(store.pickup_enabled) && store.status === "active";
   // "Whey protein" -> "whey protein" mid-sentence, but "BCAA" / "L-karnitin" keep their capitals
-  const lowerFirst = (n: string) => (/^\p{Lu}\p{Ll}/u.test(n) ? n[0].toLowerCase() + n.slice(1) : n);
-  const topCats = list(categories.slice(0, 4).map((c) => `${lowerFirst(c.name)} (${c.count})`), lang);
+  // (English names are Title Case, so every plain capitalised word is lowered there; uz/ru only the first word)
+  const lowerName = (n: string) => n.split(" ").map((w, i) => ((i === 0 || lang === "en") && /^\p{Lu}[\p{Ll}'ʻ’-]+$/u.test(w) ? w.toLowerCase() : w)).join(" ");
+  const topCats = list(categories.slice(0, 4).map((c) => `${lowerName(c.name)} (${c.count})`), lang);
   const topBrands = list(brands.slice(0, 6).map((b) => b.name), lang);
 
   const here = store.latitude != null && store.longitude != null ? { lat: store.latitude, lng: store.longitude } : null;

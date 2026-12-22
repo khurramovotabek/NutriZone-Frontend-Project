@@ -27,5 +27,11 @@ describe("store seo", () => {
     const v = buildStoreSeo(store, [store as unknown as StoreListItem, other("far", "Toshkent", 41.35, 69.3), other("near", "Toshkent", 41.3, 69.25), other("sam", "Samarqand", 39.6, 66.9)], "ru");
     expect(v.nearby.map((n) => n.slug)).toEqual(["near", "far"]);
   });
+  it("lowers category names mid-sentence but keeps acronyms", () => {
+    const s2 = { ...store, products: [p("a", "ON", "Creatine Monohydrate"), p("b", "ON", "BCAA"), p("c", "ON", "O'simlik ekstraktlari")] } as unknown as StoreDetail;
+    expect(buildStoreSeo(s2, [], "en").intro[1]).toContain("creatine monohydrate (1)");
+    expect(buildStoreSeo(s2, [], "en").intro[1]).toContain("BCAA (1)");
+    expect(buildStoreSeo(s2, [], "uz").intro[1]).toContain("o'simlik ekstraktlari (1)");
+  });
   it("short names", () => expect(branchShortName("NutriZone Next")).toBe("Next"));
 });
