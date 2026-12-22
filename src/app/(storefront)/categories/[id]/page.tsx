@@ -5,7 +5,7 @@ import { BookOpen, ChevronRight, Package, Percent, SlidersHorizontal, Trophy, X 
 import { getLocale, getTranslations } from "next-intl/server";
 import { getBlogPosts, getBrandNameMap, getBrands, getCategories, getCategoryDescription, searchProducts, searchQueryString } from "@/lib/api";
 import { guidesFor } from "@/lib/category-guides";
-import { categoryTitleName } from "@/lib/category-keywords";
+import { categoryHeading, categoryTitleName } from "@/lib/category-keywords";
 import { TOP_COPY, fill, topKindForCategory } from "@/lib/top-lists";
 import MediaImage from "@/components/MediaImage";
 import CatalogFeed from "@/components/CatalogFeed";
@@ -148,7 +148,7 @@ export default async function CategoryDetailPage({ params, searchParams }: Props
           <MediaImage src={category.image_url} alt="" fit="cover" fallbackIcon={<Package className="h-10 w-10 text-ink-soft" strokeWidth={1.25} aria-hidden="true" />} />
         </div>
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-ink sm:text-3xl">{category.name}</h1>
+          <h1 className="text-xl font-bold tracking-tight text-ink sm:text-3xl">{categoryHeading(category, pageLocale)}</h1>
           {!loadError && <p className="mt-0.5 text-sm text-ink-muted sm:mt-1.5">{t("resultCount", { count: totalCount })}</p>}
           {topList && (
             <Link href={`/top/${topList.slug}`} className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">

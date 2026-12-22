@@ -70,6 +70,12 @@ const FULL_NAMES: Record<string, Partial<Record<string, string>>> = {
   xudilar: { uz: "Sport xudilari", ru: "Спортивные худи", en: "Sports Hoodies" },
 };
 
+/** The page's H1: the full name a sub-category needs on its own ("Stim" -> "Stimulant Pre-Workout"), so the heading
+ *  matches the title's keyword; the bracketed search synonyms stay in the title only. */
+export function categoryHeading(category: Category, locale: string): string {
+  return FULL_NAMES[category.slugs?.uz ?? category.slug ?? ""]?.[locale] ?? category.name;
+}
+
 /** "Rux (zinc)" or "Erkaklar uchun multivitaminlar" for the page title, or the plain name. */
 export function categoryTitleName(category: Category, locale: string): string {
   const full = FULL_NAMES[category.slugs?.uz ?? category.slug ?? ""]?.[locale];
